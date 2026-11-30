@@ -1216,6 +1216,16 @@ export const en: Messages = {
     prefixes: { conclusion: 'Conclusion: ', warning: 'Warning: ' },
     subheading: (version, date) => `Created with Gemba Kit ${version} on ${date}`,
     readingNote: '“How to read it” describes the data as exported; it does not change if you edit the data.',
+
+    doc: {
+      kicker: 'Gemba Kit · Report',
+      main: 'Main result',
+      conclusion: 'Conclusion',
+      figure: 'Figure 1.',
+      annex: 'Annex · data',
+      table: 'Measured data',
+      annexHint: (n) => `${n} rows, in the annex`,
+    },
   },
   capture: captureEn,
   recipes: {

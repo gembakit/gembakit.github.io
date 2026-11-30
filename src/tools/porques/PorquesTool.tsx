@@ -57,5 +57,5 @@ function Chain({ data }: { data: DocData }) {
 export default function PorquesTool() {
   const { t } = useI18n();
   const analyze = useCallback((d: DocData) => porquesAnalyze(d, t), [t]);
-  return <DocTool toolId="porques" schema={PORQUES} texts={t.tools.porques} exampleIcon={CircleHelp} example={() => porquesExample(t)} analyze={analyze} Visual={Chain} />;
+  return <DocTool toolId="porques" schema={PORQUES} texts={t.tools.porques} exampleIcon={CircleHelp} example={() => porquesExample(t)} analyze={analyze} Visual={Chain} visualInPdf={false} />;
 }

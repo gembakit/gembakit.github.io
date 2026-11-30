@@ -92,6 +92,15 @@ export const filledRows = (d: DocData, key: string) => (d.lists[key] ?? []).filt
 /** Texto de un campo, sin espacios sobrantes. */
 export const field = (d: DocData, key: string) => (d.fields[key] ?? '').trim();
 
+/** Título corto de un documento: hasta `max` caracteres, cortado en un espacio y con «…» si sobra. */
+export function shortTitle(text: string, max = 60): string {
+  const s = text.replace(/\s+/g, ' ').trim();
+  if (s.length <= max) return s;
+  const cut = s.slice(0, max - 1);
+  const space = cut.lastIndexOf(' ');
+  return `${(space > max / 2 ? cut.slice(0, space) : cut).replace(/[\s,;:.(—–-]+$/, '')}…`;
+}
+
 /** «2026-11-21» → fecha en el idioma. */
 export function formatDocDate(iso: string, lang: 'es' | 'en'): string {
   const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso.trim());

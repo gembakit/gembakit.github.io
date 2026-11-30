@@ -238,9 +238,20 @@ textarea::placeholder {
   }
 }
 @media print {
+  /* Pie de cada página del PDF: la marca y «1 / 2» (opción A del dueño, 2026-11-30). */
   @page {
     size: A4;
-    margin: 14mm;
+    margin: 14mm 15mm 16mm;
+    @bottom-left {
+      content: 'Gemba Kit';
+      font: 600 7.5pt Inter, Arial, sans-serif;
+      color: #595959;
+    }
+    @bottom-right {
+      content: counter(page) ' / ' counter(pages);
+      font: 600 7.5pt Inter, Arial, sans-serif;
+      color: #595959;
+    }
   }
   body > *:not(.print-root) {
     display: none !important;

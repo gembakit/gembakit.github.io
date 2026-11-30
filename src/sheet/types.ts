@@ -38,6 +38,8 @@ export interface SheetResult extends SheetRowBase {
   main?: boolean;
   /** Aparece también en el resumen de arriba. */
   summary?: boolean;
+  /** Valor de referencia para el resumen del PDF, por ejemplo «Referencia ≥ 1,33». */
+  reference?: string;
 }
 
 /** Columna de una tabla de datos. Sin fórmula, es un dato que se puede cambiar. */
@@ -110,4 +112,10 @@ export interface SheetDef {
   info?: { title: string; rows: { label: string; value: string }[] };
   /** Secciones de texto (documentos: 5 porqués, A3, plan de control…), después de «info». */
   textSections?: { title: string; rows: { label: string; value: string }[] }[];
+  /** Veredicto corto junto al resultado principal del PDF («Cabe, pero justo»), con icono y texto. */
+  verdict?: { tone: 'good' | 'marginal' | 'bad'; text: string };
+  /** Pie de la figura del PDF: qué se ve en el gráfico. */
+  figureCaption?: string;
+  /** El dibujo del PDF ya cuenta todo lo de las secciones de texto (espina de pescado): no se repiten. */
+  figureCoversSections?: boolean;
 }

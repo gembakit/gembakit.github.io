@@ -106,6 +106,8 @@ export function DocTool({
   example,
   analyze,
   Visual,
+  visualInPdf = true,
+  visualCoversSections = false,
 }: {
   toolId: string;
   schema: DocSchema;
@@ -114,6 +116,10 @@ export function DocTool({
   example: () => DocData;
   analyze: (d: DocData) => DocAnalysis;
   Visual?: (p: { data: DocData }) => ReactNode;
+  /** El dibujo va también al PDF. No, si repite lo que ya dicen las secciones (5 porqués). */
+  visualInPdf?: boolean;
+  /** El dibujo ya enseña todo lo de las secciones (espina de pescado): en el PDF no se repiten. */
+  visualCoversSections?: boolean;
 }) {
   const { t, lang } = useI18n();
   const toast = useToast();
@@ -238,7 +244,12 @@ export function DocTool({
     { tone: 'tip' as const, text: texts.typicalError },
   ];
   const sheet = () =>
-    a.ready ? docSheet(schema, texts, data, t, lang, { title: a.title, reading: readingLines(), version: APP_VERSION, date: new Date().toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB') }) : null;
+    a.ready
+      ? {
+          ...docSheet(schema, texts, data, t, lang, { title: a.title, reading: readingLines(), version: APP_VERSION, date: new Date().toLocaleDateString(lang === 'es' ? 'es-ES' : 'en-GB') }),
+          figureCoversSections: !!Visual && visualInPdf && visualCoversSections,
+        }
+      : null;
   const save = (): SavePayload | null => (a.ready ? { input: data, headline: null } : null);
   const method = (
     <ol className="flex list-decimal flex-col gap-1 pl-5">
@@ -262,7 +273,7 @@ export function DocTool({
       sheet={sheet}
       toolId={toolId}
       save={save}
-      figure={Visual && a.ready ? <Visual data={data} /> : undefined}
+      figure={Visual && visualInPdf && a.ready ? <Visual data={data} /> : undefined}
     />
   );
 }

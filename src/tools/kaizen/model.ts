@@ -1,7 +1,7 @@
 import type { Messages } from '../../i18n';
 import { parseDecimal } from '../../ui/number';
 import { docSavedSheet } from '../doc/sheet';
-import { field, filledRows, type DocData, type DocSchema } from '../doc/types';
+import { field, filledRows, type DocData, type DocSchema, shortTitle } from '../doc/types';
 
 // Evento Kaizen (docs/fichas/fase-5.md, ficha 5).
 
@@ -49,7 +49,7 @@ export function kaizenAnalyze(d: DocData, t: Messages) {
   if (filledRows(d, 'pending').some((r) => !(r.who ?? '').trim() || !(r.when ?? '').trim())) warnings.push(k.warn.noOwner);
   const lines = goals.filter((g) => (g.result ?? '').trim()).map((g) => k.goalLine(g.metric!.trim(), (g.baseline ?? '').trim(), (g.target ?? '').trim(), g.result!.trim()));
   const conclusion = [k.conclusion(title || k.name, met, judged.length), ...lines].join(' ');
-  return { ready: !!title && goals.length > 0, title: title.slice(0, 60), conclusion, warnings };
+  return { ready: !!title && goals.length > 0, title: shortTitle(title), conclusion, warnings };
 }
 
 export const kaizenSavedSheet = docSavedSheet(KAIZEN, (t) => t.tools.kaizen, kaizenAnalyze);

@@ -102,5 +102,5 @@ function Fishbone({ data }: { data: DocData }) {
 export default function EspinaTool() {
   const { t, lang } = useI18n();
   const analyze = useCallback((d: DocData) => espinaAnalyze(d, t, lang), [t, lang]);
-  return <DocTool toolId="espina" schema={ESPINA} texts={t.tools.espina} exampleIcon={Fish} example={() => espinaExample(t)} analyze={analyze} Visual={Fishbone} />;
+  return <DocTool toolId="espina" visualCoversSections schema={ESPINA} texts={t.tools.espina} exampleIcon={Fish} example={() => espinaExample(t)} analyze={analyze} Visual={Fishbone} />;
 }

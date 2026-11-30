@@ -100,6 +100,9 @@ export const capacidadEs = {
   },
   exampleName: 'Caudal',
   sheet: {
+    verdicts: { good: 'Cabe con margen', marginal: 'Cabe, pero justo', bad: 'No cabe' },
+    reference: 'Referencia ≥ 1,33',
+    figure: (name: string) => `Histograma de ${name} con los límites de especificación, el objetivo y la curva normal.`,
     tab: 'Capacidad',
     file: 'Capacidad',
     valuesHead: 'Dato',
@@ -363,6 +366,9 @@ export const capacidadEn: Widen<typeof capacidadEs> = {
   },
   exampleName: 'Flow rate',
   sheet: {
+    verdicts: { good: 'Fits with room to spare', marginal: 'Fits, but only just', bad: 'Does not fit' },
+    reference: 'Reference ≥ 1.33',
+    figure: (name) => `Histogram of ${name} with the specification limits, the target and the normal curve.`,
     tab: 'Capability',
     file: 'Capability',
     valuesHead: 'Value',

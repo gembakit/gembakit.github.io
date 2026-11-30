@@ -1,7 +1,7 @@
 import type { Messages } from '../../i18n';
 import { listNames } from '../pareto/reading';
 import { docSavedSheet } from '../doc/sheet';
-import { field, filledRows, type DocData, type DocSchema } from '../doc/types';
+import { field, filledRows, type DocData, type DocSchema, shortTitle } from '../doc/types';
 
 // Espina de pescado con las 6M (docs/fichas/fase-5.md, ficha 2).
 
@@ -55,7 +55,7 @@ export function espinaAnalyze(d: DocData, t: Messages, lang: 'es' | 'en') {
   const empty = SIX_M.filter((m) => !used.has(m)).map((m) => e.sixM[m].toLocaleLowerCase());
   if (list.length >= 3 && empty.length) warnings.push(e.warn.emptyCats(listNames(empty, lang)));
   const conclusion = e.conclusion(list.length, used.size, confirmed.length ? e.confirmedSome(listNames(confirmed, lang)) : e.confirmedNone);
-  return { ready: list.length >= 1, title: effect.slice(0, 60), conclusion, warnings };
+  return { ready: list.length >= 1, title: shortTitle(effect), conclusion, warnings };
 }
 
 export const espinaSavedSheet = docSavedSheet(ESPINA, (t) => t.tools.espina, espinaAnalyze);

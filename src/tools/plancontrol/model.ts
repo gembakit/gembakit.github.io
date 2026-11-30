@@ -1,7 +1,7 @@
 import type { Messages } from '../../i18n';
 import { listNames } from '../pareto/reading';
 import { docSavedSheet } from '../doc/sheet';
-import { field, filledRows, type DocData, type DocSchema } from '../doc/types';
+import { field, filledRows, type DocData, type DocSchema, shortTitle } from '../doc/types';
 
 // Plan de control (docs/fichas/fase-5.md, ficha 6).
 
@@ -33,7 +33,7 @@ export function planControlAnalyze(d: DocData, t: Messages, lang: 'es' | 'en') {
   const warnings: string[] = [];
   if (noReaction.length) warnings.push(p.warn.noReaction(listNames(noReaction, lang)));
   if (noWho.length) warnings.push(p.warn.noWho(listNames(noWho, lang)));
-  return { ready: !!process && rows.some((r) => (r.characteristic ?? '').trim()), title: process.slice(0, 60), conclusion: p.conclusion(process || p.name, rows.length), warnings };
+  return { ready: !!process && rows.some((r) => (r.characteristic ?? '').trim()), title: shortTitle(process), conclusion: p.conclusion(process || p.name, rows.length), warnings };
 }
 
 export const planControlSavedSheet = docSavedSheet(PLAN_CONTROL, (t) => t.tools.plancontrol, planControlAnalyze);

@@ -1224,6 +1224,16 @@ export const es = {
     prefixes: { conclusion: 'Conclusión: ', warning: 'Aviso: ' },
     subheading: (version: string, date: string) => `Creada con Gemba Kit ${version} el ${date}`,
     readingNote: '«Cómo leerlo» describe los datos tal como se exportaron; no cambia si editas los datos.',
+
+    doc: {
+      kicker: 'Gemba Kit · Informe',
+      main: 'Resultado principal',
+      conclusion: 'Conclusión',
+      figure: 'Figura 1.',
+      annex: 'Anexo · datos',
+      table: 'Datos medidos',
+      annexHint: (n: number) => `${n} filas, en el anexo`,
+    },
   },
   capture: captureEs,
   recipes: {

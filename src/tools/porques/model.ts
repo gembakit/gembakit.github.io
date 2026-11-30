@@ -1,6 +1,6 @@
 import type { Messages } from '../../i18n';
 import { docSavedSheet } from '../doc/sheet';
-import { field, filledRows, type DocData, type DocSchema } from '../doc/types';
+import { field, filledRows, type DocData, type DocSchema, shortTitle } from '../doc/types';
 
 // 5 porqués (docs/fichas/fase-5.md, ficha 1).
 
@@ -32,7 +32,7 @@ export function porquesAnalyze(d: DocData, t: Messages) {
   if (root && !action) warnings.push(p.warn.noAction);
   if (action && !field(d, 'check')) warnings.push(p.warn.noCheck);
   const conclusion = root ? [p.conclusion(n, root), ...(action ? [p.actionSentence(action)] : [])].join(' ') : p.conclusionNoRoot(n);
-  return { ready: !!problem && n >= 1, title: problem.slice(0, 60), conclusion, warnings };
+  return { ready: !!problem && n >= 1, title: shortTitle(problem), conclusion, warnings };
 }
 
 export const porquesSavedSheet = docSavedSheet(PORQUES, (t) => t.tools.porques, porquesAnalyze);

@@ -1,7 +1,7 @@
 import type { Messages } from '../../i18n';
 import { listNames } from '../pareto/reading';
 import { docSavedSheet } from '../doc/sheet';
-import { field, filledRows, type DocData, type DocSchema } from '../doc/types';
+import { field, filledRows, type DocData, type DocSchema, shortTitle } from '../doc/types';
 
 // Informe A3 (docs/fichas/fase-5.md, ficha 4).
 
@@ -37,7 +37,7 @@ export function a3Analyze(d: DocData, t: Messages, lang: 'es' | 'en') {
   const warnings: string[] = [];
   if (filledRows(d, 'actions').some((r) => !(r.who ?? '').trim() || !(r.when ?? '').trim())) warnings.push(a.warn.noOwner);
   const conclusion = [a.conclusion(title || a.name, done.length, CONTENT.length), missing.length ? a.missing(listNames(missing, lang)) : a.complete].join(' ');
-  return { ready: !!title && !!field(d, 'current'), title: title.slice(0, 60), conclusion, warnings };
+  return { ready: !!title && !!field(d, 'current'), title: shortTitle(title), conclusion, warnings };
 }
 
 export const a3SavedSheet = docSavedSheet(A3, (t) => t.tools.a3, a3Analyze);

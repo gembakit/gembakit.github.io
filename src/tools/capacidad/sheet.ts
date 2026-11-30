@@ -3,7 +3,7 @@ import type { CapabilityResult } from '../../calc/capability';
 import { fixed, type ReadingLine, type SheetDef, type SheetInput, type SheetResult } from '../../sheet/types';
 import { descriptivaFormat } from '../descriptiva/explain';
 import { measuredName } from '../descriptiva/model';
-import type { CapacidadSaved } from './model';
+import { verdict, type CapacidadSaved } from './model';
 
 // Hoja de capacidad: datos editables (con su rango móvil si son sueltos),
 // límites editables y los índices como fórmulas. La prueba comprueba que
@@ -37,10 +37,10 @@ export function capacidadSheet(s: CapacidadSaved, r: CapabilityResult, t: Messag
     { key: 'mean', label: d.mean, formula: 'AVERAGE({x[]})', note: n.mean, format: v },
     { key: 'sigmaOverall', label: d.sigmaOverall, formula: 'STDEV.S({x[]})', note: n.sigmaOverall, format: v },
     ...(single ? [{ key: 'sigmaWithin', label: d.sigmaWithin, formula: 'AVERAGE({mr[]})/1.128', note: n.sigmaWithin, format: v }] : []),
-    ...(both ? [{ key: 'cp', label: d.cp, formula: '({usl}-{lsl})/(6*{sigmaWithin})', note: n.cp, format: 'decimal2' as const, summary: true }] : []),
+    ...(both ? [{ key: 'cp', label: d.cp, formula: '({usl}-{lsl})/(6*{sigmaWithin})', note: n.cp, format: 'decimal2' as const, summary: true, reference: sh.reference }] : []),
     { key: 'cpk', label: d.cpk, formula: sides('{sigmaWithin}'), note: n.cpk, format: 'decimal2', main: true },
     ...(both ? [{ key: 'pp', label: d.pp, formula: '({usl}-{lsl})/(6*{sigmaOverall})', note: n.pp, format: 'decimal2' as const }] : []),
-    { key: 'ppk', label: d.ppk, formula: sides('{sigmaOverall}'), note: n.ppk, format: 'decimal2', summary: true },
+    { key: 'ppk', label: d.ppk, formula: sides('{sigmaOverall}'), note: n.ppk, format: 'decimal2', summary: true, reference: sh.reference },
     { key: 'ppm', label: d.ppmOverall, formula: `(${ppmParts.join('+')})*1000000`, note: n.ppm, format: 'auto' },
     ...(both && s.target !== null ? [{ key: 'cpm', label: d.cpm, formula: '({usl}-{lsl})/(6*SQRT({sigmaOverall}^2+({mean}-{target})^2))', note: n.cpm, format: 'decimal2' as const }] : []),
   ];
@@ -72,5 +72,7 @@ export function capacidadSheet(s: CapacidadSaved, r: CapabilityResult, t: Messag
     results,
     reading: opts.reading,
     notes: [c.readingNote],
+    verdict: { tone: verdict(r.within.cpk), text: sh.verdicts[verdict(r.within.cpk)] },
+    figureCaption: sh.figure(name),
   };
 }

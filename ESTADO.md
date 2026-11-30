@@ -301,7 +301,17 @@ golpe». Pasos, uno por commit y parando después de cada uno:
    2026-11-25 (lienzo privado del dueño, «Exportables Gemba Kit»): PDF opción A
    «Informe técnico» y opción B «Ficha de una página»; hoja con resumen,
    datos y resultados lado a lado, gráfico de la hoja y pestaña «Índice»;
-   pestañas «Nº · Fase · Nombre». Esperando su elección.
+   pestañas «Nº · Fase · Nombre». Elección del dueño (2026-11-30): PDF
+   opción A; hoja como la lámina 3 con «Índice» de portada que lleva con un
+   toque a cada pestaña; pestañas «Nº · Fase · Nombre».
+   - [x] 6a. PDF opción A (2026-11-30): `src/ui/PrintDoc.tsx`. Veredicto y
+     referencias por herramienta con `verdict`, `reference` y
+     `figureCaption` en SheetDef (hecho en Capacidad; las demás, cuando
+     tengan un veredicto con fuente). Pie con número de página (@page).
+     5 porqués sin el dibujo en el PDF (repetía las secciones); espina sin
+     las secciones (las cuenta el dibujo).
+   - [ ] 6b. Hoja de Google: lámina 3, pestaña «Índice» y nombres
+     «Nº · Fase · Nombre» (incluye el paso 5).
 7. [ ] «Proyecto modelo» bloqueado: un caso real de principio a fin con varias
    herramientas y la guía «¿Qué necesitas hacer?». Ficha antes de construir.
 

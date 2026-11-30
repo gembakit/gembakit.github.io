@@ -299,21 +299,23 @@ export const GUIDE: readonly GuideTopic[] = [
   {
     id: 'exportar',
     es: {
-      title: 'Exportar a Google Sheets',
+      title: 'Exportar a Google Sheets y a PDF',
       body: [
         'Con un resultado en pantalla, pulsa «Exportar» y después «Crear hoja». La primera vez Google te pide permiso; después, como mucho verás una ventana que se abre y se cierra sola.',
         'La hoja se crea en tu Drive, en Gemba Kit › Sueltas, con un resumen arriba, los datos en celdas de color, los resultados con sus fórmulas, «Cómo leerlo» y notas. Si cambias un dato de color, los resultados se recalculan solos.',
         '«Cómo leerlo» describe los datos tal como se exportaron: no cambia si editas la hoja.',
         'Cada «Exportar» crea un archivo suelto nuevo. Lo que guardas en un proyecto va además a la hoja del proyecto, un único archivo que la app mantiene al día (ver «Hoja de Google del proyecto»). Excel llegará más adelante.',
+        'En «Exportar», «Crear PDF» abre el diálogo de imprimir: elige «Guardar como PDF». Sale como un informe técnico: arriba el resultado principal con su conclusión (y un veredicto como «Cabe, pero justo» si la herramienta lo tiene), los indicadores con su referencia, el gráfico, los avisos, y los datos y resultados en dos columnas. Las listas largas de datos van a un anexo al final. Lleva número de página y colores estándar de oficina, no los del tema. Funciona sin conexión.',
       ],
     },
     en: {
-      title: 'Exporting to Google Sheets',
+      title: 'Exporting to Google Sheets and PDF',
       body: [
         'With a result on screen, tap “Export” and then “Create sheet”. The first time Google asks for permission; after that, at most you will see a window that opens and closes by itself.',
         'The sheet is created in your Drive, in Gemba Kit › Loose, with a summary at the top, the data in colored cells, the results with their formulas, “How to read it” and notes. If you change a colored cell, the results recalculate by themselves.',
         '“How to read it” describes the data as exported: it does not change if you edit the sheet.',
         'Every “Export” creates a new loose file. What you save in a project also goes to the project’s sheet, a single file the app keeps up to date (see “Project Google Sheet”). Excel will come later.',
+        'In “Export”, “Create PDF” opens the print dialog: choose “Save as PDF”. It comes out as a technical report: at the top the main result with its conclusion (and a verdict such as “Fits, but only just” when the tool has one), the indicators with their reference, the chart, the warnings, and the data and results in two columns. Long data lists go to an annex at the end. It has page numbers and standard office colors, not the theme’s. Works offline.',
       ],
     },
   },
