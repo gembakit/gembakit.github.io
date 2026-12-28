@@ -144,7 +144,7 @@ export const en: Messages = {
     phase: 'Phase',
     goal: 'Goal',
     measurements: 'Measurements',
-    noMeasurements: 'No measurements yet. Tap “What do you need?”, choose a tool and save its result.',
+    noMeasurements: 'No measurements yet. Tap “Tools”, choose a tool and save its result.',
     phaseChanged: (p: string) => `Current phase: ${p}`,
     deleteProject: 'Delete project',
     deleted: (p: string) => `Project “${p}” deleted`,
@@ -1459,7 +1459,7 @@ export const en: Messages = {
     milestones: 'Milestones',
     heads: { date: 'Date', name: 'Measurement', tool: 'Tool', phase: 'Phase', indicator: 'Indicator', value: 'Value', note: 'Note', version: 'Version' },
     milestoneHeads: { date: 'Date', title: 'Milestone', note: 'Note' },
-    noMeasurements: 'No measurements yet. Tap “What do you need?”, choose a tool and save its result.',
+    noMeasurements: 'No measurements yet. Tap “Tools”, choose a tool and save its result.',
     noMilestones: 'No milestones yet.',
     footer: [
       'Gemba Kit writes this sheet from the app. If you change the app’s tabs, the app will ask you before rewriting them.',

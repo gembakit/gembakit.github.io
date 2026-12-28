@@ -14,10 +14,10 @@ const DATA_TOOLS = ['descriptiva', 'capacidad', 'dpmo', 'fpy', 'cronometro', 'co
 
 export const PHASE_GUIDE: Record<ProjectType, Record<string, PhaseGuide>> = {
   dmaic: {
-    definir: { tools: ['a3', 'pareto', 'corrida'], checks: ['goal'] },
-    medir: { tools: ['descriptiva', 'capacidad', 'dpmo', 'fpy', 'oee', 'cronometro', 'conteo', 'corrida'], checks: ['baseline'] },
+    definir: { tools: ['pareto', 'corrida'], checks: ['goal'] },
+    medir: { tools: ['conteo', 'fpy', 'capacidad', 'dpmo', 'descriptiva', 'corrida'], checks: ['baseline'] },
     analizar: { tools: ['pareto', 'porques', 'espina', 'cartas'], checks: ['rootCause'] },
-    mejorar: { tools: ['acciones', 'kaizen', 'a3', 'desperdicios'], checks: ['actions', 'actionsDone'] },
+    mejorar: { tools: ['acciones', 'corrida'], checks: ['actions', 'actionsDone'] },
     controlar: { tools: ['cartas', 'plancontrol', 'capacidad'], checks: ['control'] },
   },
   kaizen: {
@@ -40,6 +40,14 @@ export const PHASE_GUIDE: Record<ProjectType, Record<string, PhaseGuide>> = {
   },
   seguimiento: {},
 };
+
+// El seguimiento no tiene fases: medir a menudo, vigilar y reaccionar.
+const MONITORING_TOOLS = ['conteo', 'oee', 'fpy', 'capacidad', 'corrida', 'cartas', 'acciones', 'plancontrol'];
+
+/** Herramientas sugeridas para un tipo de proyecto: las de todas sus fases. */
+export function suggestedTools(type: ProjectType): ReadonlySet<string> {
+  return new Set(type === 'seguimiento' ? MONITORING_TOOLS : Object.values(PHASE_GUIDE[type]).flatMap((g) => g.tools));
+}
 
 /** ¿Se cumple cada comprobación de la fase, con lo que tiene el proyecto? */
 export function phaseChecks(project: Project, phase: string, measurements: Analysis[], actions: Action[]): { check: Check; done: boolean }[] {

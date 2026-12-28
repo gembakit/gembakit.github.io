@@ -336,6 +336,20 @@ se añaden funciones nuevas (6b y «Proyecto modelo», en pausa).
      sobre las notas no cambiaba de proyecto.
    - Superficie `tap` para todo lo que se pulsa; fases separadas en casillas;
      «Objetivo» abre la edición.
+2c. [x] «Herramientas» dentro del proyecto (2026-12-28, pedido del dueño):
+   - Dentro de un proyecto, «¿Qué necesitas?» pasa a llamarse «Herramientas»
+     (`ProjectToolsScreen`); en Inicio sigue siendo «¿Qué necesitas?».
+   - Dos pestañas, «Sugeridas» (para el tipo del proyecto) y «Resto»
+     (`#/proyectos/<id>/necesito/resto`), con los cinco grupos como títulos y
+     las herramientas a la vista: un toque menos que antes. Al volver de una
+     herramienta, la lista queda donde estaba.
+   - Una sola fuente: `suggestedTools` (`phaseGuide.ts`) junta las de todas
+     las fases del tipo. En DMAIC eran 17 de 21, así que se recortó a 12
+     (fuera A3, Kaizen, desperdicios, OEE y cronómetro; en Mejorar entra el
+     gráfico de corrida), también en «Sugerencias» de Fases. Kaizen 10,
+     A3 10, 5S 4, Seguimiento 8. **Falta que el dueño valide las listas.**
+   - La franja crema del pie en su Android es el color con el que instaló la
+     app (`background_color` antiguo, #F4EEE4); el manifiesto ya es negro.
    **Falta que el dueño lo pruebe en su Android.**
 3. [ ] Las herramientas por dentro, una a una, empezando por Pareto: un dato
    por pantalla, la respuesta en una frase y «Siguiente».
@@ -992,7 +1006,7 @@ Todas del 2026-11-13. No reabrirlas sin él.
 | Teléfono de pruebas | Android del dueño. Compatible con iPhone, pero no se prueba allí. |
 | Todo dentro de un proyecto | No hay bandeja "Sin proyecto". Todo lo que se guarda pertenece a un proyecto. Calcular sin guardar sí se puede sin proyecto; para guardar, la app pide el proyecto. |
 | Tipos de proyecto | DMAIC (Definir, Medir, Analizar, Mejorar, Controlar), Kaizen rápido (Preparar, Evento, Seguimiento), A3 · PDCA (Planificar, Hacer, Verificar, Actuar), Implantación 5S (Clasificar, Ordenar, Limpiar, Estandarizar, Sostener) y Seguimiento de proceso (sin fases). Más plantillas propias del usuario (nombre, fases y herramientas del catálogo; solo herramientas que existan). |
-| Navegación | Un solo botón abajo, Inicio, con un proyecto por pantalla (portadas que se deslizan); «¿Qué necesitas?» en Inicio y dentro de cada proyecto; engranaje → Ayuda y Ajustes. Decidida el 2026-12-28 (ese mismo día, antes: Inicio · Proyectos · Ayuda). Dentro de cada proyecto: Fases, Hoja, Acciones, Informe. |
+| Navegación | Un solo botón abajo, Inicio, con un proyecto por pantalla (portadas que se deslizan); «¿Qué necesitas?» en Inicio y «Herramientas» (Sugeridas y Resto) dentro de cada proyecto; engranaje → Ayuda y Ajustes. Decidida el 2026-12-28 (ese mismo día, antes: Inicio · Proyectos · Ayuda). Dentro de cada proyecto: Fases, Hoja, Acciones, Informe. |
 | Ordenador | La misma app en el navegador, a dos columnas, con los mismos datos. Es un uso principal. |
 | Copia de seguridad | En archivo, en la Fase 4 (adelantada desde la 6). |
 | Convenciones de cálculo | Las de Minitab por defecto, visibles, cambiables en Ajustes y anotadas en la exportación. El dueño no tiene Minitab: los casos de referencia salen de fuentes públicas (NIST, libros de texto, documentación de Minitab) con su fuente citada. |

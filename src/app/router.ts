@@ -25,7 +25,9 @@ export function workProjectId(path = currentPath()): string | null {
 }
 
 const inProject = (projectId: string | null) => (projectId ? `/proyectos/${projectId}` : '');
-/** «¿Qué necesitas?», fuera o dentro de un proyecto; con grupo, sus herramientas. */
+/** En «Herramientas» de un proyecto, la pestaña con las que no son las sugeridas para su tipo. */
+export const REST = 'resto';
+/** «¿Qué necesitas?» (con grupo, sus herramientas) o, dentro de un proyecto, «Herramientas» (con `REST`, el resto). */
 export const needsPath = (projectId: string | null = null, group?: string) => `${inProject(projectId)}/necesito${group ? `/${group}` : ''}`;
 /** La herramienta abierta, suelta o dentro de un proyecto. */
 export const toolPath = (toolId: string, projectId: string | null = null) => (projectId ? `${inProject(projectId)}/usar/${toolId}` : `/herramientas/${toolId}`);

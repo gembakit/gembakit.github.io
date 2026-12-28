@@ -91,14 +91,16 @@ primera línea y no de app de juguete):
 2. «¿Qué necesitas?»: cinco grupos (Tomar datos en planta, Saber cómo vamos,
    Encontrar el problema, Buscar la causa, Actuar y que no vuelva). Dentro se
    elige una pregunta («¿Qué se repite más?»), nunca un nombre técnico
-   suelto, y cada herramienta se presenta antes de abrirse. Está dentro del
-   proyecto (lo guardado va a él) y en Inicio, bajo las portadas (al guardar
-   se elige proyecto o se crea uno).
+   suelto, y cada herramienta se presenta antes de abrirse. Está en Inicio,
+   bajo las portadas (al guardar se elige proyecto o se crea uno). Dentro de
+   un proyecto se llama «Herramientas» (lo guardado va a él) y separa las
+   «Sugeridas» para su tipo del «Resto», las dos con los mismos cinco grupos
+   (pedido del dueño el 2026-12-28).
 3. El engranaje de Inicio: Ayuda, con el buscador por nombre técnico, Ajustes
    (tema, idioma, cuenta de Google, copia de seguridad), guía de uso, fórmulas
    y glosario.
 
-Dentro de cada proyecto, bajo su portada: «¿Qué necesitas?», «Te toca» (lo
+Dentro de cada proyecto, bajo su portada: «Herramientas», «Te toca» (lo
 siguiente que le falta) y cuatro pestañas: Fases (con sus herramientas y lo que falta para
 cerrar cada fase), Hoja, Acciones e Informe. Tipos de proyecto: DMAIC, Kaizen
 rápido, A3 · PDCA, Implantación 5S, Seguimiento de proceso y plantillas

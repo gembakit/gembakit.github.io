@@ -555,14 +555,28 @@ test('Crear proyecto: la portada de arriba sigue al tipo y al nombre, y toda la 
   expect(screen.getByText('Fugas')).toBeInTheDocument();
 });
 
-test('«¿Qué necesitas?» dentro de un proyecto: lo que se guarda va a ese proyecto sin preguntar', async () => {
+test('«Herramientas» dentro de un proyecto: sugeridas y resto por separado, y lo que se guarda va a ese proyecto sin preguntar', async () => {
   const user = userEvent.setup();
   const project = await createProject({ name: 'Proyecto de destino', type: 'dmaic', goal: '', fields: [] });
   await createProject({ name: 'Otro más reciente', type: 'kaizen', goal: '', fields: [] });
   window.location.hash = `#/proyectos/${project.id}`;
   render(<App />);
-  await user.click(await screen.findByRole('button', { name: /^(¿Qué necesitas\?|What do you need\?)$/ }));
-  await user.click(await screen.findByRole('button', { name: /^(Saber cómo vamos|See how we are doing)/ }));
+  expect(await screen.findByRole('heading', { level: 1, name: 'Proyecto de destino' })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: /¿Qué necesitas|What do you need/ })).toBeNull();
+  await user.click(screen.getByRole('button', { name: /^(Herramientas|Tools)$/ }));
+  const oee = /OEE/;
+  const group = /^(Saber cómo vamos|See how we are doing)$/;
+  expect(await screen.findByRole('heading', { level: 2, name: /^(Sugeridas para|Suggested for) DMAIC$/ })).toBeInTheDocument();
+  expect(screen.getByRole('heading', { level: 3, name: group })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: oee })).toBeNull();
+  // En «Resto» está lo demás, con los mismos grupos; la flecha de una herramienta vuelve a su pestaña.
+  await user.click(screen.getByRole('tab', { name: /^(Resto|Others)/ }));
+  expect(await screen.findByRole('heading', { level: 3, name: group })).toBeInTheDocument();
+  expect(screen.queryByRole('button', { name: /(DPMO y nivel sigma|DPMO and sigma level)$/ })).toBeNull();
+  await user.click(screen.getByRole('button', { name: oee }));
+  await user.click(await screen.findByRole('button', { name: /^(Volver|Back)$/ }));
+  expect(await screen.findByRole('tab', { name: /^(Resto|Others)/, selected: true })).toBeInTheDocument();
+  await user.click(screen.getByRole('tab', { name: /^(Sugeridas|Suggested)/ }));
   await user.click(await screen.findByRole('button', { name: /(DPMO y nivel sigma|DPMO and sigma level)$/ }));
   await user.click(await screen.findByRole('button', { name: /^(Empezar|Start)$/ }));
   await user.click(await screen.findByRole('button', { name: /Cargar ejemplo|Load example/ }));
@@ -576,7 +590,7 @@ test('«¿Qué necesitas?» dentro de un proyecto: lo que se guarda va a ese pro
   // La flecha vuelve por el mismo camino, sin salir del proyecto.
   await user.click(screen.getByRole('button', { name: /^(Volver|Back)$/ }));
   await user.click(await screen.findByRole('button', { name: /^(Volver|Back)$/ }));
-  await user.click(await screen.findByRole('button', { name: /^(Volver|Back)$/ }));
+  expect(await screen.findByRole('heading', { level: 1, name: /^(Herramientas|Tools)$/ })).toBeInTheDocument();
   await user.click(await screen.findByRole('button', { name: /^(Volver|Back)$/ }));
   expect(await screen.findByRole('heading', { level: 1, name: 'Proyecto de destino' })).toBeInTheDocument();
 });

@@ -18,7 +18,7 @@ describe('«Te toca»', () => {
     const at = (phase: string, ms: Analysis[] = [], as: Action[] = [], goal?: string) => nextStep(project('dmaic', phase, goal), ms, as, NOW);
     expect(at('definir', [], [], '')).toEqual({ kind: 'goal', path: '/proyectos/p1/editar' });
     expect(at('definir')).toEqual({ kind: 'nextPhase', phase: 'medir', path: '/proyectos/p1' });
-    expect(at('medir')).toEqual({ kind: 'baseline', path: '/proyectos/p1/necesito/datos' });
+    expect(at('medir')).toEqual({ kind: 'baseline', path: '/proyectos/p1/necesito' });
     expect(at('analizar')).toEqual({ kind: 'rootCause', path: '/proyectos/p1/necesito/causa/porques' });
     expect(at('mejorar')).toEqual({ kind: 'actions', path: '/proyectos/p1/acciones' });
     expect(at('mejorar', [], [a('open')])).toEqual({ kind: 'actionsDone', path: '/proyectos/p1/acciones' });
@@ -39,7 +39,7 @@ describe('«Te toca»', () => {
         const s = nextStep(project(type, phase, ''), [], [], NOW);
         for (const t of [MESSAGES.es, MESSAGES.en]) expect(t.home.steps[s.kind], `${type}/${phase}`).toBeTruthy();
       }
-    expect(nextStep(project('seguimiento', ''), [], [], NOW)).toEqual({ kind: 'measure', path: '/proyectos/p1/necesito/datos' });
+    expect(nextStep(project('seguimiento', ''), [], [], NOW)).toEqual({ kind: 'measure', path: '/proyectos/p1/necesito' });
   });
 
   test('en el Inicio va primero el último proyecto en el que se tocó algo, también una medición o una acción', () => {

@@ -1,6 +1,6 @@
 import type { Widen } from '../types';
 
-// Textos del Inicio (portadas de proyectos) y de «¿Qué necesitas?»: los cinco grupos, la
+// Textos del Inicio (portadas de proyectos), de «¿Qué necesitas?» y de «Herramientas»: los cinco grupos, la
 // presentación de cada herramienta (la pregunta que contesta, para qué sirve,
 // qué hace falta y un ejemplo de respuesta), la tarjeta «Te toca» del proyecto y Ayuda.
 
@@ -13,6 +13,13 @@ export interface ToolIntro {
 
 export const homeEs = {
   title: '¿Qué necesitas?',
+  toolbox: {
+    title: 'Herramientas',
+    suggested: 'Sugeridas',
+    rest: 'Resto',
+    suggestedFor: (type: string) => `Sugeridas para ${type}`,
+    restTitle: 'Resto de herramientas',
+  },
   yourTurn: 'Te toca',
   savesHere: 'Lo que guardes irá a este proyecto.',
   savesFree: 'Al guardar eliges en qué proyecto va, o creas uno nuevo.',
@@ -93,6 +100,13 @@ export const homeEs = {
 
 export const homeEn: Widen<typeof homeEs> = {
   title: 'What do you need?',
+  toolbox: {
+    title: 'Tools',
+    suggested: 'Suggested',
+    rest: 'Others',
+    suggestedFor: (type) => `Suggested for ${type}`,
+    restTitle: 'Other tools',
+  },
   yourTurn: 'Your next step',
   savesHere: 'What you save will go to this project.',
   savesFree: 'When you save, you choose which project it goes to, or create a new one.',

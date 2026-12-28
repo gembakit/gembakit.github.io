@@ -88,7 +88,7 @@ export function ProjectScreen({ id, tab: initialTab = 'fases' }: { id: string; t
       <ProjectHero project={project} onPhase={(ph) => void setPhase(ph)} />
       <div className="grid gap-2.5 md:grid-cols-2">
         <button type="button" onClick={() => navigate(needsPath(project.id))} className="press btn-primary flex min-h-16 items-center justify-between gap-3 rounded-[12px] px-5 text-left font-display text-[21px] font-bold text-on-accent">
-          {t.home.title}
+          {t.home.toolbox.title}
           <ArrowRight aria-hidden size={22} />
         </button>
         {step && (

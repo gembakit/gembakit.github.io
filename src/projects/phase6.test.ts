@@ -1,9 +1,9 @@
 import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { GembaDB, type Action, type Analysis, type Project } from '../data/db';
 import { MESSAGES } from '../i18n';
-import { findTool } from '../tools/registry';
+import { findTool, TOOLS } from '../tools/registry';
 import { porquesExample } from '../tools/porques/model';
-import { PHASE_GUIDE, phaseChecks } from './phaseGuide';
+import { PHASE_GUIDE, phaseChecks, suggestedTools } from './phaseGuide';
 import { projectReport } from './report';
 import { addAction, createProject, saveMeasurement } from './store';
 import { PHASES, PROJECT_TYPES } from './model';
@@ -23,6 +23,18 @@ describe('guía de fases', () => {
         }
       }
     }
+  });
+
+  test('las sugeridas de cada tipo existen y son la parte menor o poco más de la mitad del total', () => {
+    for (const type of PROJECT_TYPES) {
+      const ids = [...suggestedTools(type)];
+      for (const id of ids) expect(findTool(id), id).toBeDefined();
+      expect(ids.length, type).toBeGreaterThanOrEqual(4);
+      expect(ids.length, type).toBeLessThanOrEqual(12);
+      expect(ids.length, type).toBeLessThan(TOOLS.length);
+    }
+    expect(suggestedTools('5s').has('auditoria5s')).toBe(true);
+    expect(suggestedTools('kaizen').has('capacidad')).toBe(false);
   });
 
   test('lo que falta para cerrar una fase sale de lo que tiene el proyecto', () => {

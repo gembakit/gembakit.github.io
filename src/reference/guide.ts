@@ -44,10 +44,11 @@ export const GUIDE: readonly GuideTopic[] = [
         'Arriba a la derecha, el engranaje abre la Ayuda, con los Ajustes dentro. Con dos proyectos o más sale a su lado «Todos los proyectos»: la lista entera, con lo que vence, para saltar a uno sin deslizar.',
         'Abajo hay un único botón, «Inicio», en todas las pantallas. Desde un proyecto te devuelve a su portada; si ya estás en Inicio, a la primera.',
         '«¿Qué necesitas?» da cinco opciones: «Tomar datos en planta», «Saber cómo vamos», «Encontrar el problema», «Buscar la causa» y «Actuar y que no vuelva». Dentro de cada una eliges una pregunta, por ejemplo «¿Qué se repite más?».',
-        '«¿Qué necesitas?» está en dos sitios. Dentro de un proyecto, lo que guardes va a ese proyecto sin preguntar. En Inicio, debajo de las portadas, sirve para trabajar sin proyecto: al guardar eliges uno de la lista o creas uno nuevo.',
+        '«¿Qué necesitas?» está en Inicio, debajo de las portadas, y sirve para trabajar sin proyecto: al guardar eliges uno de la lista o creas uno nuevo.',
+        'Dentro de un proyecto el botón se llama «Herramientas», y lo que guardes va a ese proyecto sin preguntar. Tiene dos pestañas: «Sugeridas», las propias de ese tipo de proyecto, y «Resto», todas las demás. Las dos están repartidas en los mismos cinco grupos.',
         'Al elegir una pregunta ves para qué sirve la herramienta, un ejemplo de lo que responde y qué necesitas tener. «Empezar» la abre.',
         'Para volver atrás desde una herramienta, usa la flecha de arriba a la izquierda o el botón Atrás del teléfono.',
-        'Para capturar en planta entra en «¿Qué necesitas?» › «Tomar datos en planta»: cronómetro de ciclos, hoja de conteo, recorrido de desperdicios con fotos o auditoría 5S. En el cronómetro y la hoja de conteo, lo que llevas se guarda a cada toque: si la app se cierra, sigue donde estaba.',
+        'Para capturar en planta entra en «¿Qué necesitas?» › «Tomar datos en planta», o en «Herramientas» dentro del proyecto: cronómetro de ciclos, hoja de conteo, recorrido de desperdicios con fotos o auditoría 5S. En el cronómetro y la hoja de conteo, lo que llevas se guarda a cada toque: si la app se cierra, sigue donde estaba.',
       ],
     },
     en: {
@@ -57,10 +58,11 @@ export const GUIDE: readonly GuideTopic[] = [
         'At the top right, the gear opens Help, with Settings inside. With two or more projects, “All projects” appears next to it: the full list, with what is due, to jump to one without swiping.',
         'At the bottom there is a single button, “Home”, on every screen. From a project it takes you back to its cover; if you are already on Home, to the first one.',
         '“What do you need?” gives five options: “Collect data on the floor”, “See how we are doing”, “Find the problem”, “Look for the cause” and “Act and keep it fixed”. Inside each one you choose a question, for example “What repeats most?”.',
-        '“What do you need?” is in two places. Inside a project, what you save goes to that project without asking. On Home, below the covers, it lets you work without a project: when you save, you choose one from the list or create a new one.',
+        '“What do you need?” is on Home, below the covers, and lets you work without a project: when you save, you choose one from the list or create a new one.',
+        'Inside a project the button is called “Tools”, and what you save goes to that project without asking. It has two tabs: “Suggested”, the ones that suit that type of project, and “Others”, all the rest. Both are split into the same five groups.',
         'When you choose a question you see what the tool is for, an example of its answer and what you need to have. “Start” opens it.',
         'To go back from a tool, use the arrow at the top left or the phone’s Back button.',
-        'To capture on the shop floor go to “What do you need?” › “Collect data on the floor”: cycle stopwatch, tally sheet, waste walk with photos or 5S audit. In the stopwatch and the tally sheet, what you have so far is saved with every tap: if the app closes, it carries on where it was.',
+        'To capture on the shop floor go to “What do you need?” › “Collect data on the floor”, or to “Tools” inside the project: cycle stopwatch, tally sheet, waste walk with photos or 5S audit. In the stopwatch and the tally sheet, what you have so far is saved with every tap: if the app closes, it carries on where it was.',
       ],
     },
   },
@@ -76,7 +78,7 @@ export const GUIDE: readonly GuideTopic[] = [
         '«Congelar» deja una medición fija, por ejemplo la línea base de la fase Medir: sus datos ya no cambian hasta que la descongeles.',
         'El proyecto tiene cuatro pestañas: Fases, Hoja (su hoja de Google), Acciones e Informe.',
         'La cabecera enseña las fases en grande: cuáles están completadas (✓), cuál es la actual y cuáles faltan. Toca una para hacerla la actual: las anteriores quedan completadas y las mediciones nuevas se guardan en ella. Debajo, «Te toca» dice lo siguiente que le falta al proyecto (las acciones vencidas, primero) y te lleva allí. En la pestaña Fases están las notas, el objetivo, las mediciones agrupadas por fase y los hitos.',
-        'Al final de Fases, «Sugerencias» viene plegado. Al abrirlo enseña, solo para la fase actual, «Qué hacer en esta fase» (con ✓ lo hecho) y «Herramientas que puedes usar»: toca una y lo que guardes irá a este proyecto. Es una guía: puedes cambiar de fase aunque falte algo. Para elegir otra, usa «¿Qué necesitas?». Borrar un proyecto o una medición se puede deshacer al momento.',
+        'Al final de Fases, «Sugerencias» viene plegado. Al abrirlo enseña, solo para la fase actual, «Qué hacer en esta fase» (con ✓ lo hecho) y «Herramientas que puedes usar»: toca una y lo que guardes irá a este proyecto. Es una guía: puedes cambiar de fase aunque falte algo. Para elegir otra, usa «Herramientas», arriba. Borrar un proyecto o una medición se puede deshacer al momento.',
         'En Informe, primero eliges en «Qué incluir» qué entra: las mediciones (todas, o una a una con la flecha de al lado), las acciones y los hitos; el tipo, la fase y el objetivo van siempre. «Crear PDF del proyecto» junta lo elegido, cada medición con su resultado y su conclusión. «Copiar contexto para IA» copia lo mismo en texto, para pegarlo en Claude, Gemini u otra IA y preguntarle; la app no envía nada a ninguna IA.',
         'Con dos mediciones o más aparece «Filtrar y ordenar»: por herramienta, fase y cualquier dato de contexto (Equipo, Puesto…), combinables, y por fecha o por resultado. Por resultado solo cuando queda una sola herramienta, porque no tiene sentido ordenar juntos un RTY y un DPMO. El filtro se mantiene al entrar en una medición y volver.',
         'En «Hitos» apunta lo que hiciste y cuándo, por ejemplo «implantación 5S en la llenadora», con una nota. Más adelante se verán marcados en los gráficos de Evolución, para comparar el antes y el después.',
@@ -96,7 +98,7 @@ export const GUIDE: readonly GuideTopic[] = [
         '“Freeze” fixes a measurement, for example the Measure-phase baseline: its data no longer change until you unfreeze it.',
         'The project has four tabs: Phases, Sheet (its Google sheet), Actions and Report.',
         'The header shows the phases in large letters: which ones are completed (✓), which is current and which are left. Tap one to make it current: the earlier ones show as completed and new measurements are saved to it. Below, “Your next step” says what the project needs next (overdue actions first) and takes you there. The Phases tab has the notes, the goal, the measurements grouped by phase and the milestones.',
-        'At the end of Phases, “Suggestions” comes folded. Open it to see, for the current phase only, “What to do in this phase” (with ✓ for what is done) and “Tools you can use”: tap one and what you save will go to this project. It is a guide: you can change phase even if something is missing. To choose another one, use “What do you need?”. Deleting a project or a measurement can be undone straight away.',
+        'At the end of Phases, “Suggestions” comes folded. Open it to see, for the current phase only, “What to do in this phase” (with ✓ for what is done) and “Tools you can use”: tap one and what you save will go to this project. It is a guide: you can change phase even if something is missing. To choose another one, use “Tools”, at the top. Deleting a project or a measurement can be undone straight away.',
         'In Report, first choose under “What to include” what goes in: the measurements (all of them, or one by one with the arrow beside them), the actions and the milestones; the type, phase and goal always go in. “Create project PDF” brings together what you chose, each measurement with its result and conclusion. “Copy context for AI” copies the same as text, to paste into Claude, Gemini or another AI and ask it; the app sends nothing to any AI.',
         'With two or more measurements, “Filter and sort” appears: by tool, phase and any context detail (Crew, Station…), combined, and by date or by result. By result only when a single tool is left, because sorting an RTY and a DPMO together makes no sense. The filter is kept when you open a measurement and come back.',
         'Under “Milestones”, note what you did and when, for example “5S rollout on the filler”, with a note. Later they will be marked on the Evolution charts, to compare before and after.',
@@ -198,7 +200,7 @@ export const GUIDE: readonly GuideTopic[] = [
     es: {
       title: 'Causa y acción',
       body: [
-        'En «¿Qué necesitas?», «Buscar la causa» tiene los 5 porqués y la espina de pescado; «Actuar y que no vuelva», el informe A3, el evento Kaizen, el plan de control y la lista de acciones. Son documentos: se rellenan por apartados, con «Cargar ejemplo» para ver uno hecho.',
+        'En «¿Qué necesitas?», y en «Herramientas» dentro de un proyecto, «Buscar la causa» tiene los 5 porqués y la espina de pescado; «Actuar y que no vuelva», el informe A3, el evento Kaizen, el plan de control y la lista de acciones. Son documentos: se rellenan por apartados, con «Cargar ejemplo» para ver uno hecho.',
         'Cada documento se guarda en un proyecto como una medición más y se exporta a la hoja de Google o a PDF desde «Exportar».',
         'Las acciones viven en cada proyecto, en la pestaña «Acciones»: qué, quién, para cuándo y su estado. Las vencidas salen en rojo, con icono y texto, en el proyecto y en la lista de proyectos.',
       ],
@@ -206,7 +208,7 @@ export const GUIDE: readonly GuideTopic[] = [
     en: {
       title: 'Cause and action',
       body: [
-        'Under “What do you need?”, “Look for the cause” has the 5 whys and the fishbone; “Act and keep it fixed”, the A3 report, the Kaizen event, the control plan and the action list. They are documents: you fill them in section by section, with “Load example” to see a finished one.',
+        'Under “What do you need?”, and under “Tools” inside a project, “Look for the cause” has the 5 whys and the fishbone; “Act and keep it fixed”, the A3 report, the Kaizen event, the control plan and the action list. They are documents: you fill them in section by section, with “Load example” to see a finished one.',
         'Each document is saved to a project like any other measurement and exported to a Google Sheet or a PDF from “Export”.',
         'Actions live in each project, in the “Actions” tab: what, who, by when and their status. Overdue ones appear in red, with an icon and text, in the project and in the project list.',
       ],
@@ -263,7 +265,7 @@ export const GUIDE: readonly GuideTopic[] = [
     es: {
       title: 'Cómo es cada herramienta',
       body: [
-        'Las herramientas están en «¿Qué necesitas?», repartidas en cinco grupos según lo que necesitas. Si ya sabes el nombre técnico de una (Pareto, OEE, Cpk…), escríbelo en Ayuda (el engranaje de Inicio), en «¿Ya sabes el nombre de la herramienta?».',
+        'Las herramientas están en «¿Qué necesitas?» (en Inicio) y en «Herramientas» (dentro de cada proyecto), repartidas en cinco grupos según lo que necesitas. Si ya sabes el nombre técnico de una (Pareto, OEE, Cpk…), escríbelo en Ayuda (el engranaje de Inicio), en «¿Ya sabes el nombre de la herramienta?».',
         'Todas tienen los mismos cuatro bloques, siempre en este orden: Datos (lo que metes), Resultado (el número o gráfico principal), Cómo leerlo (la conclusión en una frase, los avisos y el error típico) y Acciones (guardar, exportar y ver la fórmula).',
         'Si no sabes por dónde empezar, pulsa «Cargar ejemplo»: verás un caso resuelto y publicado, con el resultado que se espera.',
         'Arriba de cada herramienta, «Cómo usarla» se despliega con los pasos para usarla bien.',
@@ -274,7 +276,7 @@ export const GUIDE: readonly GuideTopic[] = [
     en: {
       title: 'How every tool works',
       body: [
-        'The tools are under “What do you need?”, in five groups according to what you need. If you already know the technical name of one (Pareto, OEE, Cpk…), type it in Help (the gear on Home), under “Do you already know the tool’s name?”.',
+        'The tools are under “What do you need?” (on Home) and “Tools” (inside each project), in five groups according to what you need. If you already know the technical name of one (Pareto, OEE, Cpk…), type it in Help (the gear on Home), under “Do you already know the tool’s name?”.',
         'They all have the same four blocks, always in this order: Data (what you enter), Result (the main number or chart), How to read it (the conclusion in one sentence, the warnings and the typical mistake) and Actions (save, export and see the formula).',
         'If you do not know where to start, tap “Load example”: you will see a solved, published case with the expected result.',
         'At the top of every tool, “How to use it” opens with the steps to use it well.',

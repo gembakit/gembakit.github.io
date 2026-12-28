@@ -26,13 +26,13 @@ export function nextStep(project: Project, measurements: Analysis[], actions: Ac
   if (overdue > 0) return { kind: 'overdue', count: overdue, path: `${home}/acciones` };
 
   const phases = PHASES[project.type];
-  if (phases.length === 0) return { kind: 'measure', path: needsPath(project.id, 'datos') };
+  if (phases.length === 0) return { kind: 'measure', path: needsPath(project.id) };
 
   const missing = phaseChecks(project, project.phase, measurements, actions).find((c) => !c.done);
   if (missing) {
     const paths: Record<Check, string> = {
       goal: `${home}/editar`,
-      baseline: needsPath(project.id, 'datos'),
+      baseline: needsPath(project.id),
       rootCause: introPath('porques', project.id),
       a3: introPath('a3', project.id),
       actions: `${home}/acciones`,

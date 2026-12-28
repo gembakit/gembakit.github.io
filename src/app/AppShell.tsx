@@ -5,10 +5,11 @@ import { findTool } from '../tools/registry';
 import { CATEGORIES } from '../tools/types';
 import { HomeButton } from './Nav';
 import { HealthBanner } from './HealthBanner';
-import { navigate, useRoute } from './router';
+import { navigate, REST, useRoute } from './router';
 import { HomeScreen, showOnHome } from './screens/HomeScreen';
 import { NeedsScreen } from './screens/NeedsScreen';
 import { GroupScreen } from './screens/GroupScreen';
+import { ProjectToolsScreen } from './screens/ProjectToolsScreen';
 import { ToolIntroScreen } from './screens/ToolIntroScreen';
 import { HelpScreen } from './screens/HelpScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
@@ -97,7 +98,7 @@ export function AppShell({ persisted }: { persisted: boolean | null }) {
     );
   }
 
-  // «¿Qué necesitas?» y las herramientas existen sueltas y dentro de un proyecto (#/proyectos/<id>/…).
+  // Las herramientas existen sueltas, desde «¿Qué necesitas?», y dentro de un proyecto, desde «Herramientas» (#/proyectos/<id>/…).
   const inside = section === 'proyectos' && !!sub && (kind === 'necesito' || kind === 'usar');
   const needs = section === 'necesito' || (inside && kind === 'necesito');
   const groupId = section === 'necesito' ? sub : needs ? third : undefined;
@@ -109,6 +110,7 @@ export function AppShell({ persisted }: { persisted: boolean | null }) {
   if (section === 'herramientas' && sub) screen = <ToolRoute key={sub} id={sub} />;
   else if (inside && kind === 'usar' && third) screen = <ToolRoute key={`${sub}-${third}`} id={third} />;
   else if (intro) screen = <ToolIntroScreen key={intro.id} tool={intro} />;
+  else if (needs && inside) screen = <ProjectToolsScreen key={sub} projectId={sub} rest={third === REST} />;
   else if (group) screen = <GroupScreen key={group} group={group} />;
   else if (needs) screen = <NeedsScreen />;
   else if (section === 'ayuda') screen = <HelpScreen />;

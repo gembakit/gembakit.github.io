@@ -146,7 +146,7 @@ export const es = {
     phase: 'Fase',
     goal: 'Objetivo',
     measurements: 'Mediciones',
-    noMeasurements: 'Todavía no hay mediciones. Pulsa «¿Qué necesitas?», elige una herramienta y guarda su resultado.',
+    noMeasurements: 'Todavía no hay mediciones. Pulsa «Herramientas», elige una herramienta y guarda su resultado.',
     phaseChanged: (p: string) => `Fase actual: ${p}`,
     deleteProject: 'Borrar proyecto',
     deleted: (p: string) => `Proyecto «${p}» borrado`,
