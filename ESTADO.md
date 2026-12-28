@@ -350,7 +350,13 @@ se añaden funciones nuevas (6b y «Proyecto modelo», en pausa).
      A3 10, 5S 4, Seguimiento 8. **Falta que el dueño valide las listas.**
    - La franja crema del pie en su Android es el color con el que instaló la
      app (`background_color` antiguo, #F4EEE4); el manifiesto ya es negro.
+   - «Notas de resumen», al final de Fases (pedido del dueño el 2026-12-28).
    **Falta que el dueño lo pruebe en su Android.**
+   El dueño señala el problema de fondo (2026-12-28): no hay un flujo de
+   trabajo coherente; las herramientas no usan los datos del proyecto ni se
+   pasan datos entre ellas (solo el OEE recupera las categorías de su última medición). Se le
+   propone rehacer el proyecto antes de seguir con 3 y 4; **esperando su
+   respuesta.**
 3. [ ] Las herramientas por dentro, una a una, empezando por Pareto: un dato
    por pantalla, la respuesta en una frase y «Siguiente».
 4. [ ] El proyecto como un camino de pasos, con lo hecho y lo que toca.

@@ -104,8 +104,6 @@ export function ProjectScreen({ id, tab: initialTab = 'fases' }: { id: string; t
 
       <ProjectTabs value={tab} onChange={setTab} />
 
-      {tab === 'fases' && <SummaryNotes project={project} />}
-
       {tab === 'fases' && project.goal && (
         <button type="button" onClick={() => navigate(`/proyectos/${project.id}/editar`)} className="press tap grid grid-cols-[minmax(0,1fr)_20px] items-center gap-3 rounded-[14px] p-4 text-left">
           <span className="flex min-w-0 flex-col gap-1.5">
@@ -187,6 +185,7 @@ export function ProjectScreen({ id, tab: initialTab = 'fases' }: { id: string; t
       )}
 
       {tab === 'fases' && <SuggestionsPanel project={project} />}
+      {tab === 'fases' && <SummaryNotes project={project} />}
       {tab === 'hoja' && <SheetCard projectId={project.id} />}
       {tab === 'informe' && <ReportPanel projectId={project.id} />}
 
