@@ -11,6 +11,7 @@ import { Button } from './Button';
 import { BottomAction, Card, DetailHeader, Label, Screen } from './Layout';
 import { useToast } from './Toast';
 import { navigate } from '../app/router';
+import { introPath } from '../tools/registry';
 
 export interface Reading {
   /** Conclusión en una frase. */
@@ -116,7 +117,7 @@ export function ToolTemplate({
       <DetailHeader
         title={name}
         subtitle={saved ? saved.project.name : subtitle}
-        onBack={() => navigate(saved ? projectPath : '/herramientas')}
+        onBack={() => navigate(saved ? projectPath : introPath(toolId))}
         backLabel={t.common.back}
       />
       {saved && <MeasurementPanel saved={saved} />}

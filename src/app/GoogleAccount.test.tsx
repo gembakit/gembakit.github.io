@@ -42,7 +42,7 @@ afterEach(() => {
 
 const folders = () => [...google.files.values()].filter((f) => f.mimeType === 'application/vnd.google-apps.folder' && !f.trashed);
 
-test('bienvenida la primera vez: «Seguir sin cuenta» lleva a Proyectos y no vuelve a salir', async () => {
+test('bienvenida la primera vez: «Seguir sin cuenta» lleva a Inicio y no vuelve a salir', async () => {
   const user = userEvent.setup();
   const { unmount } = render(<App />);
   expect(await screen.findByRole('heading', { level: 1, name: /La mejora continua, en tu bolsillo|Continuous improvement, in your pocket/ })).toBeInTheDocument();
@@ -50,10 +50,10 @@ test('bienvenida la primera vez: «Seguir sin cuenta» lleva a Proyectos y no vu
   // Las carpetas de Drive solo se explican al pulsar «Conectar con Google».
   expect(screen.queryByText(/Copias de seguridad|Backups/)).toBeNull();
   await user.click(screen.getByRole('button', { name: /Seguir sin cuenta|Continue without an account/ }));
-  expect(await screen.findByRole('heading', { level: 1, name: /Proyectos|Projects/ })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { level: 1, name: /¿Qué necesitas|What do you need/ })).toBeInTheDocument();
   unmount();
   render(<App />);
-  expect(await screen.findByRole('heading', { level: 1, name: /Proyectos|Projects/ })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { level: 1, name: /¿Qué necesitas|What do you need/ })).toBeInTheDocument();
 });
 
 test('conectar en la bienvenida crea Gemba Kit con sus tres carpetas en el Drive de esa cuenta', async () => {
@@ -71,7 +71,7 @@ test('conectar en la bienvenida crea Gemba Kit con sus tres carpetas en el Drive
   expect(all.filter((f) => f.parents.includes(root.id)).map((f) => f.name).sort()).toEqual(expect.arrayContaining([expect.stringMatching(/^(Copias de seguridad|Backups)$/), expect.stringMatching(/^(Proyectos|Projects)$/), expect.stringMatching(/^(Sueltas|Loose)$/)]));
   expect(screen.getByRole('link', { name: /Abrir la carpeta en Drive|Open the folder in Drive/ })).toHaveAttribute('href', expect.stringContaining(root.id));
   await user.click(screen.getByRole('button', { name: /^(Empezar|Start)$/ }));
-  expect(await screen.findByRole('heading', { level: 1, name: /Proyectos|Projects/ })).toBeInTheDocument();
+  expect(await screen.findByRole('heading', { level: 1, name: /¿Qué necesitas|What do you need/ })).toBeInTheDocument();
 });
 
 test('Ajustes: desconectar retira el permiso y otra cuenta tiene sus propias carpetas', async () => {

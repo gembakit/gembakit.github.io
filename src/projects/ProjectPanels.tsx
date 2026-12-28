@@ -7,13 +7,13 @@ import { Check } from '../tools/form';
 import { Card } from '../ui/Layout';
 import { useToast } from '../ui/Toast';
 import { PrintNow } from '../ui/PrintDoc';
-import { findTool } from '../tools/registry';
+import { findTool, introPath } from '../tools/registry';
 import { APP_VERSION } from '../version';
 import type { SheetDef } from '../sheet/types';
-import { navigate } from '../app/router';
+import { openIntro } from '../app/router';
 import { formatHeadline, useLive } from './live';
-import { latest, listActions, listMeasurements, listMilestones, rememberLast } from './store';
-import { NEEDS, PHASE_GUIDE, phaseChecks } from './phaseGuide';
+import { latest, listActions, listMeasurements, listMilestones, rememberProject } from './store';
+import { PHASE_GUIDE, phaseChecks } from './phaseGuide';
 import { projectReport, type ReportInclude } from './report';
 
 export const PROJECT_TABS = ['fases', 'hoja', 'acciones', 'informe'] as const;
@@ -46,10 +46,10 @@ export function ProjectTabs({ value, onChange }: { value: ProjectTab; onChange: 
   );
 }
 
-/** Abre una herramienta; con proyecto, lo deja elegido para guardar. */
+/** Abre la presentación de una herramienta; con proyecto, lo deja elegido para guardar. */
 async function openTool(projectId: string | undefined, toolId: string) {
-  if (projectId) await rememberLast(projectId, {});
-  navigate(`/herramientas/${toolId}`);
+  if (projectId) await rememberProject(projectId);
+  openIntro(introPath(toolId));
 }
 
 export function ToolChip({ projectId, toolId }: { projectId?: string; toolId: string }) {
@@ -123,32 +123,6 @@ export function SuggestionsPanel({ project }: { project: Project }) {
         </div>
       )}
     </section>
-  );
-}
-
-/** Lista plegable de necesidades, cada una con sus herramientas (también en Referencia). */
-export function NeedsList({ projectId }: { projectId?: string }) {
-  const { t } = useI18n();
-  const x = t.projectPlus;
-  const [open, setOpen] = useState<string | null>(null);
-  return (
-      <ul className="flex flex-col">
-        {NEEDS.map((n) => (
-          <li key={n.key} className="border-b border-line last:border-b-0">
-            <button type="button" aria-expanded={open === n.key} onClick={() => setOpen(open === n.key ? null : n.key)} className="grid min-h-12 w-full grid-cols-[minmax(0,1fr)_20px] items-center gap-2 py-2 text-left text-[15px] font-semibold">
-              {x.needs[n.key]}
-              <ChevronDown aria-hidden size={18} className={`text-muted transition-transform ${open === n.key ? 'rotate-180' : ''}`} />
-            </button>
-            {open === n.key && (
-              <div className="flex flex-wrap gap-2 pb-3">
-                {n.tools.map((id) => (
-                  <ToolChip key={id} projectId={projectId} toolId={id} />
-                ))}
-              </div>
-            )}
-          </li>
-        ))}
-      </ul>
   );
 }
 

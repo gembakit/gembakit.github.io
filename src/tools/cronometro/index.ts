@@ -5,7 +5,7 @@ import type { ToolDef } from '../types';
 // Cronómetro de ciclos (docs/fichas/fase-4.md, ficha 1).
 export const cronometroTool: ToolDef = {
   id: 'cronometro',
-  category: 'capturar',
+  category: 'datos',
   icon: Timer,
   text: (t) => ({ name: t.tools.cronometro.name, summary: t.tools.cronometro.summary }),
   Screen: lazy(() => import('./CronometroTool')),

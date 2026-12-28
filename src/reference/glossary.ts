@@ -1,7 +1,7 @@
 import type { Language } from '../i18n/types';
 import { OWNER_TERMS } from './glossary-owner';
 
-// Glosario de la sección Referencia y de las siglas tocables.
+// Glosario de la sección Ayuda y de las siglas tocables.
 // Cada término lleva su texto en los dos idiomas (una prueba lo comprueba).
 // Las definiciones se redactan con palabras propias: el código es público.
 

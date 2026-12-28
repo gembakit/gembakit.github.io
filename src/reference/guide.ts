@@ -1,6 +1,6 @@
 import type { Language } from '../i18n/types';
 
-// Guía de uso de la sección Referencia: cómo funciona la app en general.
+// Guía de uso de la sección Ayuda: cómo funciona la app en general.
 // La guía de cada herramienta vive con la herramienta y se añade al
 // construirla. Cada tema lleva su texto en los dos idiomas (una prueba lo
 // comprueba). Cuando cambie la app, cambia también esto.
@@ -40,19 +40,25 @@ export const GUIDE: readonly GuideTopic[] = [
     es: {
       title: 'Moverte por la app',
       body: [
-        'Abajo tienes la barra con Proyectos (el inicio), Herramientas, el botón central Capturar, Referencia y Ajustes. En el ordenador, la misma barra está a la izquierda.',
+        'Abajo tienes tres botones: Inicio, Proyectos y Ayuda. En el ordenador, los mismos tres están a la izquierda. Los Ajustes están dentro de Ayuda.',
+        'Inicio pregunta «¿Qué necesitas?» y te da cinco opciones: «Tomar datos en planta», «Saber cómo vamos», «Encontrar el problema», «Buscar la causa» y «Actuar y que no vuelva». Dentro de cada una eliges una pregunta, por ejemplo «¿Qué se repite más?».',
+        'Al elegir una pregunta ves para qué sirve la herramienta, un ejemplo de lo que responde y qué necesitas tener. «Empezar» la abre.',
+        'Si tienes algún proyecto, arriba del Inicio sale «Te toca» con lo siguiente que le falta al último proyecto en el que trabajaste: tócalo y te lleva allí. Las acciones vencidas salen primero.',
         'Para volver atrás desde una herramienta, usa la flecha de arriba a la izquierda o el botón Atrás del teléfono.',
         'Las herramientas se pueden usar sin guardar. Para guardar un resultado, va dentro de un proyecto (ver «Proyectos y mediciones»).',
-        'El botón central «+» es para capturar en planta: eliges el proyecto (sale el último que usaste) y qué capturas: cronómetro de ciclos, hoja de conteo, recorrido de desperdicios con fotos o auditoría 5S. Lo que estás capturando se guarda a cada toque: si la app se cierra, sigue donde estaba.',
+        'Para capturar en planta entra en Inicio › «Tomar datos en planta»: cronómetro de ciclos, hoja de conteo, recorrido de desperdicios con fotos o auditoría 5S. En el cronómetro y la hoja de conteo, lo que llevas se guarda a cada toque: si la app se cierra, sigue donde estaba.',
       ],
     },
     en: {
       title: 'Getting around',
       body: [
-        'At the bottom you have the bar with Projects (the home screen), Tools, the central Capture button, Reference and Settings. On a computer, the same bar is on the left.',
+        'At the bottom you have three buttons: Home, Projects and Help. On a computer, the same three are on the left. Settings are inside Help.',
+        'Home asks “What do you need?” and gives you five options: “Collect data on the floor”, “See how we are doing”, “Find the problem”, “Look for the cause” and “Act and keep it fixed”. Inside each one you choose a question, for example “What repeats most?”.',
+        'When you choose a question you see what the tool is for, an example of its answer and what you need to have. “Start” opens it.',
+        'If you have any project, the top of Home shows “Your next step” with what the last project you worked on needs next: tap it and it takes you there. Overdue actions come first.',
         'To go back from a tool, use the arrow at the top left or the phone’s Back button.',
         'The tools can be used without saving. To save a result, it goes inside a project (see “Projects and measurements”).',
-        'The central “+” button is for capturing on the shop floor: you choose the project (the last one you used comes up) and what you capture: cycle stopwatch, tally sheet, waste walk with photos or 5S audit. What you are capturing is saved with every tap: if the app closes, it carries on where it was.',
+        'To capture on the shop floor go to Home › “Collect data on the floor”: cycle stopwatch, tally sheet, waste walk with photos or 5S audit. In the stopwatch and the tally sheet, what you have so far is saved with every tap: if the app closes, it carries on where it was.',
       ],
     },
   },
@@ -67,14 +73,14 @@ export const GUIDE: readonly GuideTopic[] = [
         '«Congelar» deja una medición fija, por ejemplo la línea base de la fase Medir: sus datos ya no cambian hasta que la descongeles.',
         'El proyecto tiene cuatro pestañas arriba: Fases, Hoja (su hoja de Google), Acciones e Informe.',
         'En Fases, el recorrido de fases enseña cuáles están completadas (✓), cuál es la actual y cuáles faltan. Toca una para hacerla la actual: las anteriores quedan completadas y las mediciones nuevas se guardan en ella. Debajo están las mediciones agrupadas por fase y los hitos.',
-        'Al final de Fases, «Sugerencias» viene plegado. Al abrirlo enseña, solo para la fase actual, «Qué hacer en esta fase» (con ✓ lo hecho) y «Herramientas que puedes usar»: toca una y lo que guardes irá a este proyecto. Es una guía: puedes cambiar de fase aunque falte algo. Para ver qué herramienta sirve para cada situación, en todo el proyecto, mira Referencia → «¿Qué herramienta uso?». Borrar un proyecto o una medición se puede deshacer al momento.',
+        'Al final de Fases, «Sugerencias» viene plegado. Al abrirlo enseña, solo para la fase actual, «Qué hacer en esta fase» (con ✓ lo hecho) y «Herramientas que puedes usar»: toca una y lo que guardes irá a este proyecto. Es una guía: puedes cambiar de fase aunque falte algo. Para elegir otra, «Elegir qué hacer» te lleva al Inicio. Borrar un proyecto o una medición se puede deshacer al momento.',
         'En Informe, primero eliges en «Qué incluir» qué entra: las mediciones (todas, o una a una con la flecha de al lado), las acciones y los hitos; el tipo, la fase y el objetivo van siempre. «Crear PDF del proyecto» junta lo elegido, cada medición con su resultado y su conclusión. «Copiar contexto para IA» copia lo mismo en texto, para pegarlo en Claude, Gemini u otra IA y preguntarle; la app no envía nada a ninguna IA.',
         'Con dos mediciones o más aparece «Filtrar y ordenar»: por herramienta, fase y cualquier dato de contexto (Equipo, Puesto…), combinables, y por fecha o por resultado. Por resultado solo cuando queda una sola herramienta, porque no tiene sentido ordenar juntos un RTY y un DPMO. El filtro se mantiene al entrar en una medición y volver.',
         'En «Hitos» apunta lo que hiciste y cuándo, por ejemplo «implantación 5S en la llenadora», con una nota. Más adelante se verán marcados en los gráficos de Evolución, para comparar el antes y el después.',
         'El lápiz de arriba edita el proyecto: nombre, objetivo, tipo y campos de contexto. En una medición guardada, el lápiz corrige su nombre, fase, fecha, contexto y nota sin crear una versión nueva, también si está congelada.',
         'El reloj de arriba abre el historial de versiones del proyecto (ver «Historial de versiones»).',
         'Todo se guarda en este aparato. Cada proyecto puede tener su hoja de Google, que la app mantiene al día (ver «Hoja de Google del proyecto»). Haz copias de seguridad (ver «Copia de seguridad»).',
-        'Si el almacenamiento del teléfono tarda o no responde, aparece un aviso arriba con «Recargar» y «Copiar detalles»; tus datos no se pierden. El mismo registro técnico está en Ajustes → Diagnóstico: cópialo y pégalo en el chat si algo va lento.',
+        'Si el almacenamiento del teléfono tarda o no responde, aparece un aviso arriba con «Recargar» y «Copiar detalles»; tus datos no se pierden. El mismo registro técnico está en Ayuda › Ajustes → Diagnóstico: cópialo y pégalo en el chat si algo va lento.',
       ],
     },
     en: {
@@ -86,14 +92,14 @@ export const GUIDE: readonly GuideTopic[] = [
         '“Freeze” fixes a measurement, for example the Measure-phase baseline: its data no longer change until you unfreeze it.',
         'The project has four tabs at the top: Phases, Sheet (its Google sheet), Actions and Report.',
         'In Phases, the phase track shows which phases are completed (✓), which is current and which are left. Tap one to make it current: the earlier ones show as completed and new measurements are saved to it. Below are the measurements grouped by phase and the milestones.',
-        'At the end of Phases, “Suggestions” comes folded. Open it to see, for the current phase only, “What to do in this phase” (with ✓ for what is done) and “Tools you can use”: tap one and what you save will go to this project. It is a guide: you can change phase even if something is missing. To see which tool fits each situation across the whole project, see Reference → “Which tool do I use?”. Deleting a project or a measurement can be undone straight away.',
+        'At the end of Phases, “Suggestions” comes folded. Open it to see, for the current phase only, “What to do in this phase” (with ✓ for what is done) and “Tools you can use”: tap one and what you save will go to this project. It is a guide: you can change phase even if something is missing. To choose another one, “Choose what to do” takes you to Home. Deleting a project or a measurement can be undone straight away.',
         'In Report, first choose under “What to include” what goes in: the measurements (all of them, or one by one with the arrow beside them), the actions and the milestones; the type, phase and goal always go in. “Create project PDF” brings together what you chose, each measurement with its result and conclusion. “Copy context for AI” copies the same as text, to paste into Claude, Gemini or another AI and ask it; the app sends nothing to any AI.',
         'With two or more measurements, “Filter and sort” appears: by tool, phase and any context detail (Crew, Station…), combined, and by date or by result. By result only when a single tool is left, because sorting an RTY and a DPMO together makes no sense. The filter is kept when you open a measurement and come back.',
         'Under “Milestones”, note what you did and when, for example “5S rollout on the filler”, with a note. Later they will be marked on the Evolution charts, to compare before and after.',
         'The pencil at the top edits the project: name, goal, type and context fields. In a saved measurement, the pencil corrects its name, phase, date, context and note without creating a new version, even when it is frozen.',
         'The clock at the top opens the project’s version history (see “Version history”).',
         'Everything is saved on this device. Each project can have its Google sheet, which the app keeps up to date (see “Project Google Sheet”). Make backups (see “Backup”).',
-        'If the phone storage is slow or stops responding, a notice appears at the top with “Reload” and “Copy details”; your data is not lost. The same technical log is in Settings → Diagnostics: copy it and paste it in the chat if something is slow.',
+        'If the phone storage is slow or stops responding, a notice appears at the top with “Reload” and “Copy details”; your data is not lost. The same technical log is in Help › Settings → Diagnostics: copy it and paste it in the chat if something is slow.',
       ],
     },
   },
@@ -103,18 +109,18 @@ export const GUIDE: readonly GuideTopic[] = [
       title: 'Cuenta de Google',
       body: [
         'Es opcional: la app funciona entera sin cuenta. Conectarla sirve para guardar en tu Drive las copias de seguridad, la hoja de cada proyecto y lo que exportes.',
-        'La primera vez que abres la app sale la bienvenida, con «Conectar con Google» y «Seguir sin cuenta». Después, todo está en Ajustes › Cuenta de Google.',
+        'La primera vez que abres la app sale la bienvenida, con «Conectar con Google» y «Seguir sin cuenta». Después, todo está en Ayuda › Ajustes › Cuenta de Google.',
         'En la bienvenida, «Conectar con Google» enseña antes qué carpetas se crearán; después, «Continuar con Google» abre la ventana de Google, donde eliges la cuenta y aceptas. La app crea en ese Drive la carpeta Gemba Kit, con Proyectos, Sueltas y Copias de seguridad dentro. Solo ve los archivos que crea ella, nunca el resto de tu Drive.',
-        'En Ajustes › Cuenta de Google ves la cuenta conectada, «Abrir la carpeta en Drive» y «Desconectar». Desconectar retira el permiso en este teléfono; lo que ya está en tu Drive se queda allí. Para usar otra cuenta, desconecta y conecta la otra: sus carpetas se crean en su Drive.',
+        'En Ayuda › Ajustes › Cuenta de Google ves la cuenta conectada, «Abrir la carpeta en Drive» y «Desconectar». Desconectar retira el permiso en este teléfono; lo que ya está en tu Drive se queda allí. Para usar otra cuenta, desconecta y conecta la otra: sus carpetas se crean en su Drive.',
       ],
     },
     en: {
       title: 'Google account',
       body: [
         'It is optional: the whole app works without an account. Connecting it lets you keep backups, each project’s sheet and your exports in your Drive.',
-        'The first time you open the app you see the welcome screen, with “Connect with Google” and “Continue without an account”. After that, everything is in Settings › Google account.',
+        'The first time you open the app you see the welcome screen, with “Connect with Google” and “Continue without an account”. After that, everything is in Help › Settings › Google account.',
         'On the welcome screen, “Connect with Google” first shows which folders will be created; then “Continue with Google” opens the Google window, where you choose the account and accept. The app creates the Gemba Kit folder in that Drive, with Projects, Loose and Backups inside. It only sees the files it creates, never the rest of your Drive.',
-        'In Settings › Google account you see the connected account, “Open the folder in Drive” and “Disconnect”. Disconnecting removes the permission on this phone; what is already in your Drive stays there. To use another account, disconnect and connect the other one: its folders are created in its Drive.',
+        'In Help › Settings › Google account you see the connected account, “Open the folder in Drive” and “Disconnect”. Disconnecting removes the permission on this phone; what is already in your Drive stays there. To use another account, disconnect and connect the other one: its folders are created in its Drive.',
       ],
     },
   },
@@ -124,7 +130,7 @@ export const GUIDE: readonly GuideTopic[] = [
       title: 'Tus aparatos sincronizados',
       body: [
         'Con la cuenta de Google conectada, lo que haces en el móvil aparece en el ordenador (y al revés) en un minuto o dos: proyectos, mediciones, acciones, hitos y recetas.',
-        'Se sincroniza solo al abrir la app, al volver a ella, al recuperar la conexión, unos segundos después de cada cambio y cada minuto y medio. En Ajustes › Cuenta de Google, «Tus aparatos» dice cuándo fue la última vez y tiene «Sincronizar ahora».',
+        'Se sincroniza solo al abrir la app, al volver a ella, al recuperar la conexión, unos segundos después de cada cambio y cada minuto y medio. En Ayuda › Ajustes › Cuenta de Google, «Tus aparatos» dice cuándo fue la última vez y tiene «Sincronizar ahora».',
         'Si cambias lo mismo en dos aparatos, se queda el cambio más reciente; lo que borras se borra también en los demás. Los datos van a una carpeta oculta de tu Drive que solo ve la app; nada pasa por otro servidor.',
       ],
     },
@@ -132,7 +138,7 @@ export const GUIDE: readonly GuideTopic[] = [
       title: 'Your devices in sync',
       body: [
         'With the Google account connected, what you do on the phone appears on the computer (and vice versa) within a minute or two: projects, measurements, actions, milestones and recipes.',
-        'It syncs by itself when you open the app, when you come back to it, when the connection returns, a few seconds after each change and every minute and a half. In Settings › Google account, “Your devices” shows when it last synced and has “Sync now”.',
+        'It syncs by itself when you open the app, when you come back to it, when the connection returns, a few seconds after each change and every minute and a half. In Help › Settings › Google account, “Your devices” shows when it last synced and has “Sync now”.',
         'If you change the same thing on two devices, the most recent change is kept; what you delete is deleted on the others too. The data go to a hidden folder in your Drive that only the app can see; nothing goes through any other server.',
       ],
     },
@@ -188,7 +194,7 @@ export const GUIDE: readonly GuideTopic[] = [
     es: {
       title: 'Causa y acción',
       body: [
-        'En Herramientas, «Buscar la causa» tiene los 5 porqués y la espina de pescado; «Actuar y documentar», el informe A3, el evento Kaizen, el plan de control y la lista de acciones. Son documentos: se rellenan por apartados, con «Cargar ejemplo» para ver uno hecho.',
+        'En Inicio, «Buscar la causa» tiene los 5 porqués y la espina de pescado; «Actuar y que no vuelva», el informe A3, el evento Kaizen, el plan de control y la lista de acciones. Son documentos: se rellenan por apartados, con «Cargar ejemplo» para ver uno hecho.',
         'Cada documento se guarda en un proyecto como una medición más y se exporta a la hoja de Google o a PDF desde «Exportar».',
         'Las acciones viven en cada proyecto, en la pestaña «Acciones»: qué, quién, para cuándo y su estado. Las vencidas salen en rojo, con icono y texto, en el proyecto y en la lista de proyectos.',
       ],
@@ -196,7 +202,7 @@ export const GUIDE: readonly GuideTopic[] = [
     en: {
       title: 'Cause and action',
       body: [
-        'Under Tools, “Find the cause” has the 5 whys and the fishbone; “Act and document”, the A3 report, the Kaizen event, the control plan and the action list. They are documents: you fill them in section by section, with “Load example” to see a finished one.',
+        'On Home, “Look for the cause” has the 5 whys and the fishbone; “Act and keep it fixed”, the A3 report, the Kaizen event, the control plan and the action list. They are documents: you fill them in section by section, with “Load example” to see a finished one.',
         'Each document is saved to a project like any other measurement and exported to a Google Sheet or a PDF from “Export”.',
         'Actions live in each project, in the “Actions” tab: what, who, by when and their status. Overdue ones appear in red, with an icon and text, in the project and in the project list.',
       ],
@@ -211,7 +217,7 @@ export const GUIDE: readonly GuideTopic[] = [
         'En el OEE, «Cargar receta» pone la velocidad estándar de la línea (la de la estación más lenta, o la que guardaste), sus máquinas para apuntar cuál causó cada parada y sus cambios con su tiempo estándar. «Guardar como receta» desde el OEE guarda la velocidad de la línea y los cambios, sin tocar las estaciones.',
         'Se crean desde el takt: escribe las estaciones y pulsa «Guardar como receta». Elige la planta o compañía, la línea y el nombre de la receta (12 oz, 20 oz…). Si ya hay una con ese nombre en esa línea, se reemplaza (con «Deshacer»).',
         'Se cargan con «Cargar receta», que las enseña por planta y línea. Después de cargarla puedes cambiar lo que quieras: la receta no cambia hasta que la guardes otra vez. Para hacer una receta a partir de otra, cárgala, cambia lo que haga falta y guárdala con otro nombre.',
-        'Todas están en Ajustes › Mis líneas, ordenadas por planta y línea. Toca una para ver sus estaciones y para cambiarle el nombre, duplicarla o borrarla (con «Deshacer»). Van en la copia de seguridad.',
+        'Todas están en Ayuda › Ajustes › Mis líneas, ordenadas por planta y línea. Toca una para ver sus estaciones y para cambiarle el nombre, duplicarla o borrarla (con «Deshacer»). Van en la copia de seguridad.',
       ],
     },
     en: {
@@ -221,7 +227,7 @@ export const GUIDE: readonly GuideTopic[] = [
         'In the OEE tool, “Load recipe” fills in the standard speed of the line (that of the slowest station, or the one you saved), its machines to note which one caused each stop and its changeovers with their standard time. “Save as recipe” from the OEE tool saves the line speed and the changeovers, without touching the stations.',
         'You create them from the takt tool: enter the stations and tap “Save as recipe”. Choose the plant or company, the line and the recipe name (12 oz, 20 oz…). If there is already one with that name on that line, it is replaced (with “Undo”).',
         'You load them with “Load recipe”, which shows them by plant and line. After loading one you can change anything: the recipe does not change until you save it again. To make a recipe from another one, load it, change what you need and save it with another name.',
-        'They are all in Settings › My lines, sorted by plant and line. Tap one to see its stations and to rename, duplicate or delete it (with “Undo”). They go into the backup.',
+        'They are all in Help › Settings › My lines, sorted by plant and line. Tap one to see its stations and to rename, duplicate or delete it (with “Undo”). They go into the backup.',
       ],
     },
   },
@@ -230,7 +236,7 @@ export const GUIDE: readonly GuideTopic[] = [
     es: {
       title: 'Copia de seguridad',
       body: [
-        'Está en Ajustes → «Datos y copia de seguridad». Ahí ves dónde están tus datos (en el almacenamiento de Chrome de este teléfono), cuántos proyectos, mediciones e hitos hay y cuánto ocupan.',
+        'Está en Ayuda › Ajustes → «Datos y copia de seguridad». Ahí ves dónde están tus datos (en el almacenamiento de Chrome de este teléfono), cuántos proyectos, mediciones e hitos hay y cuánto ocupan.',
         '«Guardar en mi Drive» guarda un archivo con todo, también el historial de cada proyecto, en tu Drive, en Gemba Kit › Copias de seguridad. Se quedan las 10 últimas; las anteriores van a la papelera de Drive. «Descargar copia» deja el archivo en la carpeta Descargas del teléfono.',
         'Para recuperar, en «Restaurar» elige una copia de tu Drive o un archivo. Antes de aplicarla ves qué pasará con cada proyecto: el que no tienes se añade; el que borraste vuelve como estaba en la copia; el que ya tienes no se pisa, la versión de la copia queda en su historial (si la copia es más reciente, pasa a ser la actual y la tuya queda en el historial). No se pierde nada.',
         'Para volver a una versión de una copia, restaura la copia y después, en el proyecto, abre el historial y elige «Volver a esta versión» o «Abrir como copia».',
@@ -240,7 +246,7 @@ export const GUIDE: readonly GuideTopic[] = [
     en: {
       title: 'Backup',
       body: [
-        'It is in Settings → “Data and backup”. There you see where your data is (in Chrome’s storage on this phone), how many projects, measurements and milestones there are and how much space they take.',
+        'It is in Help › Settings → “Data and backup”. There you see where your data is (in Chrome’s storage on this phone), how many projects, measurements and milestones there are and how much space they take.',
         '“Save to my Drive” saves a file with everything, including each project’s history, to your Drive, in Gemba Kit › Backups. The last 10 are kept; older ones go to the Drive trash. “Download backup” puts the file in the phone’s Downloads folder.',
         'To recover, under “Restore” choose a backup from your Drive or a file. Before applying it you see what will happen with each project: one you do not have is added; one you deleted comes back as it was in the backup; one you already have is not overwritten, the backup’s version goes into its history (if the backup is newer, it becomes the current one and yours stays in the history). Nothing is lost.',
         'To go back to a version from a backup, restore the backup and then, in the project, open the history and choose “Go back to this version” or “Open as a copy”.',
@@ -253,7 +259,7 @@ export const GUIDE: readonly GuideTopic[] = [
     es: {
       title: 'Cómo es cada herramienta',
       body: [
-        'Las herramientas están en Herramientas, ordenadas por para qué sirven: encontrar el problema (Pareto, gráfico de corrida, estadística descriptiva con histograma), medir (DPMO y nivel sigma, FPY y RTY, takt, OEE, capacidad), vigilar (cartas de control), buscar la causa, actuar y cálculos rápidos (kanban, ahorro con ROI y payback). El buscador de arriba encuentra cualquiera por su nombre.',
+        'Las herramientas están en Inicio, repartidas en cinco grupos según lo que necesitas. Si ya sabes el nombre técnico de una (Pareto, OEE, Cpk…), escríbelo en Ayuda, en «¿Ya sabes el nombre de la herramienta?».',
         'Todas tienen los mismos cuatro bloques, siempre en este orden: Datos (lo que metes), Resultado (el número o gráfico principal), Cómo leerlo (la conclusión en una frase, los avisos y el error típico) y Acciones (guardar, exportar y ver la fórmula).',
         'Si no sabes por dónde empezar, pulsa «Cargar ejemplo»: verás un caso resuelto y publicado, con el resultado que se espera.',
         'Arriba de cada herramienta, «Cómo usarla» se despliega con los pasos para usarla bien.',
@@ -264,7 +270,7 @@ export const GUIDE: readonly GuideTopic[] = [
     en: {
       title: 'How every tool works',
       body: [
-        'The tools are under Tools, grouped by what they are for: finding the problem (Pareto, run chart, descriptive statistics with histogram), measuring (DPMO and sigma level, FPY and RTY, takt, OEE, capability), monitoring (control charts), finding the cause, acting and quick calculations (kanban, savings with ROI and payback). The search box at the top finds any of them by name.',
+        'The tools are on Home, in five groups according to what you need. If you already know the technical name of one (Pareto, OEE, Cpk…), type it in Help, under “Do you already know the tool’s name?”.',
         'They all have the same four blocks, always in this order: Data (what you enter), Result (the main number or chart), How to read it (the conclusion in one sentence, the warnings and the typical mistake) and Actions (save, export and see the formula).',
         'If you do not know where to start, tap “Load example”: you will see a solved, published case with the expected result.',
         'At the top of every tool, “How to use it” opens with the steps to use it well.',
@@ -325,16 +331,16 @@ export const GUIDE: readonly GuideTopic[] = [
       title: 'Siglas y términos',
       body: [
         'Las siglas subrayadas se pueden tocar: se abre su definición sin salir de la pantalla. En los resultados, además, se ve de dónde sale cada valor con tus números.',
-        'Todos los términos están en el glosario, en esta misma pantalla de Referencia: toca «Glosario» para abrirlo. Tiene buscador: busca por la sigla, por el nombre o por una palabra de la definición. La guía y el glosario empiezan cerrados para no llenar la pantalla; se quedan como los dejes mientras la app esté abierta.',
-        'En Referencia también están «¿Qué herramienta uso?» (eliges lo que quieres conseguir y te enseña las herramientas para eso) y «Fórmulas» (las fórmulas de cada herramienta de cálculo, con un botón para abrirla).',
+        'Todos los términos están en el glosario, en esta misma pantalla de Ayuda: toca «Glosario» para abrirlo. Tiene buscador: busca por la sigla, por el nombre o por una palabra de la definición. La guía y el glosario empiezan cerrados para no llenar la pantalla; se quedan como los dejes mientras la app esté abierta.',
+        'En Ayuda también están «Fórmulas» (las de cada herramienta de cálculo, con un botón para abrirla) y «Ajustes».',
       ],
     },
     en: {
       title: 'Acronyms and terms',
       body: [
         'Underlined acronyms can be tapped: their definition opens without leaving the screen. In results, you also see where each value comes from, with your numbers.',
-        'Every term is in the glossary, on this same Reference screen: tap “Glossary” to open it. It has a search box: search by acronym, by name or by a word in the definition. The guide and the glossary start closed so the screen is not crowded; they stay as you leave them while the app is open.',
-        'Reference also has “Which tool do I use?” (you choose what you want to achieve and it shows the tools for it) and “Formulas” (the formulas of each calculation tool, with a button to open it).',
+        'Every term is in the glossary, on this same Help screen: tap “Glossary” to open it. It has a search box: search by acronym, by name or by a word in the definition. The guide and the glossary start closed so the screen is not crowded; they stay as you leave them while the app is open.',
+        'Help also has “Formulas” (those of each calculation tool, with a button to open it) and “Settings”.',
       ],
     },
   },
@@ -344,14 +350,14 @@ export const GUIDE: readonly GuideTopic[] = [
       title: 'Sin conexión y versiones nuevas',
       body: [
         'Una vez instalada en la pantalla de inicio, la app funciona entera en modo avión.',
-        'Cuando hay una versión nueva, aparece un aviso con el botón «Actualizar». La app no se actualiza sola, para no cambiarte nada a mitad de un trabajo. La versión que tienes se ve en Ajustes.',
+        'Cuando hay una versión nueva, aparece un aviso con el botón «Actualizar». La app no se actualiza sola, para no cambiarte nada a mitad de un trabajo. La versión que tienes se ve en Ayuda › Ajustes.',
       ],
     },
     en: {
       title: 'Offline and new versions',
       body: [
         'Once installed on the home screen, the app works fully in airplane mode.',
-        'When there is a new version, a notice appears with an “Update” button. The app does not update by itself, so nothing changes in the middle of your work. Your version is shown in Settings.',
+        'When there is a new version, a notice appears with an “Update” button. The app does not update by itself, so nothing changes in the middle of your work. Your version is shown in Help › Settings.',
       ],
     },
   },
@@ -379,14 +385,14 @@ export const GUIDE: readonly GuideTopic[] = [
     es: {
       title: 'Idioma, colores y modo oscuro',
       body: [
-        'En Ajustes eliges el idioma (o que siga al del teléfono), el tema de color y el modo claro, oscuro o automático.',
+        'En Ayuda › Ajustes eliges el idioma (o que siga al del teléfono), el tema de color y el modo claro, oscuro o automático.',
         'En planta con mucha luz se lee mejor el modo claro; de noche o en zonas oscuras, el oscuro.',
       ],
     },
     en: {
       title: 'Language, colors and dark mode',
       body: [
-        'In Settings you choose the language (or follow the phone’s), the color theme and light, dark or automatic mode.',
+        'In Help › Settings you choose the language (or follow the phone’s), the color theme and light, dark or automatic mode.',
         'On a bright shop floor light mode reads better; at night or in dark areas, dark mode.',
       ],
     },

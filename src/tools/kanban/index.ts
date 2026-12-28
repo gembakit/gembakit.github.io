@@ -5,7 +5,7 @@ import type { ToolDef } from '../types';
 // Kanban: número de tarjetas (docs/fichas/fase-1.md, ficha 5).
 export const kanbanTool: ToolDef = {
   id: 'kanban',
-  category: 'rapido',
+  category: 'actuar',
   icon: Layers,
   text: (t) => ({ name: t.tools.kanban.name, summary: t.tools.kanban.summary }),
   Screen: lazy(() => import('./KanbanTool')),

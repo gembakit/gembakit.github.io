@@ -7,10 +7,28 @@ beforeEach(() => {
   window.location.hash = '';
 });
 
-test('arranca en Proyectos con la barra de navegación', async () => {
+test('arranca en Inicio: cinco opciones, barra de tres botones y, sin proyectos, sin «Te toca»', async () => {
   render(<App />);
-  expect(await screen.findByRole('heading', { level: 1, name: /Proyectos|Projects/ })).toBeInTheDocument();
-  expect(screen.getAllByRole('navigation').length).toBeGreaterThan(0);
+  expect(await screen.findByRole('heading', { level: 1, name: /^(¿Qué necesitas\?|What do you need\?)$/ })).toBeInTheDocument();
+  expect(within(screen.getByRole('main')).getAllByRole('button')).toHaveLength(5);
+  expect(within(screen.getAllByRole('navigation').at(-1)!).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['#/inicio', '#/proyectos', '#/ayuda']);
+  expect(screen.queryByText(/^(Te toca|Your next step)/)).toBeNull();
+});
+
+test('Ayuda: buscar por el nombre técnico lleva a la presentación, y su flecha vuelve a Ayuda', async () => {
+  const user = userEvent.setup();
+  window.location.hash = '#/ayuda';
+  render(<App />);
+  await user.type(await screen.findByRole('searchbox'), 'cpk');
+  await user.click(await screen.findByRole('button', { name: /^(Capacidad|Capability) \(/ }));
+  expect(await screen.findByRole('heading', { level: 1, name: /¿Cumplimos la medida pedida\?|Do we meet the required size\?/ })).toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: /^(Volver|Back)$/ }));
+  expect(await screen.findByRole('heading', { level: 1, name: /^(Ayuda|Help)$/ })).toBeInTheDocument();
+  // Los ajustes están dentro de Ayuda y vuelven a ella.
+  await user.click(screen.getByRole('button', { name: /^(Ajustes|Settings)/ }));
+  expect(await screen.findByRole('heading', { level: 1, name: /^(Ajustes|Settings)$/ })).toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: /^(Volver|Back)$/ }));
+  expect(await screen.findByRole('heading', { level: 1, name: /^(Ayuda|Help)$/ })).toBeInTheDocument();
 });
 
 test('DPMO: carga el ejemplo publicado y muestra resultado, lectura y guía', async () => {
@@ -30,16 +48,17 @@ test('DPMO: carga el ejemplo publicado y muestra resultado, lectura y guía', as
   expect(screen.getAllByRole('listitem').length).toBeGreaterThanOrEqual(4);
 });
 
-test('Referencia: guía y glosario cerrados; el término buscado se abre solo y se puede volver a plegar', async () => {
+test('Ayuda: guía y glosario cerrados; el término buscado se abre solo y se puede volver a plegar', async () => {
   const user = userEvent.setup();
-  window.location.hash = '#/referencia';
+  window.location.hash = '#/ayuda';
   render(<App />);
   const glossary = await screen.findByRole('button', { name: /^(Glosario|Glossary)/ });
   expect(glossary).toHaveAttribute('aria-expanded', 'false');
   expect(screen.getByRole('button', { name: /^(Guía de uso|User guide)/ })).toHaveAttribute('aria-expanded', 'false');
-  expect(screen.queryByRole('searchbox')).not.toBeInTheDocument();
+  const searchTerm = { name: /^(Buscar término|Search terms)/ };
+  expect(screen.queryByRole('searchbox', searchTerm)).not.toBeInTheDocument();
   await user.click(glossary);
-  await user.type(screen.getByRole('searchbox'), 'OEE');
+  await user.type(screen.getByRole('searchbox', searchTerm), 'OEE');
   // Fallo visto por el dueño (2026-11-15): abierto solo, no se podía cerrar.
   const term = screen.getByRole('button', { name: /^OEE/ });
   expect(term).toHaveAttribute('aria-expanded', 'true');
@@ -303,21 +322,6 @@ test('proyecto: crearlo, guardar una medición de DPMO, abrirla, guardar la vers
   expect(screen.getByRole('button', { name: /Volver al proyecto|Back to the project/ })).toBeInTheDocument();
 });
 
-test('el botón central abre la hoja de Capturar y se cierra', async () => {
-  const user = userEvent.setup();
-  render(<App />);
-  const nav = (await screen.findAllByRole('navigation'))[0]!;
-  const captureButtons = within(document.body).getAllByRole('button', { name: /Capturar|Capture/ });
-  await user.click(captureButtons[0]!);
-  const dialog = await screen.findByRole('dialog');
-  expect(dialog).toBeInTheDocument();
-  await act(async () => {
-    await user.keyboard('{Escape}');
-  });
-  expect(screen.queryByRole('dialog')).toBeNull();
-  expect(nav).toBeInTheDocument();
-});
-
 test('OEE: cada porción de la torta lleva sus minutos y su parte del turno', async () => {
   const user = userEvent.setup();
   window.location.hash = '#/herramientas/oee';
@@ -494,16 +498,29 @@ test('Acciones: se añaden en el proyecto y la lista de proyectos avisa de las v
   });
   await screen.findByRole('heading', { level: 1, name: /^(Proyectos|Projects)$/ });
   expect((await screen.findAllByText(/^(1 vencida|1 overdue)$/)).length).toBeGreaterThan(0);
+  // En Inicio, «Te toca» pone primero la acción vencida y lleva a las acciones del proyecto.
+  await act(async () => {
+    window.location.hash = '#/inicio';
+  });
+  await user.click(await screen.findByRole('button', { name: /^(Te toca|Your next step) · .*(Revisar 1 acción vencida|Review 1 overdue action)/ }));
+  expect(await screen.findByRole('tab', { name: /^(Acciones|Actions)$/, selected: true })).toBeInTheDocument();
 });
 
-test('Capturar: el botón central ofrece las cuatro capturas y abre el cronómetro', async () => {
+test('De Inicio al cronómetro: grupo, presentación, «Empezar», y la flecha vuelve a la presentación', async () => {
   const user = userEvent.setup();
   localStorage.removeItem('gk.crono');
   render(<App />);
-  await user.click((await screen.findAllByRole('button', { name: /^(Capturar|Capture)$/ }))[0]!);
-  const dialog = await screen.findByRole('dialog');
-  for (const name of [/Cronómetro de ciclos|Cycle stopwatch/, /Hoja de conteo|Tally sheet/, /Recorrido de desperdicios|Waste walk/, /Auditoría 5S|5S audit/]) expect(within(dialog).getByRole('button', { name })).toBeInTheDocument();
-  await user.click(within(dialog).getByRole('button', { name: /Cronómetro de ciclos|Cycle stopwatch/ }));
+  await user.click(await screen.findByRole('button', { name: /^(Tomar datos en planta|Collect data on the floor)/ }));
+  for (const name of [/Cronómetro de ciclos|Cycle stopwatch/, /Hoja de conteo|Tally sheet/, /Recorrido de desperdicios|Waste walk/, /Auditoría 5S|5S audit/]) expect(await screen.findByRole('button', { name })).toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: /Cronómetro de ciclos|Cycle stopwatch/ }));
+  const question = /¿Cuánto tarda cada ciclo\?|How long does each cycle take\?/;
+  expect(await screen.findByRole('heading', { level: 1, name: question })).toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: /^(Empezar|Start)$/ }));
+  await screen.findByRole('heading', { level: 1, name: /^(Cronómetro de ciclos|Cycle stopwatch)$/ });
+  await user.click(screen.getByRole('button', { name: /^(Volver|Back)$/ }));
+  await screen.findByRole('heading', { level: 1, name: question });
+  await user.click(screen.getByRole('button', { name: /^(Empezar|Start)$/ }));
+  await screen.findByRole('heading', { level: 1, name: /^(Cronómetro de ciclos|Cycle stopwatch)$/ });
   // Empezar, dos ciclos y parar: tres ciclos apuntados.
   await user.click(await screen.findByRole('button', { name: /^(Empezar|Start)$/ }));
   await user.click(screen.getByRole('button', { name: /^(Ciclo|Cycle)$/ }));

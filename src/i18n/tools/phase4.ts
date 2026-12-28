@@ -1,16 +1,7 @@
 import type { Widen } from '../types';
 
 // Textos de la fase 4: captura en planta (cronómetro de ciclos, hoja de
-// conteo, recorrido de desperdicios con fotos, auditoría 5S) y la hoja del
-// botón central «Capturar».
-
-export const captureEs = {
-  title: 'Capturar',
-  project: 'Proyecto',
-  projectHint: 'Lo que captures se guardará en este proyecto (puedes cambiarlo al guardar).',
-  noProject: 'Sin proyecto (elegirlo al guardar)',
-  what: 'Qué vas a capturar',
-};
+// conteo, recorrido de desperdicios con fotos, auditoría 5S).
 
 export const cronometroEs = {
   name: 'Cronómetro de ciclos',
@@ -396,12 +387,4 @@ export const auditoria5sEn: Widen<typeof auditoria5sEs> = {
     'Save it in the area’s project: that way you see the trend from one audit to the next.',
   ],
   examples: { title: 'Load example', one: 'Case packing station', oneHint: 'A complete audit with Shine as the weakest S.', auditor: 'Ana Ruiz' },
-};
-
-export const captureEn: Widen<typeof captureEs> = {
-  title: 'Capture',
-  project: 'Project',
-  projectHint: 'What you capture will be saved in this project (you can change it when saving).',
-  noProject: 'No project (choose it when saving)',
-  what: 'What are you capturing',
 };

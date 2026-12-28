@@ -1,8 +1,7 @@
 import type { Action, Analysis, Project, ProjectType } from '../data/db';
 
 // Guía de fases (fase 6): qué herramientas se suelen usar en cada fase y qué
-// falta para cerrarla, comprobado con lo que ya tiene el proyecto. Y el
-// asistente «¿Qué necesitas hacer?»: de una necesidad a las herramientas.
+// falta para cerrarla, comprobado con lo que ya tiene el proyecto.
 
 export type Check = 'goal' | 'baseline' | 'rootCause' | 'a3' | 'actions' | 'actionsDone' | 'control' | 'audit' | 'event';
 
@@ -71,20 +70,3 @@ export function phaseChecks(project: Project, phase: string, measurements: Analy
   };
   return guide.checks.map((check) => ({ check, done: result(check) }));
 }
-
-/** Necesidades del asistente «¿Qué necesitas hacer?», cada una con sus herramientas. */
-export const NEEDS: { key: string; tools: string[] }[] = [
-  { key: 'priority', tools: ['pareto', 'conteo'] },
-  { key: 'stable', tools: ['corrida', 'cartas'] },
-  { key: 'spec', tools: ['capacidad', 'descriptiva'] },
-  { key: 'cause', tools: ['porques', 'espina'] },
-  { key: 'time', tools: ['cronometro', 'takt'] },
-  { key: 'machine', tools: ['oee'] },
-  { key: 'quality', tools: ['fpy', 'dpmo'] },
-  { key: 'waste', tools: ['desperdicios'] },
-  { key: 'order', tools: ['auditoria5s'] },
-  { key: 'act', tools: ['acciones', 'a3', 'kaizen'] },
-  { key: 'sustain', tools: ['plancontrol', 'cartas'] },
-  { key: 'money', tools: ['roi'] },
-  { key: 'kanban', tools: ['kanban'] },
-];

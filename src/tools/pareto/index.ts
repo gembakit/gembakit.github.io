@@ -5,7 +5,7 @@ import type { ToolDef } from '../types';
 // Pareto (docs/fichas/fase-2.md, ficha 2).
 export const paretoTool: ToolDef = {
   id: 'pareto',
-  category: 'encontrar',
+  category: 'donde',
   icon: ChartBarDecreasing,
   text: (t) => ({ name: t.tools.pareto.name, summary: t.tools.pareto.summary }),
   Screen: lazy(() => import('./ParetoTool')),

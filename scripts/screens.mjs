@@ -14,8 +14,10 @@ const server = await preview({ preview: { port: 4317, strictPort: true }, logLev
 const base = 'http://localhost:4317/';
 
 const SHOTS = [
+  { name: 'inicio', hash: '#/inicio', full: true },
+  { name: 'grupo', hash: '#/inicio/actuar', full: true },
+  { name: 'presentacion', hash: '#/inicio/vamos/oee', full: true },
   { name: 'proyectos', hash: '#/proyectos' },
-  { name: 'herramientas', hash: '#/herramientas' },
   { name: 'dpmo-vacia', hash: '#/herramientas/dpmo' },
   { name: 'dpmo-ejemplo', hash: '#/herramientas/dpmo', click: /Cargar ejemplo|Load example/, full: true },
   { name: 'dpmo-resultado', hash: '#/herramientas/dpmo', click: /Cargar ejemplo|Load example/, scrollTo: '2 · ' },
@@ -134,17 +136,16 @@ const SHOTS = [
   { name: 'proyectos-lista', hash: '#/proyectos' },
   { name: 'proyecto-mediciones', hash: '#/proyectos', click: /Rechazo línea 3/, full: true },
   { name: 'medicion', hash: '#/proyectos', click: [/Rechazo línea 3/, /DPMO y nivel sigma/], full: true },
-  { name: 'referencia', hash: '#/referencia' },
-  { name: 'referencia-guia', hash: '#/referencia', click: [/^Guía de uso/, /^Cómo es cada herramienta/] },
-  { name: 'referencia-glosario', hash: '#/referencia', click: /^Glosario/ },
-  { name: 'referencia-abierta', hash: '#/referencia', click: [/^Glosario/, /^DMAIC/] },
-  { name: 'referencia-glosario-entero', hash: '#/referencia', click: /^Glosario/, full: true, only: 'light' },
+  { name: 'ayuda', hash: '#/ayuda' },
+  { name: 'ayuda-guia', hash: '#/ayuda', click: [/^Guía de uso/, /^Cómo es cada herramienta/] },
+  { name: 'ayuda-glosario', hash: '#/ayuda', click: /^Glosario/ },
+  { name: 'ayuda-abierta', hash: '#/ayuda', click: [/^Glosario/, /^DMAIC/] },
+  { name: 'ayuda-glosario-entero', hash: '#/ayuda', click: /^Glosario/, full: true, only: 'light' },
   { name: 'ajustes', hash: '#/ajustes', full: true },
   { name: 'datos', hash: '#/ajustes/datos', full: true },
   { name: 'datos-descargada', hash: '#/ajustes/datos', click: /^Descargar copia$/, full: true, only: 'light' },
   { name: 'bienvenida', hash: '#/bienvenida', full: true, wait: 2600 },
   { name: 'bienvenida-conectar', hash: '#/bienvenida', click: /^Conectar con Google$/, full: true, wait: 800 },
-  { name: 'capturar', hash: '#/proyectos', click: /^(Capturar|Capture)$/, byLabel: true },
 ];
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, args: ['--lang=es-ES'] });

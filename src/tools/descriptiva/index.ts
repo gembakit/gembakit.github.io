@@ -5,7 +5,7 @@ import type { ToolDef } from '../types';
 // Estadística descriptiva con histograma (docs/fichas/fase-2.md, ficha 1).
 export const descriptivaTool: ToolDef = {
   id: 'descriptiva',
-  category: 'encontrar',
+  category: 'donde',
   icon: ChartColumn,
   text: (t) => ({ name: t.tools.descriptiva.name, summary: t.tools.descriptiva.summary }),
   Screen: lazy(() => import('./DescriptivaTool')),

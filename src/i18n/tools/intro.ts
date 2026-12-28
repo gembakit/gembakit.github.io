@@ -1,0 +1,132 @@
+import type { Widen } from '../types';
+
+// Textos del Inicio guiado: los cinco grupos de «¿Qué necesitas?», la
+// presentación de cada herramienta (la pregunta que contesta, para qué sirve,
+// qué hace falta y un ejemplo de respuesta), la tarjeta «Te toca» y Ayuda.
+
+export interface ToolIntro {
+  question: string;
+  purpose: string;
+  needs: string[];
+  answer: string;
+}
+
+export const homeEs = {
+  title: '¿Qué necesitas?',
+  yourTurn: (project: string) => `Te toca · ${project}`,
+  groups: {
+    datos: { name: 'Tomar datos en planta', hint: 'Cronometrar, contar, recorrer' },
+    vamos: { name: 'Saber cómo vamos', hint: 'Máquina, calidad, ritmo' },
+    donde: { name: 'Encontrar el problema', hint: 'Qué se repite, qué cambió' },
+    causa: { name: 'Buscar la causa', hint: 'Por qué pasa' },
+    actuar: { name: 'Actuar y que no vuelva', hint: 'Acciones, informe, control' },
+  },
+  steps: {
+    overdue: (n: number) => (n === 1 ? 'Revisar 1 acción vencida' : `Revisar ${n} acciones vencidas`),
+    goal: 'Escribir el objetivo',
+    baseline: 'Tomar los primeros datos',
+    rootCause: 'Buscar por qué pasa',
+    a3: 'Empezar el informe en una página',
+    actions: 'Poner la primera acción',
+    actionsDone: 'Terminar las acciones pendientes',
+    control: 'Dejar escrito cómo vigilarlo',
+    audit: 'Revisar el orden de la zona',
+    event: 'Preparar el evento de mejora',
+    nextPhase: (phase: string) => `Pasar a la fase ${phase}`,
+    report: 'Sacar el informe del proyecto',
+    measure: 'Guardar una medición nueva',
+  },
+  answerLabel: 'Así te responde (ejemplo)',
+  needsLabel: 'Qué necesitas',
+  start: 'Empezar',
+  help: {
+    title: 'Ayuda',
+    pitch: 'Dices qué necesitas, metes tus datos y la app te dice qué significan.',
+    search: '¿Ya sabes el nombre de la herramienta?',
+    searchPlaceholder: 'Ej.: Pareto',
+    settingsHint: 'Idioma, colores, cuenta de Google y copias',
+  },
+  tools: {
+    cronometro: { question: '¿Cuánto tarda cada ciclo?', purpose: 'Tocas la pantalla al acabar cada ciclo y la app hace las cuentas.', needs: ['Estar delante del puesto'], answer: '12 ciclos, con una media de 42\u00a0s. El más lento, 58\u00a0s.' },
+    conteo: { question: '¿Cuántas veces pasa cada cosa?', purpose: 'Un toque cada vez que ves un defecto o una parada.', needs: ['La lista de lo que vas a contar'], answer: 'Suciedad lleva 14 de 31: es lo que más se repite.' },
+    desperdicios: { question: '¿Qué sobra en esta zona?', purpose: 'Caminas por la planta y apuntas, con foto, lo que no aporta.', needs: ['Recorrer la zona con el móvil'], answer: '9 desperdicios. El tipo que más se repite es la espera.' },
+    auditoria5s: { question: '¿Está ordenada la zona?', purpose: 'Contestas una lista corta y sale una nota.', needs: ['Estar en la zona'], answer: '64\u00a0%. Lo más flojo es Limpiar: empieza por ahí.' },
+    oee: { question: '¿Aprovechamos bien la máquina?', purpose: 'Te dice qué parte del turno se convirtió en producto bueno.', needs: ['Cuánto duró el turno', 'Las paradas', 'Lo producido y lo rechazado'], answer: 'De cada hora planificada, 37 minutos son producción buena.' },
+    fpy: { question: '¿Cuánto sale bien a la primera?', purpose: 'Mide lo que pasa sin retoques, paso a paso.', needs: ['Cuántas entran en cada paso', 'Cuántas salen bien'], answer: 'De cada 100 unidades, 83 pasan todo el proceso sin retoques.' },
+    takt: { question: '¿Llegamos a lo que pide el cliente?', purpose: 'Compara el ritmo que hace falta con el de cada estación.', needs: ['Cuánto dura el turno', 'Cuánto pide el cliente', 'El tiempo de cada estación'], answer: 'Hace falta una pieza cada 54\u00a0s. El empaque tarda 61\u00a0s: no llega.' },
+    capacidad: { question: '¿Cumplimos la medida pedida?', purpose: 'Comprueba si tus medidas caben entre los límites.', needs: ['Los límites que pide el cliente', 'Tus medidas'], answer: 'Cpk de 0,90: algunas piezas pueden salir fuera de medida.' },
+    dpmo: { question: '¿Cuántos defectos por millón?', purpose: 'Sirve para comparar procesos distintos con la misma vara.', needs: ['Las piezas revisadas', 'De cuántas formas puede fallar cada una', 'Los defectos encontrados'], answer: '6.210 defectos por millón: nivel sigma 4,0.' },
+    pareto: { question: '¿Qué se repite más?', purpose: 'Ordena los problemas de mayor a menor para saber por cuál empezar.', needs: ['Los tipos de problema', 'Cuántas veces pasó cada uno'], answer: 'Suciedad, Piel de naranja y Descolgado son la mayor parte: empieza por ahí.' },
+    corrida: { question: '¿Está mejorando o empeorando?', purpose: 'Mira tus datos en el tiempo y separa el azar de un cambio real.', needs: ['Un dato por día o por turno, en orden'], answer: 'Hay 3 señales de que el proceso cambió. Busca qué pasó esos días.' },
+    cartas: { question: '¿Es estable o pasó algo raro?', purpose: 'Señala los momentos que se salen de lo normal.', needs: ['Medidas en el orden en que se tomaron'], answer: '1 punto se sale de lo normal. Mira qué cambió en ese momento.' },
+    descriptiva: { question: '¿Cómo se reparten mis medidas?', purpose: 'Resume una lista de medidas: el centro y cuánto varía.', needs: ['Una lista de medidas'], answer: 'La media es 50,1\u00a0mm y la desviación estándar, 0,8\u00a0mm.' },
+    porques: { question: '¿Por qué pasa?', purpose: 'Preguntas «¿por qué?» hasta llegar a lo que hay que arreglar.', needs: ['Un problema concreto'], answer: 'La causa: cambiar el filtro no está en el plan de mantenimiento.' },
+    espina: { question: '¿Qué causas podría haber?', purpose: 'Junta todas las causas posibles antes de comprobar cuál es.', needs: ['El problema', 'Alguien que conozca el puesto'], answer: '8 causas posibles en 5 categorías; 1 ya está comprobada.' },
+    acciones: { question: '¿Quién hace qué y para cuándo?', purpose: 'Reparte el trabajo y enseña lo que vence.', needs: ['Un proyecto', 'Qué hay que hacer, quién y cuándo'], answer: '2 acciones vencen esta semana.' },
+    plancontrol: { question: '¿Cómo evito que vuelva?', purpose: 'Deja escrito qué se vigila, quién lo hace y qué hacer si falla.', needs: ['La mejora ya funcionando'], answer: 'Peso del envase: 5 cada hora. Si se sale, parar y ajustar.' },
+    a3: { question: '¿Cómo lo cuento en una página?', purpose: 'El problema, la causa y la solución, por apartados.', needs: ['Un problema ya estudiado'], answer: 'Una página lista para enseñar.' },
+    kaizen: { question: '¿Cómo organizo un evento de mejora?', purpose: 'Equipo, objetivos y diario de cada día, en una plantilla.', needs: ['Un equipo', 'Un objetivo'], answer: 'Cambio de formato: 2 de 3 objetivos cumplidos.' },
+    roi: { question: '¿Cuánto dinero ahorra?', purpose: 'Compara lo que cuesta la mejora con lo que ahorra.', needs: ['Lo que cuesta', 'Lo que ahorra'], answer: 'La inversión se recupera en 5\u00a0meses.' },
+    kanban: { question: '¿Cuántas cajas necesito?', purpose: 'Calcula cuántas tarjetas o cajas deben circular.', needs: ['El consumo', 'Lo que tarda en reponerse', 'Lo que cabe en cada caja'], answer: 'Hacen falta 6 tarjetas: 120 piezas en circulación como máximo.' },
+  } as Record<string, ToolIntro>,
+};
+
+export const homeEn: Widen<typeof homeEs> = {
+  title: 'What do you need?',
+  yourTurn: (project) => `Your next step · ${project}`,
+  groups: {
+    datos: { name: 'Collect data on the floor', hint: 'Time, count, walk' },
+    vamos: { name: 'See how we are doing', hint: 'Machine, quality, pace' },
+    donde: { name: 'Find the problem', hint: 'What repeats, what changed' },
+    causa: { name: 'Look for the cause', hint: 'Why it happens' },
+    actuar: { name: 'Act and keep it fixed', hint: 'Actions, report, control' },
+  },
+  steps: {
+    overdue: (n) => (n === 1 ? 'Review 1 overdue action' : `Review ${n} overdue actions`),
+    goal: 'Write the goal',
+    baseline: 'Collect the first data',
+    rootCause: 'Find out why it happens',
+    a3: 'Start the one-page report',
+    actions: 'Add the first action',
+    actionsDone: 'Finish the pending actions',
+    control: 'Write down how to monitor it',
+    audit: 'Check how tidy the area is',
+    event: 'Prepare the improvement event',
+    nextPhase: (phase) => `Move on to the ${phase} phase`,
+    report: 'Get the project report',
+    measure: 'Save a new measurement',
+  },
+  answerLabel: 'What the answer looks like (example)',
+  needsLabel: 'What you need',
+  start: 'Start',
+  help: {
+    title: 'Help',
+    pitch: 'You say what you need, enter your data and the app tells you what it means.',
+    search: 'Do you already know the tool’s name?',
+    searchPlaceholder: 'e.g. Pareto',
+    settingsHint: 'Language, colours, Google account and backups',
+  },
+  tools: {
+    cronometro: { question: 'How long does each cycle take?', purpose: 'You tap the screen at the end of each cycle and the app does the maths.', needs: ['To be at the workstation'], answer: '12 cycles, averaging 42\u00a0s. The slowest, 58\u00a0s.' },
+    conteo: { question: 'How often does each thing happen?', purpose: 'One tap every time you see a defect or a stop.', needs: ['The list of what you will count'], answer: 'Dirt has 14 of 31: it is what repeats most.' },
+    desperdicios: { question: 'What is wasted in this area?', purpose: 'You walk the floor and note, with a photo, what adds no value.', needs: ['To walk the area with your phone'], answer: '9 wastes. The type that repeats most is waiting.' },
+    auditoria5s: { question: 'Is the area in order?', purpose: 'You answer a short list and get a score.', needs: ['To be in the area'], answer: '64%. The weakest is Shine: start there.' },
+    oee: { question: 'Are we making good use of the machine?', purpose: 'It tells you what part of the shift became good product.', needs: ['How long the shift was', 'The stops', 'Units produced and rejected'], answer: 'Out of every planned hour, 37 minutes are good production.' },
+    fpy: { question: 'How much comes out right first time?', purpose: 'It measures what gets through without rework, step by step.', needs: ['How many go into each step', 'How many come out right'], answer: 'Out of every 100 units, 83 go through the whole process without rework.' },
+    takt: { question: 'Can we meet customer demand?', purpose: 'It compares the pace you need with the pace of each station.', needs: ['How long the shift is', 'How much the customer wants', 'The time of each station'], answer: 'One part is needed every 54\u00a0s. Packing takes 61\u00a0s: it cannot keep up.' },
+    capacidad: { question: 'Do we meet the required size?', purpose: 'It checks whether your measurements fit within the limits.', needs: ['The limits the customer asks for', 'Your measurements'], answer: 'Cpk of 0.90: some parts may come out of tolerance.' },
+    dpmo: { question: 'How many defects per million?', purpose: 'It lets you compare different processes with the same yardstick.', needs: ['The parts inspected', 'How many ways each one can fail', 'The defects found'], answer: '6,210 defects per million: sigma level 4.0.' },
+    pareto: { question: 'What repeats most?', purpose: 'It sorts the problems from largest to smallest so you know where to start.', needs: ['The types of problem', 'How many times each one happened'], answer: 'Dirt, Orange peel and Sagging are most of it: start there.' },
+    corrida: { question: 'Is it getting better or worse?', purpose: 'It looks at your data over time and tells chance from a real change.', needs: ['One figure per day or shift, in order'], answer: 'There are 3 signals that the process changed. Find out what happened on those days.' },
+    cartas: { question: 'Is it stable, or did something odd happen?', purpose: 'It points out the moments that are out of the ordinary.', needs: ['Measurements in the order they were taken'], answer: '1 point is out of the ordinary. Look at what changed at that moment.' },
+    descriptiva: { question: 'How are my measurements spread?', purpose: 'It sums up a list of measurements: the centre and how much it varies.', needs: ['A list of measurements'], answer: 'The mean is 50.1\u00a0mm and the standard deviation, 0.8\u00a0mm.' },
+    porques: { question: 'Why does it happen?', purpose: 'You ask “why?” until you reach what has to be fixed.', needs: ['One specific problem'], answer: 'The cause: changing the filter is not in the maintenance plan.' },
+    espina: { question: 'What could the causes be?', purpose: 'It gathers every possible cause before you check which one it is.', needs: ['The problem', 'Someone who knows the workstation'], answer: '8 possible causes in 5 categories; 1 is already confirmed.' },
+    acciones: { question: 'Who does what, and by when?', purpose: 'It shares out the work and shows what is due.', needs: ['A project', 'What has to be done, by whom and when'], answer: '2 actions are due this week.' },
+    plancontrol: { question: 'How do I stop it coming back?', purpose: 'It puts in writing what is monitored, who does it and what to do if it fails.', needs: ['The improvement already working'], answer: 'Pack weight: 5 every hour. If it goes out, stop and adjust.' },
+    a3: { question: 'How do I tell it on one page?', purpose: 'The problem, the cause and the solution, section by section.', needs: ['A problem you have already studied'], answer: 'One page, ready to show.' },
+    kaizen: { question: 'How do I organise an improvement event?', purpose: 'Team, goals and a log of each day, in one template.', needs: ['A team', 'A goal'], answer: 'Changeover: 2 of 3 goals met.' },
+    roi: { question: 'How much money does it save?', purpose: 'It compares what the improvement costs with what it saves.', needs: ['What it costs', 'What it saves'], answer: 'The investment pays back in 5\u00a0months.' },
+    kanban: { question: 'How many bins do I need?', purpose: 'It works out how many cards or bins should circulate.', needs: ['The consumption', 'How long replenishment takes', 'What fits in each bin'], answer: '6 cards are needed: 120 parts in circulation at most.' },
+  },
+};

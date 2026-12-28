@@ -4,7 +4,7 @@ import { Button } from '../../ui/Button';
 import { useCopyHealth } from '../HealthBanner';
 import type { ReactNode } from 'react';
 import { useI18n } from '../../i18n';
-import { BigHeader, Card, Label, Screen } from '../../ui/Layout';
+import { Card, DetailHeader, Label, Screen } from '../../ui/Layout';
 import { useTheme, type ModeChoice } from '../../ui/theme/ThemeProvider';
 import { DEFAULT_THEME, THEMES, THEME_IDS } from '../../ui/theme/themes';
 import { APP_VERSION } from '../../version';
@@ -42,7 +42,7 @@ export function SettingsScreen({ persisted }: { persisted: boolean | null }) {
 
   return (
     <Screen>
-      <BigHeader title={t.settings.title} />
+      <DetailHeader title={t.settings.title} onBack={() => navigate('/ayuda')} backLabel={t.common.back} />
 
       <section className="flex flex-col gap-2.5">
         <Label>{t.settings.language}</Label>

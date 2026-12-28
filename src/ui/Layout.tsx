@@ -26,6 +26,20 @@ export function BigHeader({ title, subtitle, right }: { title: string; subtitle?
   );
 }
 
+/** Fila de volver con el nombre de la sección en pequeño; el título grande va debajo, en `Title`. */
+export function BackBar({ text, onBack, backLabel }: { text: string; onBack: () => void; backLabel: string }) {
+  return (
+    <div className="flex items-center gap-3 pt-2">
+      <IconButton icon={ChevronLeft} label={backLabel} onClick={onBack} />
+      <p className="min-w-0 text-[15px] leading-snug text-muted">{text}</p>
+    </div>
+  );
+}
+
+export function Title({ children }: { children: ReactNode }) {
+  return <h1 className="font-display text-[29px] leading-[1.1] font-bold tracking-tight text-balance wrap-anywhere">{children}</h1>;
+}
+
 /** Cabecera de pantalla interior: botón de volver, título y subtítulo que nunca se cortan a medias. */
 export function DetailHeader({ title, subtitle, onBack, backLabel, right }: { title: string; subtitle?: string; onBack: () => void; backLabel: string; right?: ReactNode }) {
   return (

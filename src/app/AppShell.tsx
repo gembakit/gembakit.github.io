@@ -1,14 +1,16 @@
 import { Suspense, useCallback, useState } from 'react';
 import { useI18n } from '../i18n';
-import { CaptureSheet } from './CaptureSheet';
 import { Screen, DetailHeader } from '../ui/Layout';
 import { findTool } from '../tools/registry';
+import { CATEGORIES } from '../tools/types';
 import { BottomNav, SideNav } from './Nav';
 import { HealthBanner } from './HealthBanner';
 import { navigate, useRoute } from './router';
 import { ProjectsScreen } from './screens/ProjectsScreen';
-import { ToolsScreen } from './screens/ToolsScreen';
-import { ReferenceScreen } from './screens/ReferenceScreen';
+import { HomeScreen } from './screens/HomeScreen';
+import { GroupScreen } from './screens/GroupScreen';
+import { ToolIntroScreen } from './screens/ToolIntroScreen';
+import { HelpScreen } from './screens/HelpScreen';
 import { SettingsScreen } from './screens/SettingsScreen';
 import { DataScreen } from './screens/DataScreen';
 import { LinesScreen } from './screens/LinesScreen';
@@ -30,7 +32,7 @@ function ToolRoute({ id }: { id: string }) {
   if (!tool) {
     return (
       <Screen>
-        <DetailHeader title={t.tools.noResults(id)} onBack={() => navigate('/herramientas')} backLabel={t.common.back} />
+        <DetailHeader title={t.tools.noResults(id)} onBack={() => navigate('/inicio')} backLabel={t.common.back} />
       </Screen>
     );
   }
@@ -65,17 +67,14 @@ function MeasurementRoute({ projectId, id }: { projectId: string; id: string }) 
 }
 
 export function AppShell({ persisted }: { persisted: boolean | null }) {
-  const [section = 'proyectos', sub, kind, third] = useRoute();
+  const [section = 'inicio', sub, kind, third] = useRoute();
   useAutoSync();
   useDeviceSync();
-  const [capture, setCapture] = useState(false);
-  const closeCapture = useCallback(() => setCapture(false), []);
-  const openCapture = useCallback(() => setCapture(true), []);
   // La bienvenida sale la primera vez que se abre la app sin cuenta conectada, o en #/bienvenida.
   const [firstRun, setFirstRun] = useState(() => !welcomeDone() && !currentAccount());
   const endWelcome = useCallback(() => {
     setFirstRun(false);
-    navigate('/proyectos');
+    navigate('/inicio');
   }, []);
 
   if (firstRun || section === 'bienvenida') {
@@ -84,13 +83,17 @@ export function AppShell({ persisted }: { persisted: boolean | null }) {
     );
   }
 
+  const group = section === 'inicio' ? CATEGORIES.find((c) => c === sub) : undefined;
+  const intro = group && kind ? findTool(kind) : undefined;
   let screen;
   if (section === 'herramientas' && sub) screen = <ToolRoute id={sub} />;
-  else if (section === 'herramientas') screen = <ToolsScreen />;
-  else if (section === 'referencia') screen = <ReferenceScreen />;
+  else if (intro) screen = <ToolIntroScreen key={intro.id} tool={intro} />;
+  else if (group) screen = <GroupScreen key={group} group={group} />;
+  else if (section === 'ayuda') screen = <HelpScreen />;
   else if (section === 'ajustes' && sub === 'datos') screen = <DataScreen />;
   else if (section === 'ajustes' && sub === 'lineas') screen = <LinesScreen />;
   else if (section === 'ajustes') screen = <SettingsScreen persisted={persisted} />;
+  else if (section !== 'proyectos') screen = <HomeScreen />;
   else if (sub === 'nuevo') screen = <ProjectFormScreen />;
   else if (sub && kind === 'editar') screen = <ProjectFormScreen key={sub} id={sub} />;
   else if (sub && kind === 'historial') screen = <ProjectHistoryScreen key={sub} id={sub} />;
@@ -98,17 +101,17 @@ export function AppShell({ persisted }: { persisted: boolean | null }) {
   else if (sub && kind && (PROJECT_TABS as readonly string[]).includes(kind)) screen = <ProjectScreen key={`${sub}-${kind}`} id={sub} tab={kind as ProjectTab} />;
   else if (sub) screen = <ProjectScreen key={sub} id={sub} />;
   else screen = <ProjectsScreen />;
-  const navSection = section;
+  // Las herramientas son del Inicio, y los ajustes, de Ayuda.
+  const navSection = section === 'ajustes' ? 'ayuda' : section === 'proyectos' || section === 'ayuda' ? section : 'inicio';
 
   return (
     <div className="min-h-dvh bg-bg text-text">
-      <SideNav active={navSection} onCapture={openCapture} />
+      <SideNav active={navSection} />
       <main className="pb-(--nav-h) md:pl-(--side-w)">
         <HealthBanner />
         {screen}
       </main>
-      <BottomNav active={navSection} onCapture={openCapture} />
-      <CaptureSheet open={capture} onClose={closeCapture} />
+      <BottomNav active={navSection} />
     </div>
   );
 }

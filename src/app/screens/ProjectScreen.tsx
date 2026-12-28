@@ -15,7 +15,7 @@ import { ActionsSection } from '../../projects/Actions';
 import { ProjectTabs, ReportPanel, SuggestionsPanel, type ProjectTab } from '../../projects/ProjectPanels';
 import { activeFilters, applyFilter, isDefault, NO_FILTER, recallFilter, rememberFilter, type MeasurementFilter } from '../../projects/filter';
 import { formatDateTime, formatHeadline, useLive } from '../../projects/live';
-import { deleteProject, getProject, latest, listMeasurements, listMilestones, restoreProject, updateProject } from '../../projects/store';
+import { deleteProject, getProject, latest, listMeasurements, listMilestones, rememberProject, restoreProject, updateProject } from '../../projects/store';
 import { navigate } from '../router';
 
 /** Pantalla de un proyecto: fase actual, objetivo, mediciones (con filtros) e hitos. */
@@ -148,7 +148,7 @@ export function ProjectScreen({ id, tab: initialTab = 'fases' }: { id: string; t
             </ul>
           </div>
         ))}
-        <Button icon={LayoutGrid} className="self-start" onClick={() => navigate('/herramientas')}>
+        <Button icon={LayoutGrid} className="self-start" onClick={() => void rememberProject(project.id).then(() => navigate('/inicio'))}>
           {p.goTools}
         </Button>
       </section>

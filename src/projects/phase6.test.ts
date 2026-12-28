@@ -3,7 +3,7 @@ import { GembaDB, type Action, type Analysis, type Project } from '../data/db';
 import { MESSAGES } from '../i18n';
 import { findTool } from '../tools/registry';
 import { porquesExample } from '../tools/porques/model';
-import { NEEDS, PHASE_GUIDE, phaseChecks } from './phaseGuide';
+import { PHASE_GUIDE, phaseChecks } from './phaseGuide';
 import { projectReport } from './report';
 import { addAction, createProject, saveMeasurement } from './store';
 import { PHASES, PROJECT_TYPES } from './model';
@@ -22,11 +22,6 @@ describe('guía de fases', () => {
           expect(MESSAGES.en.projectPlus.checks[c]).toBeTruthy();
         }
       }
-    }
-    for (const n of NEEDS) {
-      expect(MESSAGES.es.projectPlus.needs[n.key]).toBeTruthy();
-      expect(MESSAGES.en.projectPlus.needs[n.key]).toBeTruthy();
-      for (const id of n.tools) expect(findTool(id), id).toBeDefined();
     }
   });
 

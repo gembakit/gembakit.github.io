@@ -52,7 +52,7 @@ export function ProjectsScreen() {
             <Button variant="primary" icon={FolderPlus} onClick={() => navigate('/proyectos/nuevo')} className="w-full sm:w-auto">
               {p.newProject}
             </Button>
-            <Button icon={LayoutGrid} onClick={() => navigate('/herramientas')} className="w-full sm:w-auto">
+            <Button icon={LayoutGrid} onClick={() => navigate('/inicio')} className="w-full sm:w-auto">
               {p.openTools}
             </Button>
           </div>

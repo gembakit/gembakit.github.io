@@ -1,15 +1,16 @@
 import { useId, useMemo, useState, type ReactNode } from 'react';
-import { BookA, BookOpenText, ChevronDown, Search, Signpost, Sigma, type LucideIcon } from 'lucide-react';
+import { BookA, BookOpenText, ChevronDown, Search, Settings, Sigma, type LucideIcon } from 'lucide-react';
 import { useI18n } from '../../i18n';
 import { BigHeader, Screen } from '../../ui/Layout';
 import { GLOSSARY_CATEGORIES, normalize, searchGlossary, type GlossaryCategory } from '../../reference/glossary';
 import { guideFor } from '../../reference/guide';
-import { NeedsList, ToolChip } from '../../projects/ProjectPanels';
-import { NEEDS } from '../../projects/phaseGuide';
-import { TOOLS } from '../../tools/registry';
+import { ToolChip } from '../../projects/ProjectPanels';
+import { introPath, TOOLS } from '../../tools/registry';
+import { RowButton } from '../../ui/RowButton';
+import { navigate, openIntro } from '../router';
 
 // Qué bloques dejó abiertos el usuario: se recuerda mientras la app está abierta.
-const remembered = { guide: false, glossary: false, decide: false, formulas: false };
+const remembered = { guide: false, glossary: false, formulas: false };
 
 /** Fórmulas de cada herramienta que tiene cálculo (las de documento no tienen). */
 function toolFormulas(tools: unknown): { id: string; lines: string[] }[] {
@@ -90,8 +91,13 @@ function useOpenSet() {
   return [open, toggle] as const;
 }
 
-export function ReferenceScreen() {
+/** Ayuda: qué hace la app en una frase, buscar una herramienta por su nombre, Ajustes, guía, fórmulas y glosario. */
+export function HelpScreen() {
   const { t, lang } = useI18n();
+  const toolSearchId = useId();
+  const [toolQ, setToolQ] = useState('');
+  const nq = normalize(toolQ.trim());
+  const found = nq ? TOOLS.filter((x) => normalize(`${x.text(t).name} ${x.text(t).summary} ${t.home.tools[x.id]!.question}`).includes(nq)) : [];
   const searchId = useId();
   const categoryId = useId();
   const [q, setQ] = useState('');
@@ -116,8 +122,6 @@ export function ReferenceScreen() {
   const [openGlossary, setOpenGlossary] = useState(remembered.glossary);
   const toggleGuide = () => setOpenGuide((v) => (remembered.guide = !v));
   const toggleGlossary = () => setOpenGlossary((v) => (remembered.glossary = !v));
-  const [openDecide, setOpenDecide] = useState(remembered.decide);
-  const toggleDecide = () => setOpenDecide((v) => (remembered.decide = !v));
   const [openFormulas, setOpenFormulas] = useState(remembered.formulas);
   const toggleFormulas = () => setOpenFormulas((v) => (remembered.formulas = !v));
   const [openTools, toggleTool] = useOpenSet();
@@ -126,13 +130,42 @@ export function ReferenceScreen() {
 
   return (
     <Screen>
-      <BigHeader title={t.reference.title} />
+      <BigHeader title={t.home.help.title} />
 
-      <Block icon={Signpost} title={r.decide} count={r.decideCount(NEEDS.length)} open={openDecide} onToggle={toggleDecide}>
-        <p className="border-b border-line px-4 py-3 text-[14.5px] leading-relaxed text-muted">{r.decideHint}</p>
-        <div className="px-4">
-          <NeedsList />
+      <p className="rounded-[22px] bg-soft p-4.5 font-display text-[19px] leading-snug font-bold">{t.home.help.pitch}</p>
+
+      <div className="flex flex-col gap-2">
+        <label htmlFor={toolSearchId} className="text-[15px] font-semibold">
+          {t.home.help.search}
+        </label>
+        <div className="flex h-[54px] items-center gap-2.5 rounded-[15px] bg-surface-2 px-3.5 text-muted shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)]">
+          <Search aria-hidden size={20} />
+          <input
+            id={toolSearchId}
+            type="search"
+            value={toolQ}
+            onChange={(e) => setToolQ(e.target.value)}
+            placeholder={t.home.help.searchPlaceholder}
+            className="min-w-0 flex-1 bg-transparent text-[16px] text-text outline-none placeholder:text-muted"
+          />
         </div>
+        {nq && found.length === 0 && <p className="text-[15px] text-muted">{t.tools.noResults(toolQ.trim())}</p>}
+        {found.map((x) => (
+          <RowButton key={x.id} title={x.text(t).name} sub={t.home.tools[x.id]!.question} onClick={() => openIntro(introPath(x.id))} />
+        ))}
+      </div>
+
+      <RowButton icon={Settings} title={t.settings.title} sub={t.home.help.settingsHint} onClick={() => navigate('/ajustes')} />
+
+      <Block icon={BookOpenText} title={t.reference.guide} count={t.reference.topics(guide.length)} open={openGuide} onToggle={toggleGuide}>
+        {guide.map((g) => (
+          <Fold key={g.id} title={g.text.title} open={openTopics.has(g.id)} onToggle={() => toggleTopic(g.id)}>
+            {g.text.body.map((p, i) => (
+              <p key={i}>{p}</p>
+            ))}
+          </Fold>
+        ))}
+        <p className="border-t border-line px-4 py-3 text-[13.5px] text-muted">{t.reference.guideMore}</p>
       </Block>
 
       <Block icon={Sigma} title={r.formulas} count={r.formulasCount(formulas.length)} open={openFormulas} onToggle={toggleFormulas}>
@@ -154,17 +187,6 @@ export function ReferenceScreen() {
         <p className="border-t border-line px-4 py-3 text-[13.5px] text-muted">{r.formulasMore}</p>
       </Block>
 
-      <Block icon={BookOpenText} title={t.reference.guide} count={t.reference.topics(guide.length)} open={openGuide} onToggle={toggleGuide}>
-        {guide.map((g) => (
-          <Fold key={g.id} title={g.text.title} open={openTopics.has(g.id)} onToggle={() => toggleTopic(g.id)}>
-            {g.text.body.map((p, i) => (
-              <p key={i}>{p}</p>
-            ))}
-          </Fold>
-        ))}
-        <p className="border-t border-line px-4 py-3 text-[13.5px] text-muted">{t.reference.guideMore}</p>
-      </Block>
-
       <Block icon={BookA} title={t.reference.glossary} count={t.reference.count(total)} open={openGlossary} onToggle={toggleGlossary}>
         <div className="flex flex-col gap-3 p-4">
           <label htmlFor={searchId} className="flex h-[50px] items-center gap-2.5 rounded-[15px] bg-surface-2 px-3.5 text-muted shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)]">
@@ -174,6 +196,7 @@ export function ReferenceScreen() {
               type="search"
               value={q}
               onChange={(e) => setQ(e.target.value)}
+              aria-label={t.reference.search}
               placeholder={t.reference.search}
               className="min-w-0 flex-1 bg-transparent text-[16px] text-text outline-none placeholder:text-muted"
             />

@@ -1,7 +1,7 @@
 import type { Widen } from '../types';
 
 // Textos de la fase 6: pestañas del proyecto, lo que falta para cerrar cada
-// fase, el asistente «¿Qué necesitas hacer?» y el informe del proyecto.
+// fase y el informe del proyecto.
 
 export const projectPlusEs = {
   tabs: { fases: 'Fases', hoja: 'Hoja', acciones: 'Acciones', informe: 'Informe' } as Record<string, string>,
@@ -24,21 +24,6 @@ export const projectPlusEs = {
   } as Record<string, string>,
   done: 'Hecho',
   pending: 'Pendiente',
-  needs: {
-    priority: 'Ver qué problema o causa pesa más',
-    stable: 'Saber si el proceso es estable o si cambió',
-    spec: 'Saber si cumple las especificaciones',
-    cause: 'Encontrar la causa raíz',
-    time: 'Medir tiempos y ritmo',
-    machine: 'Medir la eficiencia de una máquina o línea',
-    quality: 'Medir defectos y rendimiento a la primera',
-    waste: 'Ver los desperdicios en el gemba',
-    order: 'Ordenar y mantener un puesto (5S)',
-    act: 'Planificar y seguir acciones',
-    sustain: 'Que la mejora no se pierda',
-    money: 'Calcular el ahorro de una mejora',
-    kanban: 'Dimensionar un kanban',
-  } as Record<string, string>,
   report: {
     title: 'Informe del proyecto',
     hint: 'Elige qué entra. El tipo, la fase y el objetivo van siempre; cada medición, con su resultado y su conclusión.',
@@ -71,9 +56,6 @@ export const projectPlusEs = {
     measuredOn: (date: string) => `medida el ${date}`,
   },
   ref: {
-    decide: '¿Qué herramienta uso?',
-    decideCount: (n: number) => `${n} situaciones`,
-    decideHint: 'Elige lo que quieres conseguir y abre la herramienta.',
     formulas: 'Fórmulas',
     formulasCount: (n: number) => (n === 1 ? '1 herramienta' : `${n} herramientas`),
     formulasMore: 'Dentro de cada herramienta, toca cualquier resultado para ver su fórmula con tus números.',
@@ -101,21 +83,6 @@ export const projectPlusEn: Widen<typeof projectPlusEs> = {
   },
   done: 'Done',
   pending: 'Pending',
-  needs: {
-    priority: 'See which problem or cause weighs most',
-    stable: 'Know whether the process is stable or changed',
-    spec: 'Know whether it meets the specifications',
-    cause: 'Find the root cause',
-    time: 'Measure times and pace',
-    machine: 'Measure the efficiency of a machine or line',
-    quality: 'Measure defects and first-pass yield',
-    waste: 'See the wastes at the gemba',
-    order: 'Organise and keep a workstation (5S)',
-    act: 'Plan and follow up actions',
-    sustain: 'Make sure the improvement is not lost',
-    money: 'Work out the savings of an improvement',
-    kanban: 'Size a kanban',
-  },
   report: {
     title: 'Project report',
     hint: 'Choose what goes in. The type, phase and goal always do; each measurement, with its result and conclusion.',
@@ -148,9 +115,6 @@ export const projectPlusEn: Widen<typeof projectPlusEs> = {
     measuredOn: (date) => `measured on ${date}`,
   },
   ref: {
-    decide: 'Which tool do I use?',
-    decideCount: (n) => `${n} situations`,
-    decideHint: 'Choose what you want to achieve and open the tool.',
     formulas: 'Formulas',
     formulasCount: (n) => (n === 1 ? '1 tool' : `${n} tools`),
     formulasMore: 'Inside each tool, tap any result to see its formula with your numbers.',

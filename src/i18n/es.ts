@@ -3,24 +3,23 @@
 import { corridaEs, dataColumnEs, descriptivaEs, paretoEs } from './tools/phase2';
 import { capacidadEs, cartasEs } from './tools/phase3';
 import { projectPlusEs } from './tools/phase6';
-import { auditoria5sEs, captureEs, conteoEs, cronometroEs, desperdiciosEs } from './tools/phase4';
+import { homeEs } from './tools/intro';
+import { auditoria5sEs, conteoEs, cronometroEs, desperdiciosEs } from './tools/phase4';
 import { a3Es, accionesEs, espinaEs, kaizenEs, planControlEs, porquesEs } from './tools/phase5';
 
 export const es = {
   dataColumn: dataColumnEs,
   projectPlus: projectPlusEs,
+  home: homeEs,
   /** Nombre del resultado principal guardado de las herramientas nuevas. */
   headlines: { mean: 'Media', vital: 'Pocos vitales', median: 'Mediana', cpk: 'Cpk', ppk: 'Ppk', signals: 'Señales', cycle: 'Ciclo medio', total: 'Total', waste: 'Desperdicios', score5s: '5S' } as Record<string, string>,
   app: {
     name: 'Gemba Kit',
   },
   nav: {
+    home: 'Inicio',
     projects: 'Proyectos',
-    tools: 'Herram.',
-    toolsLong: 'Herramientas',
-    capture: 'Capturar',
-    reference: 'Referencia',
-    settings: 'Ajustes',
+    help: 'Ayuda',
     main: 'Navegación principal',
   },
   common: {
@@ -154,7 +153,7 @@ export const es = {
     goal: 'Objetivo',
     measurements: 'Mediciones',
     noMeasurements: 'Todavía no hay mediciones. Abre una herramienta, calcula y pulsa «Guardar en un proyecto».',
-    goTools: 'Ir a herramientas',
+    goTools: 'Elegir qué hacer',
     phaseChanged: (p: string) => `Fase actual: ${p}`,
     deleteProject: 'Borrar proyecto',
     deleted: (p: string) => `Proyecto «${p}» borrado`,
@@ -259,18 +258,7 @@ export const es = {
     conteo: conteoEs,
     desperdicios: desperdiciosEs,
     auditoria5s: auditoria5sEs,
-    title: 'Herramientas',
-    search: 'Buscar herramienta',
     noResults: (q: string) => `Ninguna herramienta coincide con «${q}».`,
-    categories: {
-      capturar: 'Capturar',
-      encontrar: 'Encontrar el problema',
-      causa: 'Buscar la causa',
-      medir: 'Medir',
-      vigilar: 'Vigilar',
-      actuar: 'Actuar y documentar',
-      rapido: 'Cálculo rápido',
-    },
     column: {
       preview: (n: number) => (n === 1 ? '1 valor leído' : `${n} valores leídos`),
       ignored: (n: number) => (n === 1 ? '1 línea ignorada' : `${n} líneas ignoradas`),
@@ -702,7 +690,7 @@ export const es = {
         balanceAppOnly: 'El balanceo con velocidades se ve en la app.',
       },
       guide: [
-        'Arriba, «Cargar receta» trae las estaciones de una línea ya guardadas (con su unidad, su equivalencia y su velocidad estándar) y «Guardar como receta» guarda las que tienes escritas, por planta, línea y nombre. Después de cargarla puedes cambiar lo que quieras: la receta no cambia hasta que la guardes otra vez. Las recetas están en Ajustes › Mis líneas.',
+        'Arriba, «Cargar receta» trae las estaciones de una línea ya guardadas (con su unidad, su equivalencia y su velocidad estándar) y «Guardar como receta» guarda las que tienes escritas, por planta, línea y nombre. Después de cargarla puedes cambiar lo que quieras: la receta no cambia hasta que la guardes otra vez. Las recetas están en Ayuda › Ajustes › Mis líneas.',
         'Los datos van en cuatro bloques plegables: «Tiempo disponible», «Demanda», «Unidades y balanceo» y «Estaciones». Toca el título de un bloque para abrirlo o cerrarlo; cerrado, enseña un resumen de lo que tiene.',
         'En «Tiempo disponible», escribe la duración del turno y cada descuento planificado con su nombre (reunión, limpieza, descansos si la línea para). Cada tiempo tiene su unidad: s, min u h. Si la demanda cubre varios turnos, pon cuántos. La app enseña la resta.',
         'En «Demanda», escribe la demanda del periodo y, si quieres, el nombre de la unidad en plural (botellas, cajas…): sale en todas las unidades, como «botellas/h» o «s/botella».',
@@ -1235,7 +1223,6 @@ export const es = {
       annexHint: (n: number) => `${n} filas, en el anexo`,
     },
   },
-  capture: captureEs,
   recipes: {
     title: 'Mis líneas',
     count: (n: number) => (n === 1 ? '1 receta' : `${n} recetas`),
@@ -1256,8 +1243,8 @@ export const es = {
     linePh: 'Ej.: Línea 3',
     namePh: 'Ej.: 12 oz',
     saveTitle: 'Guardar como receta',
-    saveHint: 'Se guardan las estaciones con su unidad, su equivalencia y su velocidad estándar, y lo que produce la línea. Las medidas reales no: esas son de cada medición. Si la receta ya existe, lo que guardó el OEE se queda igual. La encontrarás en Ajustes › Mis líneas.',
-    saveHintOee: 'Se guardan la velocidad estándar de la línea, lo que produce y los cambios con su tiempo estándar (las paradas que lo tienen). Si la receta ya existe, sus estaciones se quedan igual. La encontrarás en Ajustes › Mis líneas.',
+    saveHint: 'Se guardan las estaciones con su unidad, su equivalencia y su velocidad estándar, y lo que produce la línea. Las medidas reales no: esas son de cada medición. Si la receta ya existe, lo que guardó el OEE se queda igual. La encontrarás en Ayuda › Ajustes › Mis líneas.',
+    saveHintOee: 'Se guardan la velocidad estándar de la línea, lo que produce y los cambios con su tiempo estándar (las paradas que lo tienen). Si la receta ya existe, sus estaciones se quedan igual. La encontrarás en Ayuda › Ajustes › Mis líneas.',
     exists: 'Ya hay una receta con este nombre en esta línea: se actualiza con lo de esta herramienta y lo demás se queda igual. Podrás deshacerlo.',
     existsError: 'Ya hay una receta con estos nombres.',
     save: 'Guardar receta',
@@ -1282,7 +1269,6 @@ export const es = {
     deleted: (label: string) => `Receta borrada: ${label}`,
   },
   reference: {
-    title: 'Referencia',
     glossary: 'Glosario',
     guide: 'Guía de uso',
     guideMore: 'Cada herramienta tiene además su propia guía, dentro de la herramienta.',
@@ -1317,7 +1303,7 @@ export const es = {
     verbs: ['medir', 'calcular', 'analizar', 'documentar', 'mejorar'],
     verbsAll: 'Lean y Seis Sigma para medir, calcular, analizar, documentar y mejorar.',
     perks: ['Funciona sin conexión', 'Tus datos, en tu teléfono'],
-    optionalHint: 'La cuenta es opcional: sirve para guardar copias y hojas en tu Drive. Puedes conectarla después en Ajustes.',
+    optionalHint: 'La cuenta es opcional: sirve para guardar copias y hojas en tu Drive. Puedes conectarla después en Ayuda › Ajustes.',
     continueGoogle: 'Continuar con Google',
     doneTitle: 'Todo listo',
     why: 'Conecta tu cuenta para guardar en tu Drive las copias de seguridad, la hoja de cada proyecto y lo que exportes.',
@@ -1516,7 +1502,7 @@ export const es = {
     reload: 'Recargar',
     copy: 'Copiar detalles',
     copied: 'Detalles copiados. Pégalos en el chat.',
-    copyFailed: 'No se pudo copiar. Haz una captura de pantalla de Ajustes → Diagnóstico.',
+    copyFailed: 'No se pudo copiar. Haz una captura de pantalla de Ayuda › Ajustes → Diagnóstico.',
     dismiss: 'Ocultar el aviso',
     recovered: 'El almacenamiento vuelve a responder. Si te pasa a menudo, copia los detalles.',
     copyShort: 'Copiar',

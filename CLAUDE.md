@@ -6,6 +6,7 @@ decisiones se han tomado ya, y PLAN.md, que es el plan de ejecución.
 
 Modificado el 2026-11-13 con acuerdo del dueño: restricciones 1 y 3, conexión
 con Google, fases 0, 4 y 6, y origen de las fichas y los casos de referencia.
+Modificado el 2026-12-28 con acuerdo del dueño: navegación.
 
 ## Rol
 
@@ -77,20 +78,23 @@ empresa. Tampoco sustituye a Excel: le ahorra al profesional montarlo cada vez.
 
 ## Navegación
 
-Barra inferior fija (cambiada con el dueño el 2026-11-13):
+Barra inferior fija con tres botones (cambiada con el dueño el 2026-12-28: la
+app anterior enseñaba demasiadas herramientas sin decir qué hacían):
 
-1. Proyectos (es Inicio): lista de proyectos con su fase, su indicador y lo
-   que vence. Todo lo que se guarda pertenece a un proyecto.
-2. Herramientas: catálogo con buscador y filtros por fase y por tipo. Se
-   puede calcular sin proyecto; para guardar, la app pide el proyecto.
-3. Botón central Capturar: pregunta en qué proyecto (el último ya elegido) y
-   qué captura.
-4. Referencia: glosario, fórmulas y árboles de decisión.
-5. Ajustes: tema, idioma, cuenta de Google, copia de seguridad.
+1. Inicio: «¿Qué necesitas?», con cinco grupos (Tomar datos en planta, Saber
+   cómo vamos, Encontrar el problema, Buscar la causa, Actuar y que no
+   vuelva). Dentro de cada grupo se elige una pregunta («¿Qué se repite
+   más?»), nunca un nombre técnico suelto. Cada herramienta se presenta antes
+   de abrirse: para qué sirve, un ejemplo de respuesta, qué hace falta y
+   «Empezar». Arriba, «Te toca»: lo siguiente del último proyecto tocado.
+2. Proyectos: lista de proyectos con su fase, su indicador y lo que vence.
+   Todo lo que se guarda pertenece a un proyecto. Se puede calcular sin
+   proyecto; para guardar, la app pide el proyecto.
+3. Ayuda: buscador por nombre técnico, Ajustes (tema, idioma, cuenta de
+   Google, copia de seguridad), guía de uso, fórmulas y glosario.
 
 Dentro de cada proyecto: Fases (con sus herramientas y lo que falta para
-cerrar cada fase), Hoja, Acciones e Informe. El asistente "¿Qué necesitas
-hacer?" vive dentro de la fase del proyecto. Tipos de proyecto: DMAIC, Kaizen
+cerrar cada fase), Hoja, Acciones e Informe. Tipos de proyecto: DMAIC, Kaizen
 rápido, A3 · PDCA, Implantación 5S, Seguimiento de proceso y plantillas
 propias del usuario.
 

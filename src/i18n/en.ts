@@ -2,23 +2,22 @@ import type { Messages } from './types';
 import { corridaEn, dataColumnEn, descriptivaEn, paretoEn } from './tools/phase2';
 import { capacidadEn, cartasEn } from './tools/phase3';
 import { projectPlusEn } from './tools/phase6';
-import { auditoria5sEn, captureEn, conteoEn, cronometroEn, desperdiciosEn } from './tools/phase4';
+import { homeEn } from './tools/intro';
+import { auditoria5sEn, conteoEn, cronometroEn, desperdiciosEn } from './tools/phase4';
 import { a3En, accionesEn, espinaEn, kaizenEn, planControlEn, porquesEn } from './tools/phase5';
 
 export const en: Messages = {
   dataColumn: dataColumnEn,
   projectPlus: projectPlusEn,
+  home: homeEn,
   headlines: { mean: 'Mean', vital: 'Vital few', median: 'Median', cpk: 'Cpk', ppk: 'Ppk', signals: 'Signals', cycle: 'Average cycle', total: 'Total', waste: 'Wastes', score5s: '5S' },
   app: {
     name: 'Gemba Kit',
   },
   nav: {
+    home: 'Home',
     projects: 'Projects',
-    tools: 'Tools',
-    toolsLong: 'Tools',
-    capture: 'Capture',
-    reference: 'Reference',
-    settings: 'Settings',
+    help: 'Help',
     main: 'Main navigation',
   },
   common: {
@@ -152,7 +151,7 @@ export const en: Messages = {
     goal: 'Goal',
     measurements: 'Measurements',
     noMeasurements: 'No measurements yet. Open a tool, calculate and tap “Save to a project”.',
-    goTools: 'Go to tools',
+    goTools: 'Choose what to do',
     phaseChanged: (p: string) => `Current phase: ${p}`,
     deleteProject: 'Delete project',
     deleted: (p: string) => `Project “${p}” deleted`,
@@ -257,18 +256,7 @@ export const en: Messages = {
     conteo: conteoEn,
     desperdicios: desperdiciosEn,
     auditoria5s: auditoria5sEn,
-    title: 'Tools',
-    search: 'Search tools',
     noResults: (q) => `No tool matches “${q}”.`,
-    categories: {
-      capturar: 'Capture',
-      encontrar: 'Find the problem',
-      causa: 'Find the cause',
-      medir: 'Measure',
-      vigilar: 'Monitor',
-      actuar: 'Act and document',
-      rapido: 'Quick calculations',
-    },
     column: {
       preview: (n) => (n === 1 ? '1 value read' : `${n} values read`),
       ignored: (n) => (n === 1 ? '1 line ignored' : `${n} lines ignored`),
@@ -694,7 +682,7 @@ export const en: Messages = {
         balanceAppOnly: 'Line balancing with speeds is shown in the app.',
       },
       guide: [
-        'At the top, “Load recipe” brings in the stations of a line you saved before (with their unit, their equivalence and their standard speed) and “Save as recipe” saves the ones you have entered, by plant, line and name. After loading it you can change anything: the recipe does not change until you save it again. Recipes are in Settings › My lines.',
+        'At the top, “Load recipe” brings in the stations of a line you saved before (with their unit, their equivalence and their standard speed) and “Save as recipe” saves the ones you have entered, by plant, line and name. After loading it you can change anything: the recipe does not change until you save it again. Recipes are in Help › Settings › My lines.',
         'The data sits in four folding blocks: “Available time”, “Demand”, “Units and line balancing” and “Stations”. Tap a block’s title to open or close it; when closed, it shows a summary of what is inside.',
         'In “Available time”, enter the shift length and each planned deduction with its name (meeting, cleaning, breaks if the line stops). Each time has its own unit: s, min or h. If the demand covers several shifts, enter how many. The app shows the subtraction.',
         'In “Demand”, enter the demand for the period and, if you like, the unit name in the plural (bottles, cases…): it appears in every unit, such as “bottles/h” or “s/bottle”.',
@@ -1227,7 +1215,6 @@ export const en: Messages = {
       annexHint: (n) => `${n} rows, in the annex`,
     },
   },
-  capture: captureEn,
   recipes: {
     title: 'My lines',
     count: (n) => (n === 1 ? '1 recipe' : `${n} recipes`),
@@ -1248,8 +1235,8 @@ export const en: Messages = {
     linePh: 'e.g. Line 3',
     namePh: 'e.g. 12 oz',
     saveTitle: 'Save as recipe',
-    saveHint: 'It keeps the stations with their unit, their equivalence and their standard speed, and what the line produces. Not the actual measurements: those belong to each measurement. If the recipe already exists, what the OEE saved stays the same. You will find it in Settings › My lines.',
-    saveHintOee: 'It keeps the standard speed of the line, what it produces and the changeovers with their standard time (the stops that have one). If the recipe already exists, its stations stay the same. You will find it in Settings › My lines.',
+    saveHint: 'It keeps the stations with their unit, their equivalence and their standard speed, and what the line produces. Not the actual measurements: those belong to each measurement. If the recipe already exists, what the OEE saved stays the same. You will find it in Help › Settings › My lines.',
+    saveHintOee: 'It keeps the standard speed of the line, what it produces and the changeovers with their standard time (the stops that have one). If the recipe already exists, its stations stay the same. You will find it in Help › Settings › My lines.',
     exists: 'There is already a recipe with this name on this line: it is updated with what this tool keeps and the rest stays the same. You can undo it.',
     existsError: 'There is already a recipe with these names.',
     save: 'Save recipe',
@@ -1274,7 +1261,6 @@ export const en: Messages = {
     deleted: (label) => `Recipe deleted: ${label}`,
   },
   reference: {
-    title: 'Reference',
     glossary: 'Glossary',
     guide: 'User guide',
     guideMore: 'Each tool also has its own guide, inside the tool.',
@@ -1309,7 +1295,7 @@ export const en: Messages = {
     verbs: ['measure', 'calculate', 'analyze', 'document', 'improve'],
     verbsAll: 'Lean and Six Sigma to measure, calculate, analyze, document and improve.',
     perks: ['Works offline', 'Your data, on your phone'],
-    optionalHint: 'The account is optional: it keeps backups and sheets in your Drive. You can connect it later in Settings.',
+    optionalHint: 'The account is optional: it keeps backups and sheets in your Drive. You can connect it later in Help › Settings.',
     continueGoogle: 'Continue with Google',
     doneTitle: 'All set',
     why: 'Connect your account to keep backups, each project’s sheet and your exports in your Drive.',
@@ -1502,7 +1488,7 @@ export const en: Messages = {
     reload: 'Reload',
     copy: 'Copy details',
     copied: 'Details copied. Paste them in the chat.',
-    copyFailed: 'Could not copy. Take a screenshot of Settings → Diagnostics.',
+    copyFailed: 'Could not copy. Take a screenshot of Help › Settings → Diagnostics.',
     dismiss: 'Hide the notice',
     recovered: 'The storage is responding again. If this happens often, copy the details.',
     copyShort: 'Copy',

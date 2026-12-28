@@ -26,7 +26,7 @@ import {
 
 // Piezas de pantalla de las recetas (docs/fichas/recetas.md): la barra de las
 // herramientas («Cargar receta» y «Guardar como receta»), sus dos ventanas y
-// el bloque «Mis líneas» de Referencia.
+// la pantalla «Mis líneas» de Ajustes.
 
 /** «Llenadora · 48.000 botellas/h» o «Encajonadora · 42 cajas/min · 1 caja = 24 botellas». */
 export function stationText(st: RecipeStation, unitName: string, t: Messages, lang: 'es' | 'en'): string {
@@ -235,7 +235,7 @@ export function RecipeBar({
   );
 }
 
-/** Bloque «Mis líneas» de Referencia: las recetas por planta y línea, con sus acciones. */
+/** «Mis líneas», en Ajustes: las recetas por planta y línea, con sus acciones. */
 export function MyLines() {
   const { t, lang } = useI18n();
   const r = t.recipes;

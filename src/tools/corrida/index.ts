@@ -5,7 +5,7 @@ import type { ToolDef } from '../types';
 // Gráfico de corrida (docs/fichas/fase-2.md, ficha 3).
 export const corridaTool: ToolDef = {
   id: 'corrida',
-  category: 'encontrar',
+  category: 'donde',
   icon: ChartSpline,
   text: (t) => ({ name: t.tools.corrida.name, summary: t.tools.corrida.summary }),
   Screen: lazy(() => import('./CorridaTool')),

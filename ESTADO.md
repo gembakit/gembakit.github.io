@@ -1,7 +1,7 @@
 # Estado del proyecto Gemba Kit
 
-Última actualización: 2026-11-14, noche (fin de la segunda sesión: proyecto
-mínimo completo y las seis calculadoras de la Fase 1).
+Última actualización: 2026-12-28 (rediseño de la interfaz, paso 1; ver la
+sección 2).
 
 Este archivo es la memoria del proyecto. Quien abra una sesión nueva debe
 poder seguir trabajando solo con leerlo. Mantenlo al día al terminar cada
@@ -271,6 +271,29 @@ ficha `docs/fichas/oee-v3.md`, aprobada con sus respuestas. Sustituye a
 
 Colores (2026-11-21, pedido del dueño): cada parada y categoría con su color
 en la torta y en el Pareto (ver la ficha).
+
+### Rediseño: la app pregunta «¿Qué necesitas?» (desde el 2026-12-28)
+
+El dueño dice que la app tiene demasiado, desordenado, y que ni él sabe usarla
+ni explicarla. Se le enseñó una maqueta privada
+(https://claude.ai/artifact/PBJQtQ4isSSeaeGH9KQ4Ts) y pidió subir el cambio a
+la app y revisarlo ahí. Idea: preguntas en vez de nombres técnicos, pocas
+casillas por pantalla, la respuesta en una frase y el siguiente paso; los
+detalles, plegados. Cálculos y datos guardados no cambian. Mientras dure, no
+se añaden funciones nuevas (6b y «Proyecto modelo», en pausa).
+
+1. [x] Puerta de entrada (2026-12-28): Inicio con cinco grupos
+   (`HomeScreen`, `GroupScreen`), presentación de cada herramienta
+   (`ToolIntroScreen`, textos en `src/i18n/tools/intro.ts`), tarjeta «Te
+   toca» (`src/projects/nextStep.ts`), barra Inicio · Proyectos · Ayuda.
+   Rutas: `#/inicio/<grupo>/<herramienta>` es la presentación y
+   `#/herramientas/<id>`, la herramienta. Referencia pasa a Ayuda, con el
+   buscador de herramientas y Ajustes dentro. Quitados: el catálogo, el botón
+   central «Capturar» y «¿Qué herramienta uso?» (los sustituye el Inicio).
+   **Falta que el dueño lo pruebe en su Android.**
+2. [ ] Las herramientas por dentro, una a una, empezando por Pareto: un dato
+   por pantalla, la respuesta en una frase y «Siguiente».
+3. [ ] El proyecto como un camino de pasos, con lo hecho y lo que toca.
 
 ### Interfaz más limpia (pedido del dueño el 2026-11-25)
 
@@ -923,7 +946,7 @@ Todas del 2026-11-13. No reabrirlas sin él.
 | Teléfono de pruebas | Android del dueño. Compatible con iPhone, pero no se prueba allí. |
 | Todo dentro de un proyecto | No hay bandeja "Sin proyecto". Todo lo que se guarda pertenece a un proyecto. Calcular sin guardar sí se puede sin proyecto; para guardar, la app pide el proyecto. |
 | Tipos de proyecto | DMAIC (Definir, Medir, Analizar, Mejorar, Controlar), Kaizen rápido (Preparar, Evento, Seguimiento), A3 · PDCA (Planificar, Hacer, Verificar, Actuar), Implantación 5S (Clasificar, Ordenar, Limpiar, Estandarizar, Sostener) y Seguimiento de proceso (sin fases). Más plantillas propias del usuario (nombre, fases y herramientas del catálogo; solo herramientas que existan). |
-| Navegación | Barra inferior: Proyectos (es Inicio) · Herramientas · botón central Capturar · Referencia · Ajustes. Dentro de cada proyecto: Fases, Hoja, Acciones, Informe. |
+| Navegación | Barra inferior: Inicio («¿Qué necesitas?») · Proyectos · Ayuda (con Ajustes dentro). Cambiada el 2026-12-28; antes Proyectos · Herramientas · Capturar · Referencia · Ajustes. Dentro de cada proyecto: Fases, Hoja, Acciones, Informe. |
 | Ordenador | La misma app en el navegador, a dos columnas, con los mismos datos. Es un uso principal. |
 | Copia de seguridad | En archivo, en la Fase 4 (adelantada desde la 6). |
 | Convenciones de cálculo | Las de Minitab por defecto, visibles, cambiables en Ajustes y anotadas en la exportación. El dueño no tiene Minitab: los casos de referencia salen de fuentes públicas (NIST, libros de texto, documentación de Minitab) con su fuente citada. |
