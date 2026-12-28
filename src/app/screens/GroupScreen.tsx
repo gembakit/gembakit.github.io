@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useI18n } from '../../i18n';
-import { BackBar, Screen, Title } from '../../ui/Layout';
+import { PageHeader, Screen } from '../../ui/Layout';
 import { RowButton } from '../../ui/RowButton';
 import { introPath, TOOLS } from '../../tools/registry';
 import type { Category } from '../../tools/types';
@@ -15,9 +15,8 @@ export function GroupScreen({ group }: { group: Category }) {
   useEffect(clearIntroOrigin, []);
   return (
     <Screen>
-      <BackBar text={project ? project.name : t.home.title} onBack={() => navigate(needsPath(pid))} backLabel={t.common.back} />
-      <Title>{t.home.groups[group].name}</Title>
-      <ul className="flex flex-col border-t border-line">
+      <PageHeader over={project ? project.name : t.home.title} title={t.home.groups[group].name} onBack={() => navigate(needsPath(pid))} backLabel={t.common.back} />
+      <ul className="flex flex-col gap-2.5">
         {TOOLS.filter((x) => x.category === group).map((x) => (
           <li key={x.id}>
             <RowButton title={t.home.tools[x.id]!.question} sub={x.text(t).name} onClick={() => navigate(introPath(x.id, pid))} />

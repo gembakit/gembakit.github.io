@@ -528,7 +528,8 @@ test('Portada: las notas de resumen se escriben en el proyecto, se guardan solas
   const cover = await screen.findByRole('listitem', { name: 'Portada con notas' });
   // Sin notas, se ve el objetivo.
   expect(within(cover).getByText('Meta de prueba')).toBeInTheDocument();
-  await user.click(within(cover).getByRole('button', { name: /^(Abrir proyecto|Open project)$/ }));
+  // Toda la tarjeta abre el proyecto, no solo el botón.
+  await user.click(within(cover).getByText('Meta de prueba'));
   await user.type(await screen.findByRole('textbox', { name: /^(Notas de resumen|Summary notes)$/ }), 'Rechazo: 8 %{enter}- Meta: 4 %');
   await user.click(screen.getByRole('button', { name: /^(Volver|Back)$/ }));
   const after = await screen.findByRole('listitem', { name: 'Portada con notas' });
@@ -536,6 +537,22 @@ test('Portada: las notas de resumen se escriben en el proyecto, se guardan solas
   expect(within(after).getByText('Meta: 4 %')).toBeInTheDocument();
   expect(within(after).queryByText('Meta de prueba')).toBeNull();
   await deleteProject(project.id);
+});
+
+test('Crear proyecto: la portada de arriba sigue al tipo y al nombre, y toda la pantalla toma su color', async () => {
+  const user = userEvent.setup();
+  window.location.hash = '#/proyectos/nuevo/kaizen';
+  render(<App />);
+  const art = () => document.querySelector('.hero-art img')?.getAttribute('src');
+  const accent = () => document.documentElement.style.getPropertyValue('--accent');
+  await screen.findByRole('textbox', { name: /^(Nombre|Name)$/ });
+  expect(art()).toMatch(/kaizen-movil/);
+  const before = accent();
+  await user.click(screen.getByRole('radio', { name: /^A3/ }));
+  expect(art()).toMatch(/a3-movil/);
+  expect(accent()).not.toBe(before);
+  await user.type(screen.getByRole('textbox', { name: /^(Nombre|Name)$/ }), 'Fugas');
+  expect(screen.getByText('Fugas')).toBeInTheDocument();
 });
 
 test('«¿Qué necesitas?» dentro de un proyecto: lo que se guarda va a ese proyecto sin preguntar', async () => {

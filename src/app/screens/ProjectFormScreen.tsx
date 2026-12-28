@@ -1,14 +1,18 @@
-import { useId, useState } from 'react';
-import { FolderPlus, Plus, Save, X } from 'lucide-react';
+import { useId, useLayoutEffect, useRef, useState, type CSSProperties } from 'react';
+import { Check, ChevronLeft, FolderPlus, Plus, Save, X } from 'lucide-react';
 import { useI18n } from '../../i18n';
 import type { ContextField, Project, ProjectType } from '../../data/db';
 import { Button, IconButton } from '../../ui/Button';
-import { Card, DetailHeader, Label, Screen } from '../../ui/Layout';
+import { Card, DetailHeader, Hero, HeroIcon, Label, Screen } from '../../ui/Layout';
 import { useToast } from '../../ui/Toast';
 import { defaultFields, firstPhase, newFieldId, PHASES, PROJECT_TYPES } from '../../projects/model';
 import { createProject, getProject, updateProject } from '../../projects/store';
 import { Field, FormError, inputClass } from '../../projects/SaveSheet';
 import { useLive } from '../../projects/live';
+import { coverAccent, CoverStrip, isFlipped } from '../../projects/Cover';
+import { PhaseTrack } from '../../projects/PhaseTrack';
+import { useTheme } from '../../ui/theme/ThemeProvider';
+import { COVER, morph } from '../morph';
 import { navigate } from '../router';
 
 /** Crear un proyecto (sin `id`) o editar uno: nombre, tipo, objetivo y campos de contexto. */
@@ -38,7 +42,14 @@ function ProjectForm({ project, initialType = 'dmaic' }: { project: Project | nu
   const [fields, setFields] = useState<ContextField[]>(() => project?.fields ?? defaultFields(p.fields));
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const back = () => navigate(project ? `/proyectos/${project.id}` : '/inicio');
+  const back = () => (project ? navigate(`/proyectos/${project.id}`) : morph('/inicio', COVER));
+
+  // La pantalla toma la portada y el color del tipo que se va eligiendo; al salir, los del proyecto (o ninguno).
+  const { setTint } = useTheme();
+  const own = useRef(project?.type ?? null);
+  own.current = project?.type ?? null;
+  useLayoutEffect(() => setTint(type), [type, setTint]);
+  useLayoutEffect(() => () => setTint(own.current), [setTint]);
 
   const submit = async () => {
     if (!name.trim()) return setError(f.nameRequired);
@@ -59,7 +70,22 @@ function ProjectForm({ project, initialType = 'dmaic' }: { project: Project | nu
 
   return (
     <Screen>
-      <DetailHeader title={project ? f.editTitle : f.title} subtitle={project?.name} onBack={back} backLabel={t.common.back} />
+      {/* La portada tal como va a quedar: cambia con el tipo y con el nombre mientras se escribe. */}
+      <Hero tall cover={type} flip={!!project && isFlipped(project.id)}>
+        <div className="flex items-center gap-3">
+          <HeroIcon icon={ChevronLeft} label={t.common.back} onClick={back} />
+          <h1 className="text-[16px] font-semibold text-white/85">{project ? f.editTitle : f.title}</h1>
+        </div>
+        <div className="flex flex-col gap-3 pt-32 short:pt-20">
+          <p className="text-[13px] font-semibold tracking-[0.16em] text-(--cover) uppercase">{p.types[type].name}</p>
+          <p aria-hidden className={`line-clamp-3 font-display text-[clamp(30px,9vw,40px)] leading-[1.05] font-bold tracking-tight text-balance wrap-anywhere ${name.trim() ? '' : 'text-white/65'}`}>
+            {name.trim() || f.namePreview}
+          </p>
+          <div className="pt-1">
+            <PhaseTrack type={type} phase={project && PHASES[type].includes(project.phase) ? project.phase : firstPhase(type)} />
+          </div>
+        </div>
+      </Hero>
       <Card>
         <Field label={f.name} htmlFor={`${ids}n`}>
           <input
@@ -93,12 +119,17 @@ function ProjectForm({ project, initialType = 'dmaic' }: { project: Project | nu
           {PROJECT_TYPES.map((ty) => (
             <label
               key={ty}
-              className={`flex min-h-14 cursor-pointer items-start gap-3 rounded-[10px] p-3 ${type === ty ? 'bg-soft shadow-[inset_0_0_0_1.5px_var(--accent)]' : 'bg-surface-2'}`}
+              style={{ '--cover': coverAccent(ty) } as CSSProperties}
+              className={`press relative isolate grid min-h-18 cursor-pointer grid-cols-[minmax(0,1fr)_28px] items-center gap-3 overflow-hidden rounded-[12px] border p-3.5 text-white has-focus-visible:outline-3 has-focus-visible:outline-offset-2 has-focus-visible:outline-accent ${type === ty ? 'border-(--cover) shadow-[0_0_0_1px_var(--cover),0_10px_28px_-14px_var(--cover)]' : 'border-white/16'}`}
             >
-              <input type="radio" name={`${ids}t`} value={ty} checked={type === ty} onChange={() => setType(ty)} className="mt-1 size-5 shrink-0 accent-accent" />
-              <span className="flex min-w-0 flex-col">
-                <span className="text-[15.5px] font-semibold">{p.types[ty].name}</span>
-                <span className="text-[13.5px] text-muted">{p.types[ty].desc}</span>
+              <CoverStrip id={ty} />
+              <input type="radio" name={`${ids}t`} value={ty} checked={type === ty} onChange={() => setType(ty)} className="sr-only" />
+              <span className="flex min-w-0 flex-col gap-0.5">
+                <span className="font-display text-[17.5px] leading-tight font-bold">{p.types[ty].name}</span>
+                <span className="text-[13.5px] leading-snug text-white/80">{p.types[ty].desc}</span>
+              </span>
+              <span aria-hidden className={`grid size-7 place-items-center rounded-full ${type === ty ? 'bg-(--cover) text-[#0b0b0d]' : 'border-[1.5px] border-white/50 bg-black/30'}`}>
+                {type === ty && <Check size={17} strokeWidth={3} />}
               </span>
             </label>
           ))}

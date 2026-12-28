@@ -1,7 +1,7 @@
 import { useId, useMemo, useState, type ReactNode } from 'react';
 import { BookA, BookOpenText, ChevronDown, Search, Settings, Sigma, type LucideIcon } from 'lucide-react';
 import { useI18n } from '../../i18n';
-import { BackBar, Screen, Title } from '../../ui/Layout';
+import { PageHeader, Screen } from '../../ui/Layout';
 import { GLOSSARY_CATEGORIES, normalize, searchGlossary, type GlossaryCategory } from '../../reference/glossary';
 import { guideFor } from '../../reference/guide';
 import { ToolChip } from '../../projects/ProjectPanels';
@@ -130,14 +130,9 @@ export function HelpScreen() {
 
   return (
     <Screen>
-      <BackBar text={t.nav.home} onBack={() => navigate('/inicio')} backLabel={t.common.back} />
-      <Title>{t.home.help.title}</Title>
+      <PageHeader over={t.nav.home} title={t.home.help.title} lead={t.home.help.pitch} onBack={() => navigate('/inicio')} backLabel={t.common.back} />
 
-      <p className="text-[17px] leading-relaxed text-muted">{t.home.help.pitch}</p>
-
-      <div className="border-t border-line">
-        <RowButton icon={Settings} title={t.settings.title} sub={t.home.help.settingsHint} onClick={() => navigate('/ajustes')} />
-      </div>
+      <RowButton icon={Settings} title={t.settings.title} sub={t.home.help.settingsHint} onClick={() => navigate('/ajustes')} />
 
       <div className="flex flex-col gap-2">
         <label htmlFor={toolSearchId} className="text-[15px] font-semibold">

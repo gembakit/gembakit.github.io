@@ -61,7 +61,7 @@ describe('ajustes', () => {
     expect(await loadSettings(database)).toEqual({ language: 'en', theme: 'salvia', mode: 'dark', favorites: ['pareto'] });
   });
 
-  test('el estilo nuevo sustituye una sola vez al tema de antes y respeta lo elegido a mano', async () => {
+  test('el estilo nuevo sustituye una sola vez al tema de antes', async () => {
     await saveSetting('theme', 'lino', database);
     await saveSetting('mode', 'system', database);
     await adoptNewLook(database);
@@ -72,11 +72,15 @@ describe('ajustes', () => {
     expect(await loadSettings(database)).toMatchObject({ theme: 'lino', mode: 'dark' });
   });
 
-  test('un tema y un modo elegidos a mano no cambian con el estilo nuevo', async () => {
-    await saveSetting('theme', 'salvia', database);
+  test('el estilo nuevo llega también a quien tenía otro tema en claro, y lo que elija después se queda', async () => {
+    await saveSetting('theme', 'pizarra', database);
+    await saveSetting('mode', 'light', database);
+    await database.settings.put({ key: 'look', value: 2 });
+    await adoptNewLook(database);
+    expect(await loadSettings(database)).toMatchObject({ theme: 'grafito', mode: 'dark' });
     await saveSetting('mode', 'light', database);
     await adoptNewLook(database);
-    expect(await loadSettings(database)).toMatchObject({ theme: 'salvia', mode: 'light' });
+    expect(await loadSettings(database)).toMatchObject({ theme: 'grafito', mode: 'light' });
   });
 
   test('un valor guardado inválido se ignora', async () => {

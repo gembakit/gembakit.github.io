@@ -1,6 +1,6 @@
 import { useI18n } from '../../i18n';
 import { Button } from '../../ui/Button';
-import { BackBar, BottomAction, Screen, Title } from '../../ui/Layout';
+import { BottomAction, PageHeader, Screen } from '../../ui/Layout';
 import type { ToolDef } from '../../tools/types';
 import { introOrigin, navigate, needsPath, toolPath, workProjectId } from '../router';
 
@@ -13,8 +13,7 @@ export function ToolIntroScreen({ tool }: { tool: ToolDef }) {
   const start = pid && tool.id === 'acciones' ? `/proyectos/${pid}/acciones` : toolPath(tool.id, pid);
   return (
     <Screen>
-      <BackBar text={tool.text(t).name} onBack={() => navigate(introOrigin() ?? needsPath(pid, tool.category))} backLabel={t.common.back} />
-      <Title>{x.question}</Title>
+      <PageHeader over={tool.text(t).name} title={x.question} onBack={() => navigate(introOrigin() ?? needsPath(pid, tool.category))} backLabel={t.common.back} />
       <p className="text-[17px] leading-relaxed">{x.purpose}</p>
       <section className="flex flex-col gap-2 border-l-2 border-accent py-1 pl-4.5">
         <h2 className="text-[14px] text-muted">{t.home.answerLabel}</h2>

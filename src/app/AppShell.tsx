@@ -1,4 +1,4 @@
-import { Suspense, useCallback, useEffect, useState } from 'react';
+import { Suspense, useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { useI18n } from '../i18n';
 import { Screen, DetailHeader } from '../ui/Layout';
 import { findTool } from '../tools/registry';
@@ -73,7 +73,7 @@ function ProjectTint({ id }: { id: string }) {
   const { setTint } = useTheme();
   const type = useLive(() => getProject(id), [id])?.type;
   useEffect(() => showOnHome(id), [id]);
-  useEffect(() => {
+  useLayoutEffect(() => {
     if (type) setTint(type);
   }, [type, setTint]);
   useEffect(() => () => setTint(null), [id, setTint]);
@@ -133,7 +133,7 @@ export function AppShell({ persisted }: { persisted: boolean | null }) {
       </main>
     );
   return (
-    <div className="min-h-dvh bg-bg text-text">
+    <div className="isolate min-h-dvh overflow-x-clip bg-bg text-text">
       {section === 'proyectos' && sub && sub !== 'nuevo' && <ProjectTint id={sub} />}
       <main className="pb-(--nav-h)">
         <HealthBanner />

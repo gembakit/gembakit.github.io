@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { CircleCheckBig, Gauge, GitBranch, SearchCheck, Timer, type LucideIcon } from 'lucide-react';
 import { useI18n } from '../../i18n';
-import { BackBar, Screen, Title } from '../../ui/Layout';
+import { PageHeader, Screen } from '../../ui/Layout';
 import { RowButton } from '../../ui/RowButton';
 import { CATEGORIES, type Category } from '../../tools/types';
 import { useWorkProject } from '../../projects/live';
@@ -17,10 +17,8 @@ export function NeedsScreen() {
   useEffect(clearIntroOrigin, []);
   return (
     <Screen>
-      <BackBar text={pid ? (project?.name ?? '') : t.nav.home} onBack={() => navigate(pid ? `/proyectos/${pid}` : '/inicio')} backLabel={t.common.back} />
-      <Title>{t.home.title}</Title>
-      <p className="text-[15.5px] leading-relaxed text-muted">{pid ? t.home.savesHere : t.home.savesFree}</p>
-      <ul className="flex flex-col border-t border-line">
+      <PageHeader over={pid ? (project?.name ?? '') : t.nav.home} title={t.home.title} lead={pid ? t.home.savesHere : t.home.savesFree} onBack={() => navigate(pid ? `/proyectos/${pid}` : '/inicio')} backLabel={t.common.back} />
+      <ul className="flex flex-col gap-2.5">
         {CATEGORIES.map((c) => (
           <li key={c}>
             <RowButton icon={ICONS[c]} title={t.home.groups[c].name} sub={t.home.groups[c].hint} onClick={() => navigate(needsPath(pid, c))} />

@@ -299,8 +299,7 @@ se añaden funciones nuevas (6b y «Proyecto modelo», en pausa).
      proyecto tocado primero (`byActivity`); recuerda la portada en la que se
      estaba. Lista de todos en `ProjectListSheet` (sustituye a la pantalla
      Proyectos, borrada). Engranaje → Ayuda.
-   - Portadas: dibujos propios hechos con `scripts/covers.mjs` (sombreador
-     WebGL; se regeneran con `node scripts/covers.mjs`), en `public/covers`,
+   - Portadas: dibujos propios (sustituidos por fotos en 2b), en `public/covers`,
      incluidos en la copia sin conexión (1,2 MB). DMAIC: muchas trayectorias
      que se juntan en una. Kaizen: eclipse. A3 · PDCA: planeta con anillo de
      cuatro tramos. 5S: bloques del desorden al orden. Seguimiento: el pulso
@@ -315,6 +314,28 @@ se añaden funciones nuevas (6b y «Proyecto modelo», en pausa).
      El proyecto va en la dirección (`workProjectId`): al guardar dentro no se
      pregunta; fuera, se elige de la lista o se crea uno.
    - «Te toca» pasa del Inicio a la pantalla del proyecto.
+   El dueño lo probó en su Android: le gusta, sobre todo que la imagen siga al
+   abrir el proyecto. No le gustó el salto a pantallas claras («como ver menús
+   viejos dentro del Windows nuevo»), que solo se abriera con «Abrir proyecto»
+   y pidió imágenes con más impacto y ligadas al tipo.
+2b. [x] Una sola línea visual (2026-12-28):
+   - Cabecera con portada en todas las pantallas (`Hero`, `PageHeader`,
+     `DetailHeader`), también en modo claro. `adoptNewLook` (look 3) pasa a
+     todos a grafito oscuro una vez; tenía Pizarra en claro.
+   - Crear y editar proyecto: portada en vivo (tipo y nombre) y los tipos como
+     tarjetas con su foto.
+   - Portadas con fotos reales de dominio público, teñidas con
+     `scripts/covers.py` (fuentes y licencias en su cabecera; sustituye a
+     `covers.mjs`). DMAIC: oblea de silicio. Kaizen: chispas. A3 · PDCA:
+     turbina del túnel de viento de la NASA. 5S: contenedores alineados desde
+     el aire. Seguimiento: estelas de estrellas desde la Estación Espacial.
+     Neutra: ventiladores del túnel de viento.
+   - Inicio: tarjeta de cristal que se pulsa entera y se hunde (`cover-card`,
+     `press-card`). La imagen pasa de la portada al proyecto y vuelve
+     (`src/app/morph.ts`, View Transitions). Corregido: deslizar empezando
+     sobre las notas no cambiaba de proyecto.
+   - Superficie `tap` para todo lo que se pulsa; fases separadas en casillas;
+     «Objetivo» abre la edición.
    **Falta que el dueño lo pruebe en su Android.**
 3. [ ] Las herramientas por dentro, una a una, empezando por Pareto: un dato
    por pantalla, la respuesta en una frase y «Siguiente».
@@ -1083,7 +1104,7 @@ de Google, que se resuelve con la prueba de viabilidad. Licencias revisadas
 (leídas de cada package.json el 2026-11-13): React, React DOM, Vite,
 Tailwind, vite-plugin-pwa y workbox-window (MIT), Dexie (Apache-2.0),
 lucide-react (ISC), fuentes Inter e Inter Tight (OFL-1.1, permite incluirlas
-en la app). Añadidas después: jStat 1.9.6 (MIT) y fflate 0.8.3 (MIT). Fotos de la bienvenida (2026-11-20): Unsplash, licencia libre sin obligación de citar (TruckRun XBWF6_TEsFM; Homa Appliances 0V9Ua2YsXfE y pWUyHVJgLhg). Ninguna obliga a publicar el código bajo sus condiciones. Revisar
+en la app). Añadidas después: jStat 1.9.6 (MIT) y fflate 0.8.3 (MIT). Fotos de la bienvenida (2026-11-20): Unsplash, licencia libre sin obligación de citar (TruckRun XBWF6_TEsFM; Homa Appliances 0V9Ua2YsXfE y pWUyHVJgLhg). Fotos de las portadas (2026-12-28): CC0 de Wikimedia Commons y NASA, dominio público (lista en `scripts/covers.py`). Ninguna obliga a publicar el código bajo sus condiciones. Revisar
 cada dependencia nueva antes de añadirla.
 
 ## 9. Riesgos que hay que vigilar

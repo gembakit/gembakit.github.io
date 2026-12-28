@@ -85,7 +85,8 @@ primera línea y no de app de juguete):
 1. Inicio: un proyecto por pantalla, a sangre, con la portada de su tipo; se
    pasa de uno a otro deslizando, de forma fluida. Cada portada enseña el
    nombre, las fases en grande y las «Notas de resumen» que el dueño escribe
-   dentro del proyecto. La última portada crea un proyecto. Todo lo que se
+   dentro del proyecto, en una tarjeta de cristal despegada del fondo que se
+   pulsa entera. La última portada crea un proyecto. Todo lo que se
    guarda pertenece a un proyecto.
 2. «¿Qué necesitas?»: cinco grupos (Tomar datos en planta, Saber cómo vamos,
    Encontrar el problema, Buscar la causa, Actuar y que no vuelva). Dentro se
@@ -128,6 +129,12 @@ Todas las herramientas usan la misma pantalla, en este orden:
   Tipografía Inter e Inter Tight incluida en la app. Superficies planas de
   filo fino, sin brillos ni esquinas muy redondas. Referencia visual del dueño
   (2026-12-28): la portada del calendario de ciencia 2027 de la NASA.
+- Una sola línea visual en toda la app (pedido del dueño el 2026-12-28: nada de
+  «menús viejos dentro del Windows nuevo»): toda pantalla lleva la cabecera con
+  portada (`Hero`, `PageHeader` o `DetailHeader` en `src/ui/Layout.tsx`), con la
+  foto del tipo de proyecto o la neutra. Las portadas son fotos reales de
+  dominio público ligadas al tipo (`scripts/covers.py`).
+- Lo que se pulsa se nota: superficie `tap` o botón, y se hunde al tocarlo.
 - Nada cortado ni encima de otra cosa a 320-360 px de ancho.
 - La interfaz debe impresionar por moderna y bien cuidada, las herramientas
   deben ser muy fáciles de usar y todo debe estar muy organizado. El impacto

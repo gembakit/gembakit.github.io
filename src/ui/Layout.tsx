@@ -1,6 +1,9 @@
-import { useEffect, type ReactNode } from 'react';
+import { useEffect, type CSSProperties, type ReactNode } from 'react';
 import { ChevronLeft } from 'lucide-react';
-import { IconButton } from './Button';
+import { useRoute } from '../app/router';
+import { coverAccent, CoverArt, type CoverId } from '../projects/Cover';
+import { IconButton, type IconButtonProps } from './Button';
+import { useTheme } from './theme/ThemeProvider';
 
 /** Contenedor de pantalla: margen lateral de 16 px como mínimo y ancho cómodo de lectura. */
 export function Screen({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
@@ -13,44 +16,63 @@ export function Screen({ children, wide = false }: { children: ReactNode; wide?:
   );
 }
 
-/** Cabecera de pantalla principal: título grande y, a la derecha, acciones. */
-export function BigHeader({ title, subtitle, right }: { title: string; subtitle?: ReactNode; right?: ReactNode }) {
+/**
+ * Cabecera con portada, igual en toda la app: el dibujo a sangre del proyecto en
+ * el que se está (o el neutro fuera de ellos), siempre en oscuro, que se funde
+ * con la pantalla. Así ninguna pantalla parece de otra aplicación.
+ */
+export function Hero({ cover, flip, tall = false, children }: { cover?: CoverId; flip?: boolean; /** Portada alta, con fases (proyecto y crear proyecto). */ tall?: boolean; children: ReactNode }) {
+  const { tint } = useTheme();
+  const [section, sub] = useRoute();
+  // Al abrir un proyecto directamente, su portada llega un instante después: mientras, fondo liso y no otra portada.
+  const id = cover ?? tint ?? (section === 'proyectos' && sub !== 'nuevo' ? null : 'nuevo');
   return (
-    <header className="flex items-end justify-between gap-3 pt-3 pb-1">
-      <div className="min-w-0">
-        <h1 className="font-display text-[32px] leading-[1.08] font-bold tracking-tight">{title}</h1>
-        {subtitle && <div className="mt-1.5 text-[13px] text-muted">{subtitle}</div>}
+    <header
+      className={`relative -mt-[max(8px,env(safe-area-inset-top))] mb-1 ml-[calc(50%-50vw)] w-screen text-white ${tall ? 'hero-tall' : ''}`}
+      style={{ '--cover': coverAccent(id ?? 'nuevo') } as CSSProperties}
+    >
+      <div aria-hidden className="hero-art absolute inset-x-0 top-0 -z-10 overflow-hidden bg-[#070709]">
+        {id && <CoverArt key={id} id={id} flip={flip} className="hero-in" />}
+        <div className="hero-veil absolute inset-0" />
       </div>
-      {right && <div className="flex shrink-0 items-center gap-2">{right}</div>}
+      <div className="hero-text mx-auto flex max-w-160 flex-col px-[max(16px,env(safe-area-inset-left))] pt-[calc(env(safe-area-inset-top)+12px)] pb-5">{children}</div>
     </header>
   );
 }
 
-/** Fila de volver con el nombre de la sección en pequeño; el título grande va debajo, en `Title`. */
-export function BackBar({ text, onBack, backLabel }: { text: string; onBack: () => void; backLabel: string }) {
-  return (
-    <div className="flex items-center gap-3 pt-2">
-      <IconButton icon={ChevronLeft} label={backLabel} onClick={onBack} />
-      <p className="min-w-0 text-[15px] leading-snug text-muted">{text}</p>
-    </div>
-  );
+const glassIcon = 'glass! rounded-full! text-white!';
+/** Botón redondo de cristal, para usar sobre una portada. */
+export function HeroIcon(props: IconButtonProps) {
+  return <IconButton {...props} className={`${glassIcon} ${props.className ?? ''}`} />;
 }
 
-export function Title({ children }: { children: ReactNode }) {
-  return <h1 className="font-display text-[34px] leading-[1.05] font-bold tracking-tight text-balance wrap-anywhere">{children}</h1>;
+/** Cabecera de una pantalla del recorrido: volver, dónde se está en pequeño y el título en grande. */
+export function PageHeader({ over, title, lead, onBack, backLabel }: { over: string; title: string; lead?: ReactNode; onBack: () => void; backLabel: string }) {
+  return (
+    <Hero>
+      <div className="flex items-center gap-3">
+        <HeroIcon icon={ChevronLeft} label={backLabel} onClick={onBack} />
+        <p className="min-w-0 text-[15px] leading-snug text-white/90 wrap-anywhere">{over}</p>
+      </div>
+      <h1 className="pt-16 font-display text-[34px] leading-[1.05] font-bold tracking-tight text-balance wrap-anywhere short:pt-9">{title}</h1>
+      {lead && <p className="pt-2.5 text-[15.5px] leading-relaxed text-white/80">{lead}</p>}
+    </Hero>
+  );
 }
 
 /** Cabecera de pantalla interior: botón de volver, título y subtítulo que nunca se cortan a medias. */
 export function DetailHeader({ title, subtitle, onBack, backLabel, right }: { title: string; subtitle?: string; onBack: () => void; backLabel: string; right?: ReactNode }) {
   return (
-    <header className="flex items-center gap-3 pt-2 pb-1">
-      <IconButton icon={ChevronLeft} label={backLabel} onClick={onBack} />
-      <div className="min-w-0 flex-1">
-        <h1 className="font-display text-[21px] leading-tight font-bold tracking-tight wrap-anywhere">{title}</h1>
-        {subtitle && <p className="text-[13px] text-muted">{subtitle}</p>}
+    <Hero>
+      <div className="flex items-center gap-3">
+        <HeroIcon icon={ChevronLeft} label={backLabel} onClick={onBack} />
+        <div className="min-w-0 flex-1">
+          <h1 className="font-display text-[22px] leading-tight font-bold tracking-tight wrap-anywhere">{title}</h1>
+          {subtitle && <p className="text-[13.5px] text-white/90 wrap-anywhere">{subtitle}</p>}
+        </div>
+        {right}
       </div>
-      {right}
-    </header>
+    </Hero>
   );
 }
 

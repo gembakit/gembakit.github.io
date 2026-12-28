@@ -1,9 +1,9 @@
-import { useCallback, useState, type CSSProperties } from 'react';
+import { useCallback, useState } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, Flag, History, Pencil, Plus, SlidersHorizontal, Snowflake, Trash2, X } from 'lucide-react';
 import { useI18n } from '../../i18n';
 import type { Analysis, Milestone, Project } from '../../data/db';
-import { Button, IconButton } from '../../ui/Button';
-import { Card, DetailHeader, Label, Screen } from '../../ui/Layout';
+import { Button } from '../../ui/Button';
+import { Card, DetailHeader, Hero, HeroIcon, Label, Screen } from '../../ui/Layout';
 import { useToast } from '../../ui/Toast';
 import { findTool } from '../../tools/registry';
 import { PHASES } from '../../projects/model';
@@ -17,9 +17,10 @@ import { activeFilters, applyFilter, isDefault, NO_FILTER, recallFilter, remembe
 import { formatDateTime, formatHeadline, useLive } from '../../projects/live';
 import { deleteProject, getProject, latest, listMeasurements, listActions, listMilestones, restoreProject, updateProject } from '../../projects/store';
 import { nextStep, type NextStep } from '../../projects/nextStep';
-import { coverAccent, CoverArt } from '../../projects/Cover';
+import { isFlipped } from '../../projects/Cover';
 import { SummaryNotes } from '../../projects/SummaryNotes';
 import type { Messages } from '../../i18n';
+import { COVER, morph } from '../morph';
 import { navigate, needsPath, openIntro } from '../router';
 
 /** Pantalla de un proyecto: fase actual, objetivo, mediciones (con filtros) e hitos. */
@@ -83,16 +84,15 @@ export function ProjectScreen({ id, tab: initialTab = 'fases' }: { id: string; t
   };
 
   return (
-    <>
+    <Screen>
       <ProjectHero project={project} onPhase={(ph) => void setPhase(ph)} />
-      <Screen>
       <div className="grid gap-2.5 md:grid-cols-2">
         <button type="button" onClick={() => navigate(needsPath(project.id))} className="press btn-primary flex min-h-16 items-center justify-between gap-3 rounded-[12px] px-5 text-left font-display text-[21px] font-bold text-on-accent">
           {t.home.title}
           <ArrowRight aria-hidden size={22} />
         </button>
         {step && (
-          <button type="button" onClick={() => doStep(step)} className="press raised grid min-h-16 grid-cols-[minmax(0,1fr)_20px] items-center gap-3 rounded-[12px] px-5 py-2.5 text-left">
+          <button type="button" onClick={() => doStep(step)} className="press tap grid min-h-16 grid-cols-[minmax(0,1fr)_20px] items-center gap-3 rounded-[12px] px-5 py-2.5 text-left">
             <span className="min-w-0">
               <span className="block text-[13.5px] text-muted">{t.home.yourTurn}</span>
               <span className="block text-[16.5px] leading-snug font-semibold">{stepText(step, t)}</span>
@@ -107,12 +107,13 @@ export function ProjectScreen({ id, tab: initialTab = 'fases' }: { id: string; t
       {tab === 'fases' && <SummaryNotes project={project} />}
 
       {tab === 'fases' && project.goal && (
-        <Card>
-          <div className="flex flex-col gap-1.5">
-            <Label>{p.goal}</Label>
-            <p className="text-[16px] leading-relaxed wrap-anywhere">{project.goal}</p>
-          </div>
-        </Card>
+        <button type="button" onClick={() => navigate(`/proyectos/${project.id}/editar`)} className="press tap grid grid-cols-[minmax(0,1fr)_20px] items-center gap-3 rounded-[14px] p-4 text-left">
+          <span className="flex min-w-0 flex-col gap-1.5">
+            <span className="text-[13px] font-semibold tracking-[0.06em] text-muted uppercase">{p.goal}</span>
+            <span className="text-[16px] leading-relaxed wrap-anywhere">{project.goal}</span>
+          </span>
+          <Pencil aria-hidden size={18} className="text-accent-ink" />
+        </button>
       )}
 
       {tab === 'fases' && (
@@ -197,8 +198,7 @@ export function ProjectScreen({ id, tab: initialTab = 'fases' }: { id: string; t
 
       <FilterSheet open={filtering} onClose={closeFilter} project={project} list={all} filter={filter} onChange={setFilter} />
       <MilestoneSheet open={milestone !== null} onClose={closeMilestone} projectId={project.id} milestone={milestone === 'new' ? null : milestone} />
-      </Screen>
-    </>
+    </Screen>
   );
 }
 
@@ -213,28 +213,21 @@ function stepText(s: NextStep, t: Messages): string {
 function ProjectHero({ project, onPhase }: { project: Project; onPhase: (ph: string) => void }) {
   const { t } = useI18n();
   const p = t.projects;
-  const icon = 'glass! rounded-full! text-white!';
   return (
-    <header className="relative isolate overflow-hidden bg-[#070709] text-white" style={{ '--cover': coverAccent(project.type) } as CSSProperties}>
-      <div aria-hidden className="screen-in absolute inset-0 -z-10">
-        <CoverArt id={project.type} />
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(7_7_9/0.35)_0%,rgb(7_7_9/0.15)_30%,rgb(7_7_9/0.85)_76%,var(--hero-end)_100%)]" />
+    <Hero tall cover={project.type} flip={isFlipped(project.id)}>
+      <div className="flex items-center gap-2">
+        <HeroIcon icon={ChevronLeft} label={t.common.back} className="mr-auto" onClick={() => morph('/inicio', COVER)} />
+        <HeroIcon icon={History} label={p.history.open} onClick={() => navigate(`/proyectos/${project.id}/historial`)} />
+        <HeroIcon icon={Pencil} label={p.edit} onClick={() => navigate(`/proyectos/${project.id}/editar`)} />
       </div>
-      <div className="mx-auto flex max-w-160 flex-col px-[max(16px,env(safe-area-inset-left))] pt-[calc(env(safe-area-inset-top)+12px)] pb-5">
-        <div className="flex items-center gap-2">
-          <IconButton icon={ChevronLeft} label={t.common.back} className={`${icon} mr-auto`} onClick={() => navigate('/inicio')} />
-          <IconButton icon={History} label={p.history.open} className={icon} onClick={() => navigate(`/proyectos/${project.id}/historial`)} />
-          <IconButton icon={Pencil} label={p.edit} className={icon} onClick={() => navigate(`/proyectos/${project.id}/editar`)} />
-        </div>
-        <div className="flex flex-col gap-3 pt-26">
-          <p className="text-[13px] font-semibold tracking-[0.16em] text-(--cover) uppercase">{p.types[project.type].name}</p>
-          <h1 className="font-display text-[clamp(30px,9vw,40px)] leading-[1.05] font-bold tracking-tight text-balance wrap-anywhere">{project.name}</h1>
-          <div className="pt-1">
-            <PhaseTrack type={project.type} phase={project.phase} onPick={onPhase} />
-          </div>
+      <div className="flex flex-col gap-3 pt-32 short:pt-20">
+        <p className="text-[13px] font-semibold tracking-[0.16em] text-(--cover) uppercase">{p.types[project.type].name}</p>
+        <h1 className="font-display text-[clamp(30px,9vw,40px)] leading-[1.05] font-bold tracking-tight text-balance wrap-anywhere">{project.name}</h1>
+        <div className="pt-1">
+          <PhaseTrack type={project.type} phase={project.phase} onPick={onPhase} />
         </div>
       </div>
-    </header>
+    </Hero>
   );
 }
 
@@ -271,7 +264,7 @@ function MeasurementRow({ project, m }: { project: Project; m: Analysis }) {
       <button
         type="button"
         onClick={() => navigate(`/proyectos/${project.id}/m/${m.id}`)}
-        className="press raised grid w-full grid-cols-[40px_minmax(0,1fr)_20px] items-center gap-3 rounded-[12px] p-3.5 text-left"
+        className="press tap grid w-full grid-cols-[40px_minmax(0,1fr)_20px] items-center gap-3 rounded-[12px] p-3.5 text-left"
       >
         <span className="grid size-10 place-items-center rounded-[8px] bg-soft text-accent-ink">{Icon && <Icon aria-hidden size={20} />}</span>
         <span className="flex min-w-0 flex-col gap-0.5">
@@ -299,7 +292,7 @@ function MilestoneRow({ h, onOpen }: { h: Milestone; onOpen: () => void }) {
   const { lang } = useI18n();
   return (
     <li>
-      <button type="button" onClick={onOpen} className="press raised grid w-full grid-cols-[40px_minmax(0,1fr)_20px] items-center gap-3 rounded-[12px] p-3.5 text-left">
+      <button type="button" onClick={onOpen} className="press tap grid w-full grid-cols-[40px_minmax(0,1fr)_20px] items-center gap-3 rounded-[12px] p-3.5 text-left">
         <span className="grid size-10 place-items-center rounded-[8px] bg-surface-2 text-accent-ink">
           <Flag aria-hidden size={19} />
         </span>

@@ -9,7 +9,7 @@ import { navigate, workProjectId } from '../app/router';
 import { defaultFields, PHASES, PROJECT_TYPES } from './model';
 import { contextSuggestions, createProject, lastUsed, listProjects, rememberLast, saveMeasurement } from './store';
 import { useLive } from './live';
-import { coverAccent } from './Cover';
+import { CoverThumb } from './Cover';
 
 export interface SavePayload {
   input: unknown;
@@ -198,11 +198,11 @@ export function SaveSheet({
   if (projectId === '' && projects)
     return (
       <Sheet open={open} onClose={onClose} title={s.where}>
-        <ul className="flex flex-col">
+        <ul className="flex flex-col gap-2.5">
           {projects.map((p) => (
-            <li key={p.id} className="border-b border-line">
-              <button type="button" onClick={() => setProjectId(p.id)} className="press grid min-h-17 w-full grid-cols-[4px_minmax(0,1fr)_20px] items-center gap-3.5 py-3 text-left">
-                <span aria-hidden className="h-full min-h-10 rounded-full" style={{ background: coverAccent(p.type) }} />
+            <li key={p.id}>
+              <button type="button" onClick={() => setProjectId(p.id)} className="press tap grid min-h-18 w-full grid-cols-[56px_minmax(0,1fr)_20px] items-center gap-3.5 rounded-[14px] p-2.5 text-left">
+                <CoverThumb id={p.type} />
                 <span className="flex min-w-0 flex-col gap-0.5">
                   <span className="font-display text-[18px] leading-tight font-bold wrap-anywhere">{p.name}</span>
                   <span className="text-[14px] text-muted">{[t.projects.types[p.type].name, p.phase ? t.projects.phases[p.phase] : null].filter(Boolean).join(' · ')}</span>

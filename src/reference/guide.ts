@@ -40,7 +40,7 @@ export const GUIDE: readonly GuideTopic[] = [
     es: {
       title: 'Moverte por la app',
       body: [
-        'Inicio es el punto de partida. Enseña un proyecto por pantalla, con la portada de su tipo: desliza a los lados para pasar de uno a otro. El primero es el último en el que trabajaste, y la última portada sirve para crear uno nuevo. «Abrir proyecto» entra en él.',
+        'Inicio es el punto de partida. Enseña un proyecto por pantalla, con la portada de su tipo: desliza a los lados para pasar de uno a otro. El primero es el último en el que trabajaste, y la última portada sirve para crear uno nuevo. Para entrar en él, toca cualquier parte de su tarjeta.',
         'Arriba a la derecha, el engranaje abre la Ayuda, con los Ajustes dentro. Con dos proyectos o más sale a su lado «Todos los proyectos»: la lista entera, con lo que vence, para saltar a uno sin deslizar.',
         'Abajo hay un único botón, «Inicio», en todas las pantallas. Desde un proyecto te devuelve a su portada; si ya estás en Inicio, a la primera.',
         '«¿Qué necesitas?» da cinco opciones: «Tomar datos en planta», «Saber cómo vamos», «Encontrar el problema», «Buscar la causa» y «Actuar y que no vuelva». Dentro de cada una eliges una pregunta, por ejemplo «¿Qué se repite más?».',
@@ -53,7 +53,7 @@ export const GUIDE: readonly GuideTopic[] = [
     en: {
       title: 'Getting around',
       body: [
-        'Home is the starting point. It shows one project per screen, with the cover of its type: swipe sideways to go from one to another. The first is the last one you worked on, and the last cover is for creating a new one. “Open project” takes you in.',
+        'Home is the starting point. It shows one project per screen, with the cover of its type: swipe sideways to go from one to another. The first is the last one you worked on, and the last cover is for creating a new one. To go in, tap anywhere on its card.',
         'At the top right, the gear opens Help, with Settings inside. With two or more projects, “All projects” appears next to it: the full list, with what is due, to jump to one without swiping.',
         'At the bottom there is a single button, “Home”, on every screen. From a project it takes you back to its cover; if you are already on Home, to the first one.',
         '“What do you need?” gives five options: “Collect data on the floor”, “See how we are doing”, “Find the problem”, “Look for the cause” and “Act and keep it fixed”. Inside each one you choose a question, for example “What repeats most?”.',
@@ -69,7 +69,7 @@ export const GUIDE: readonly GuideTopic[] = [
     es: {
       title: 'Proyectos y mediciones',
       body: [
-        'Crea un proyecto en Inicio: desliza hasta la última portada y toca el tipo. Pon nombre, tipo (DMAIC, Kaizen rápido, A3 · PDCA, 5S o Seguimiento de proceso, que da las fases) y, si quieres, el objetivo. También eliges los datos de contexto que apuntarás en cada medición: Equipo, Puesto, Línea… Puedes renombrarlos, quitarlos o añadir otros.',
+        'Crea un proyecto en Inicio: desliza hasta la última portada y toca el tipo. Arriba ves la portada tal como va a quedar: cambia con el tipo y con el nombre. Pon nombre, tipo (DMAIC, Kaizen rápido, A3 · PDCA, 5S o Seguimiento de proceso, que da las fases) y, si quieres, el objetivo. También eliges los datos de contexto que apuntarás en cada medición: Equipo, Puesto, Línea… Puedes renombrarlos, quitarlos o añadir otros.',
         'En «Notas de resumen», dentro del proyecto, escribe lo que quieres ver en su portada: cada renglón es un punto y se guarda solo. Sin notas, la portada enseña el objetivo.',
         'Con un resultado en pantalla, pulsa «Guardar en el proyecto» si entraste desde un proyecto, o «Guardar en un proyecto» si no: entonces eliges cuál, o creas uno. La fase actual ya viene puesta. Pon el nombre, la fecha y hora y el contexto (todo opcional; la app te ofrece los valores que ya usaste, para escribirlos siempre igual) y una nota.',
         'Cada vez que mides de nuevo es una medición nueva. Si cambias los datos de una medición ya guardada, se guarda como versión 2, 3…; las anteriores quedan en su historial.',
@@ -89,7 +89,7 @@ export const GUIDE: readonly GuideTopic[] = [
     en: {
       title: 'Projects and measurements',
       body: [
-        'Create a project on Home: swipe to the last cover and tap the type. Enter the name, type (DMAIC, Quick Kaizen, A3 · PDCA, 5S or Process monitoring, which sets the phases) and, if you like, the goal. You also choose the context details you will note with each measurement: Crew, Station, Line… You can rename them, remove them or add others.',
+        'Create a project on Home: swipe to the last cover and tap the type. At the top you see the cover as it will look: it changes with the type and the name. Enter the name, type (DMAIC, Quick Kaizen, A3 · PDCA, 5S or Process monitoring, which sets the phases) and, if you like, the goal. You also choose the context details you will note with each measurement: Crew, Station, Line… You can rename them, remove them or add others.',
         'Under “Summary notes”, inside the project, write what you want to see on its cover: each line is one point and it saves by itself. Without notes, the cover shows the goal.',
         'With a result on screen, tap “Save to the project” if you came in from a project, or “Save to a project” if not: then you choose which one, or create one. The current phase is already set. Enter the name, date and time and the context (all optional; the app offers the values you already used, so they are always written the same way) and a note.',
         'Every time you measure again it is a new measurement. If you change the data of a saved measurement, it is saved as version 2, 3…; the earlier ones stay in its history.',
@@ -389,14 +389,14 @@ export const GUIDE: readonly GuideTopic[] = [
     es: {
       title: 'Idioma, colores y modo oscuro',
       body: [
-        'En Inicio › engranaje › Ajustes eliges el idioma (o que siga al del teléfono), el tema de color y el modo claro, oscuro o automático. De entrada viene «Grafito» en oscuro. Dentro de cada proyecto, los botones toman el color de su portada.',
+        'En Inicio › engranaje › Ajustes eliges el idioma (o que siga al del teléfono), el tema de color y el modo claro, oscuro o automático. De entrada viene «Grafito» en oscuro. Dentro de cada proyecto, los botones toman el color de su portada. La cabecera con la foto se queda oscura también en modo claro.',
         'En planta con mucha luz se lee mejor el modo claro; de noche o en zonas oscuras, el oscuro.',
       ],
     },
     en: {
       title: 'Language, colors and dark mode',
       body: [
-        'In Home › gear › Settings you choose the language (or follow the phone’s), the color theme and light, dark or automatic mode. It starts with “Graphite” in dark. Inside each project, the buttons take the color of its cover.',
+        'In Home › gear › Settings you choose the language (or follow the phone’s), the color theme and light, dark or automatic mode. It starts with “Graphite” in dark. Inside each project, the buttons take the color of its cover. The photo header stays dark in light mode too.',
         'On a bright shop floor light mode reads better; at night or in dark areas, dark mode.',
       ],
     },

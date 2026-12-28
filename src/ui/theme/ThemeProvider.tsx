@@ -1,5 +1,5 @@
 import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
-import { DEFAULT_THEME, THEMES, cssVariables, type Mode, type ThemeId, type TintId } from './themes';
+import { DEFAULT_THEME, cssVariables, type Mode, type ThemeId, type TintId } from './themes';
 
 export type ModeChoice = Mode | 'system';
 
@@ -12,6 +12,8 @@ interface ThemeValue {
   mode: Mode;
   /** Pinta la app con otro tema (y modo) sin cambiar lo elegido (la bienvenida y el Inicio van siempre en oscuro); null lo quita. */
   setPaintAs: (t: ThemeId | null, mode?: Mode) => void;
+  /** Tipo del proyecto en el que se está: da el acento y la portada de las cabeceras. */
+  tint: TintId | null;
   /** Pone como acento el color de un tipo de proyecto mientras se está dentro de él; null lo quita. */
   setTint: (t: TintId | null) => void;
 }
@@ -56,12 +58,11 @@ export function ThemeProvider({
     root.dataset.theme = shown;
     root.dataset.mode = shownMode;
     root.style.colorScheme = shownMode;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEMES[shown][shownMode].bg);
   }, [shown, shownMode, tint]);
 
   const value = useMemo(
-    () => ({ theme, setTheme, modeChoice, setModeChoice, mode, setPaintAs, setTint }),
-    [theme, modeChoice, mode, setPaintAs],
+    () => ({ theme, setTheme, modeChoice, setModeChoice, mode, setPaintAs, tint, setTint }),
+    [theme, modeChoice, mode, setPaintAs, tint],
   );
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
 }

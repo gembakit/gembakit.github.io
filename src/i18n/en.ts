@@ -86,6 +86,7 @@ export const en: Messages = {
     },
     form: {
       title: 'New project',
+      namePreview: 'Your project',
       name: 'Name',
       namePlaceholder: 'e.g. Line 3 rejects',
       nameRequired: 'Give the project a name.',

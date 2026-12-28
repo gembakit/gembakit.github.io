@@ -4,7 +4,7 @@ import { db, type Project } from '../data/db';
 import { Button } from '../ui/Button';
 import { Sheet } from '../ui/Sheet';
 import { navigate } from '../app/router';
-import { coverAccent } from './Cover';
+import { CoverThumb } from './Cover';
 import { useLive } from './live';
 import { sheetStatus, type SheetStatus } from './sheetSync';
 import { actionDue, listProjects, normalizeAction } from './store';
@@ -26,13 +26,13 @@ export function ProjectListSheet({ open, onClose, projects, onPick }: { open: bo
   }, [open]);
   return (
     <Sheet open={open} onClose={onClose} title={t.home.cover.all}>
-      <ul className="flex flex-col">
+      <ul className="flex flex-col gap-2.5">
         {projects.map((pr) => {
           const x = info?.[pr.id];
           return (
-            <li key={pr.id} className="border-b border-line last:border-b-0">
-              <button type="button" onClick={() => onPick(pr.id)} className="press grid min-h-18 w-full grid-cols-[4px_minmax(0,1fr)_20px] items-center gap-3.5 py-3 text-left">
-                <span aria-hidden className="h-full min-h-11 rounded-full" style={{ background: coverAccent(pr.type) }} />
+            <li key={pr.id}>
+              <button type="button" onClick={() => onPick(pr.id)} className="press tap grid min-h-18 w-full grid-cols-[56px_minmax(0,1fr)_20px] items-center gap-3.5 rounded-[14px] p-2.5 text-left">
+                <CoverThumb id={pr.type} />
                 <span className="flex min-w-0 flex-col gap-1">
                   <span className="font-display text-[18px] leading-tight font-bold wrap-anywhere">{pr.name}</span>
                   <span className="text-[14px] text-muted">

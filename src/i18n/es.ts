@@ -88,6 +88,7 @@ export const es = {
     },
     form: {
       title: 'Nuevo proyecto',
+      namePreview: 'Tu proyecto',
       name: 'Nombre',
       namePlaceholder: 'Ej.: Rechazo línea 3',
       nameRequired: 'Ponle un nombre al proyecto.',

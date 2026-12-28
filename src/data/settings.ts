@@ -25,18 +25,20 @@ export async function loadSettings(database: GembaDB = db): Promise<Settings> {
 }
 
 /**
- * Estilo nuevo del 2026-12-28 (grafito y oro, en oscuro): quien tenía el tema de
- * antes («Lino», el que venía puesto) pasa a él una sola vez. Un tema distinto
- * o un modo claro u oscuro elegidos a mano se respetan.
+ * Un solo estilo en toda la app (grafito y oro, en oscuro), pedido del dueño el
+ * 2026-12-28: con un tema claro de antes, las portadas y las demás pantallas
+ * parecían dos aplicaciones. Se pone una sola vez, sea cual sea el tema de
+ * antes; lo que se elija después en Ajustes se respeta.
  */
 export async function adoptNewLook(database: GembaDB = db): Promise<void> {
   await database.transaction('rw', database.settings, async () => {
-    if (await database.settings.get('look')) return;
-    if ((await database.settings.get('theme'))?.value === 'lino') await database.settings.put({ key: 'theme', value: DEFAULT_SETTINGS.theme });
-    if ((await database.settings.get('mode'))?.value === 'system') await database.settings.put({ key: 'mode', value: DEFAULT_SETTINGS.mode });
-    await database.settings.put({ key: 'look', value: 2 });
+    if ((await database.settings.get('look'))?.value === LOOK) return;
+    await database.settings.put({ key: 'theme', value: DEFAULT_SETTINGS.theme });
+    await database.settings.put({ key: 'mode', value: DEFAULT_SETTINGS.mode });
+    await database.settings.put({ key: 'look', value: LOOK });
   });
 }
+const LOOK = 3;
 
 export async function saveSetting<K extends keyof Settings>(key: K, value: Settings[K], database: GembaDB = db): Promise<void> {
   await database.settings.put({ key, value });

@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, LayoutList, Settings, type LucideIcon } from 'lucide-react';
 import { useI18n } from '../../i18n';
 import { db, type Project } from '../../data/db';
 import { PROJECT_TYPES } from '../../projects/model';
-import { coverAccent, CoverArt, summaryLines, type CoverId } from '../../projects/Cover';
+import { coverAccent, CoverArt, CoverStrip, isFlipped, markFlips, summaryLines, type CoverId } from '../../projects/Cover';
 import { PhaseTrack } from '../../projects/PhaseTrack';
 import { ProjectListSheet } from '../../projects/ProjectListSheet';
 import { useLive } from '../../projects/live';
@@ -11,6 +11,7 @@ import { byActivity } from '../../projects/nextStep';
 import { listProjects } from '../../projects/store';
 import { useTheme } from '../../ui/theme/ThemeProvider';
 import { HomeButton } from '../Nav';
+import { HERO, morph } from '../morph';
 import { clearIntroOrigin, navigate, needsPath } from '../router';
 
 const NEW = 'nuevo';
@@ -30,15 +31,15 @@ function GlassIcon({ icon: Icon, label, onClick, className = '' }: { icon: Lucid
   );
 }
 
-/** Una portada a pantalla completa: el dibujo detrás, un velo para que se lea y el texto abajo. */
+/** Una portada a pantalla completa: la imagen detrás y, abajo, la tarjeta de cristal. */
 function Cover({ id, flip, active, label, children }: { id: CoverId; flip?: boolean; active: boolean; label: string; children: ReactNode }) {
   return (
-    <li aria-label={label} className="cover relative h-full w-full shrink-0 bg-[#070709]" style={{ '--cover': coverAccent(id) } as CSSProperties}>
+    <li aria-label={label} className={`cover relative h-full w-full shrink-0 bg-[#070709] ${active ? 'cover-now' : ''}`} style={{ '--cover': coverAccent(id) } as CSSProperties}>
       <div aria-hidden className="cover-art absolute inset-0">
         <CoverArt id={id} flip={flip} className={active ? 'cover-on' : ''} />
       </div>
-      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(7_7_9/0.5)_0%,transparent_18%,transparent_34%,rgb(7_7_9/0.62)_56%,rgb(7_7_9/0.9)_82%)] landscape:bg-[linear-gradient(90deg,rgb(7_7_9/0.9)_0%,rgb(7_7_9/0.66)_36%,transparent_72%),linear-gradient(0deg,rgb(7_7_9/0.8),transparent_40%)]" />
-      <div className="cover-text absolute inset-x-0 isolate top-[calc(env(safe-area-inset-top)+68px)] bottom-(--dock) flex flex-col justify-end px-5 md:px-14">{children}</div>
+      <div aria-hidden className="absolute inset-0 bg-[linear-gradient(180deg,rgb(7_7_9/0.45)_0%,transparent_18%,transparent_48%,rgb(7_7_9/0.5)_72%,rgb(7_7_9/0.92)_92%)] landscape:bg-[linear-gradient(90deg,rgb(7_7_9/0.9)_0%,rgb(7_7_9/0.66)_36%,transparent_72%),linear-gradient(0deg,rgb(7_7_9/0.8),transparent_40%)]" />
+      <div className="cover-text absolute inset-x-0 isolate top-[calc(env(safe-area-inset-top)+68px)] bottom-(--dock) flex flex-col justify-end px-4 md:px-14">{children}</div>
     </li>
   );
 }
@@ -46,17 +47,27 @@ function Cover({ id, flip, active, label, children }: { id: CoverId; flip?: bool
 const eyebrow = 'flex items-center gap-3 text-[13px] font-semibold tracking-[0.16em] text-(--cover) uppercase before:h-px before:w-7 before:bg-(--cover)';
 const headline = 'font-display text-[clamp(31px,9.6vw,44px)] leading-[1.03] font-bold tracking-tight text-balance text-white wrap-anywhere md:text-[60px] short:text-[27px]';
 
+// La tarjeta responde al apoyar el dedo, sin la espera de «:active» en zonas que se deslizan; si el dedo desliza, se suelta.
+const release = (e: PointerEvent<HTMLElement>) => delete e.currentTarget.dataset.pressed;
+const pressed = {
+  onPointerDown: (e: PointerEvent<HTMLElement>) => void (e.currentTarget.dataset.pressed = ''),
+  onPointerUp: release,
+  onPointerCancel: release,
+  onPointerLeave: release,
+};
+
 function ProjectCover({ project, flip, active, onOpen }: { project: Project; flip: boolean; active: boolean; onOpen: () => void }) {
   const { t } = useI18n();
   const lines = summaryLines(project);
   return (
     <Cover id={project.type} flip={flip} active={active} label={project.name}>
-      <div className="cover-veil relative flex max-h-full max-w-140 flex-col gap-3.5 short:gap-2.5">
+      {/* Toda la tarjeta abre el proyecto; el botón de dentro es el mismo gesto para el teclado y el lector de pantalla (su clic sube hasta aquí). */}
+      <div {...pressed} onClick={onOpen} className="cover-card press-card flex max-h-full max-w-140 cursor-pointer flex-col gap-3.5 p-4.5 short:gap-2.5 short:p-3.5">
         <p className={eyebrow}>{t.projects.types[project.type].name}</p>
         <h2 className={`${headline} line-clamp-3 shrink-0 pb-0.5`}>{project.name}</h2>
         <PhaseTrack type={project.type} phase={project.phase} />
         {lines.length > 0 ? (
-          <ul className="fade-foot flex min-h-12 flex-col gap-2 short:gap-1 overflow-y-auto overscroll-contain pb-4 [scrollbar-width:none]">
+          <ul className="fade-foot flex min-h-12 flex-col gap-2 overflow-y-auto overscroll-y-contain pb-3 [scrollbar-width:none] short:gap-1">
             {lines.map((l, i) => (
               <li key={i} className="grid grid-cols-[6px_minmax(0,1fr)] gap-3 text-[16px] leading-[1.45] text-white/90 wrap-anywhere">
                 <span aria-hidden className="mt-[9px] size-1.5 rounded-full bg-(--cover)" />
@@ -65,13 +76,11 @@ function ProjectCover({ project, flip, active, onOpen }: { project: Project; fli
             ))}
           </ul>
         ) : (
-          <p className="line-clamp-4 shrink-0 text-[16px] leading-[1.45] text-white/75">{project.goal || t.home.cover.noNotes}</p>
+          <p className="line-clamp-4 shrink-0 text-[16px] leading-[1.45] text-white/80">{project.goal || t.home.cover.noNotes}</p>
         )}
-        <button type="button" onClick={onOpen} className="press flex min-h-12 shrink-0 items-center gap-3.5 self-start font-display text-[22px] font-bold text-white">
+        <button type="button" className="cover-cta flex min-h-13 w-full shrink-0 items-center justify-between gap-3 rounded-[11px] bg-(--cover) px-4.5 font-display text-[18px] font-bold text-[#0b0b0d] short:min-h-12">
           {t.home.cover.open}
-          <span aria-hidden className="grid size-8 place-items-center rounded-full bg-(--cover) text-[#0b0b0d]">
-            <ArrowRight size={18} strokeWidth={2.4} />
-          </span>
+          <ArrowRight aria-hidden size={21} strokeWidth={2.4} />
         </button>
       </div>
     </Cover>
@@ -85,16 +94,20 @@ function NewCover({ first, active }: { first: boolean; active: boolean }) {
   const title = first ? c.first : t.projects.newProject;
   return (
     <Cover id="nuevo" active={active} label={title}>
-      <div className="cover-veil relative flex max-w-140 flex-col gap-3 short:gap-2">
+      <div className="cover-card flex max-w-140 flex-col gap-3 p-4.5 short:gap-2 short:p-3.5">
         <h2 className={headline}>{title}</h2>
         <p className="text-[16px] text-white/80">{c.pick}</p>
-        <ul className="flex flex-col">
+        <ul className="flex flex-col gap-2 short:gap-1.5">
           {PROJECT_TYPES.map((ty) => (
-            <li key={ty} className="border-t border-white/16">
-              <button type="button" onClick={() => navigate(`/proyectos/nuevo/${ty}`)} className="press grid min-h-12 w-full grid-cols-[8px_minmax(0,1fr)_20px] items-center gap-3.5 text-left text-[17px] font-semibold text-white">
-                <span aria-hidden className="size-2 rounded-full" style={{ background: coverAccent(ty) }} />
+            <li key={ty} style={{ '--cover': coverAccent(ty) } as CSSProperties}>
+              <button
+                type="button"
+                onClick={() => morph(`/proyectos/nuevo/${ty}`, HERO)}
+                className="press relative isolate flex min-h-13 w-full items-center justify-between gap-3 overflow-hidden rounded-[11px] border border-white/18 px-4 text-left text-[17px] font-semibold text-white short:min-h-12"
+              >
+                <CoverStrip id={ty} />
                 {t.projects.types[ty].name}
-                <ArrowRight aria-hidden size={18} className="text-white/60" />
+                <ArrowRight aria-hidden size={19} className="text-(--cover)" />
               </button>
             </li>
           ))}
@@ -159,19 +172,17 @@ export function HomeScreen() {
   const goTo = (at: number) => track.current?.scrollTo?.({ left: at * track.current.clientWidth, behavior: 'smooth' });
   const open = (id: string) => {
     place = id;
-    navigate(`/proyectos/${id}`);
+    morph(`/proyectos/${id}`, HERO);
   };
 
-  // Dos proyectos del mismo tipo seguidos no enseñan el mismo dibujo: el segundo va reflejado.
-  const seen: Record<string, number> = {};
-  const flips = (projects ?? []).map((p) => (seen[p.type] = (seen[p.type] ?? 0) + 1) % 2 === 0);
+  if (projects) markFlips(projects);
 
   return (
     <div className="fixed inset-0 overflow-hidden bg-[#070709] text-white [--dock:calc(var(--nav-h)+92px)] short:[--nav-h:calc(70px+env(safe-area-inset-bottom))] short:[--dock:calc(var(--nav-h)+84px)]">
       <h1 className="sr-only">{t.nav.home}</h1>
       <ul ref={track} aria-label={c.label} tabIndex={0} onScroll={onScroll} className="covers flex h-full overflow-x-auto overflow-y-hidden outline-none">
         {projects?.map((p, i) => (
-          <ProjectCover key={p.id} project={p} flip={flips[i]!} active={i === index} onOpen={() => open(p.id)} />
+          <ProjectCover key={p.id} project={p} flip={isFlipped(p.id)} active={i === index} onOpen={() => open(p.id)} />
         ))}
         {projects && <NewCover first={projects.length === 0} active={index === projects.length} />}
       </ul>
@@ -191,7 +202,7 @@ export function HomeScreen() {
         </div>
       )}
 
-      <div className="pointer-events-none absolute inset-x-0 bottom-(--nav-h) flex flex-col gap-3 px-5 md:px-14">
+      <div className="pointer-events-none absolute inset-x-0 bottom-(--nav-h) flex flex-col gap-3 px-4 md:px-14">
         <div className="flex h-5 max-w-140 items-center gap-1.5">
           <span className="sr-only" aria-live="polite">
             {ids.length > 1 ? c.position(index + 1, ids.length) : ''}
