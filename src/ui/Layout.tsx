@@ -6,7 +6,7 @@ import { IconButton } from './Button';
 export function Screen({ children, wide = false }: { children: ReactNode; wide?: boolean }) {
   return (
     <div
-      className={`mx-auto flex w-full flex-col gap-4 px-[max(16px,env(safe-area-inset-left))] pt-[max(8px,env(safe-area-inset-top))] pb-6 ${wide ? 'max-w-275' : 'max-w-160'}`}
+      className={`screen-in mx-auto flex w-full flex-col gap-4 px-[max(16px,env(safe-area-inset-left))] pt-[max(8px,env(safe-area-inset-top))] pb-6 ${wide ? 'max-w-275' : 'max-w-160'}`}
     >
       {children}
     </div>
@@ -37,7 +37,7 @@ export function BackBar({ text, onBack, backLabel }: { text: string; onBack: () 
 }
 
 export function Title({ children }: { children: ReactNode }) {
-  return <h1 className="font-display text-[29px] leading-[1.1] font-bold tracking-tight text-balance wrap-anywhere">{children}</h1>;
+  return <h1 className="font-display text-[34px] leading-[1.05] font-bold tracking-tight text-balance wrap-anywhere">{children}</h1>;
 }
 
 /** Cabecera de pantalla interior: botón de volver, título y subtítulo que nunca se cortan a medias. */
@@ -55,11 +55,11 @@ export function DetailHeader({ title, subtitle, onBack, backLabel, right }: { ti
 }
 
 export function Card({ children, className = '' }: { children: ReactNode; className?: string }) {
-  return <section className={`raised flex min-w-0 flex-col gap-3.5 rounded-[20px] p-4 ${className}`}>{children}</section>;
+  return <section className={`raised flex min-w-0 flex-col gap-3.5 rounded-[14px] p-4 ${className}`}>{children}</section>;
 }
 
 export function Label({ children }: { children: ReactNode }) {
-  return <h2 className="text-[13px] font-semibold text-muted">{children}</h2>;
+  return <h2 className="text-[13px] font-semibold tracking-[0.06em] text-muted uppercase">{children}</h2>;
 }
 
 /** Botón principal fijo al pie, encima de la barra de navegación, al alcance del pulgar. */
@@ -75,7 +75,7 @@ export function BottomAction({ children }: { children: ReactNode }) {
   return (
     <>
       <div aria-hidden className="h-21" />
-      <div className="fixed inset-x-0 bottom-(--nav-h) z-30 bg-linear-to-t from-bg via-bg to-transparent px-[max(16px,env(safe-area-inset-left))] pt-4 pb-3 md:left-(--side-w)">
+      <div className="fixed inset-x-0 bottom-0 z-30 bg-linear-to-t from-bg from-75% to-transparent px-[max(16px,env(safe-area-inset-left))] pt-6 pb-[calc(var(--nav-h)+2px)]">
         <div className="mx-auto max-w-160">{children}</div>
       </div>
     </>

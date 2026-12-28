@@ -100,19 +100,19 @@ export default function ConteoTool() {
         {live.rows.map((row, i) => {
           const name = row.name.trim() || d.itemName(i + 1);
           return (
-            <li key={row.id} className="flex flex-col gap-2 rounded-[16px] bg-surface-2 p-2.5">
+            <li key={row.id} className="flex flex-col gap-2 rounded-[10px] bg-surface-2 p-2.5">
               <div className="flex items-start gap-2">
                 <NameInput value={row.name} placeholder={d.itemName(i + 1)} label={d.itemNameLabel(i + 1)} onChange={(v) => update((l) => ({ ...l, rows: l.rows.map((r2) => (r2.id === row.id ? { ...r2, name: v } : r2)) }))} />
                 <IconButton icon={Trash2} label={d.removeItem(name)} onClick={() => remove(row, name)} />
               </div>
               <div className="grid grid-cols-[56px_minmax(0,1fr)_minmax(0,1.4fr)] items-center gap-2">
-                <button type="button" aria-label={d.minus(name)} onClick={() => bump(row.id, -1)} disabled={row.count === 0} className="press raised-sm grid h-14 place-items-center rounded-[14px] disabled:opacity-40">
+                <button type="button" aria-label={d.minus(name)} onClick={() => bump(row.id, -1)} disabled={row.count === 0} className="press raised-sm grid h-14 place-items-center rounded-[10px] disabled:opacity-40">
                   <Minus aria-hidden size={22} />
                 </button>
                 <span className="text-center font-display text-[30px] font-bold tabular-nums" aria-live="polite">
                   {row.count}
                 </span>
-                <button type="button" aria-label={d.plus(name)} onClick={() => bump(row.id, 1)} className="press btn-primary grid h-14 place-items-center rounded-[14px] text-on-accent">
+                <button type="button" aria-label={d.plus(name)} onClick={() => bump(row.id, 1)} className="press btn-primary grid h-14 place-items-center rounded-[10px] text-on-accent">
                   <Plus aria-hidden size={28} strokeWidth={2.6} />
                 </button>
               </div>

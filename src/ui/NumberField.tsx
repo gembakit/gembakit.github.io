@@ -32,7 +32,7 @@ export function NumberField({
         {label}
       </label>
       <div
-        className={`flex ${compact ? 'h-12' : 'h-14'} items-center rounded-[15px] border-[1.5px] bg-surface px-4 shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)] ${invalid ? 'border-bad' : 'border-line focus-within:border-accent'}`}
+        className={`flex ${compact ? 'h-12' : 'h-14'} items-center rounded-[10px] border-[1.5px] bg-surface px-4 shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)] ${invalid ? 'border-bad' : 'border-line focus-within:border-accent'}`}
       >
         <input
           id={id}

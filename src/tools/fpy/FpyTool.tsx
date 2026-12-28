@@ -157,7 +157,7 @@ export default function FpyTool() {
       type="button"
       aria-pressed={mode === m}
       onClick={() => setMode(m)}
-      className={`press min-h-12 rounded-[13px] px-2 py-1.5 text-center text-[14.5px] leading-tight font-semibold ${mode === m ? 'raised-sm text-accent-ink' : 'text-muted'}`}
+      className={`press min-h-12 rounded-[9px] px-2 py-1.5 text-center text-[14.5px] leading-tight font-semibold ${mode === m ? 'raised-sm text-accent-ink' : 'text-muted'}`}
     >
       {label}
     </button>
@@ -167,7 +167,7 @@ export default function FpyTool() {
     <>
       <div className="flex flex-col gap-1.5">
         <span className="text-[13px] font-semibold text-muted">{d.mode}</span>
-        <div role="group" aria-label={d.mode} className="grid grid-cols-2 gap-1 rounded-[16px] bg-surface-2 p-1">
+        <div role="group" aria-label={d.mode} className="grid grid-cols-2 gap-1 rounded-[10px] bg-surface-2 p-1">
           {modeButton('counts', d.modeCounts)}
           {modeButton('direct', d.modeDirect)}
         </div>
@@ -175,7 +175,7 @@ export default function FpyTool() {
       </div>
       <ol className="flex flex-col gap-2.5">
         {rows.map((row, i) => (
-          <li key={row.id} className="flex flex-col gap-2.5 rounded-[16px] bg-surface-2 p-3">
+          <li key={row.id} className="flex flex-col gap-2.5 rounded-[10px] bg-surface-2 p-3">
             <div className="flex items-center gap-2">
               <input
                 type="text"
@@ -184,7 +184,7 @@ export default function FpyTool() {
                 aria-label={d.nameLabel(i + 1)}
                 autoComplete="off"
                 onChange={(e) => update(row.id, { name: e.target.value })}
-                className="h-12 w-0 min-w-0 flex-1 rounded-[12px] border-[1.5px] border-line bg-surface px-3 text-[16px] font-semibold outline-none placeholder:font-normal placeholder:text-muted focus:border-accent"
+                className="h-12 w-0 min-w-0 flex-1 rounded-[8px] border-[1.5px] border-line bg-surface px-3 text-[16px] font-semibold outline-none placeholder:font-normal placeholder:text-muted focus:border-accent"
               />
               {rows.length > 1 && <IconButton icon={Trash2} label={d.removeStep(nameOf(i))} onClick={() => remove(i)} />}
             </div>
@@ -224,7 +224,7 @@ export default function FpyTool() {
     result = problems.length ? (
       <div className="flex flex-col gap-2">
         {problems.map((w) => (
-          <p key={w} className="flex items-start gap-2.5 rounded-[14px] bg-bad-soft p-3 text-[14.5px]">
+          <p key={w} className="flex items-start gap-2.5 rounded-[10px] bg-bad-soft p-3 text-[14.5px]">
             <CircleAlert aria-hidden size={18} className="mt-0.5 shrink-0 text-bad" />
             <span>{w}</span>
           </p>
@@ -240,7 +240,7 @@ export default function FpyTool() {
     result = (
       <div className="flex flex-col gap-4">
         <div className="flex flex-col items-start gap-1">
-          <Explained calc={ex.rty} className="flex flex-col gap-1 rounded-[14px]">
+          <Explained calc={ex.rty} className="flex flex-col gap-1 rounded-[10px]">
             <span className="text-[13px] font-semibold text-muted">
               <Dotted>RTY</Dotted>
             </span>
@@ -257,7 +257,7 @@ export default function FpyTool() {
               const worst = several && i === r.worst;
               return (
                 <li key={i}>
-                  <Explained calc={ex.step[i]!} className="flex w-full flex-col gap-1.5 rounded-[12px]">
+                  <Explained calc={ex.step[i]!} className="flex w-full flex-col gap-1.5 rounded-[8px]">
                     <span className="flex items-start justify-between gap-3">
                       <span className="min-w-0 text-[15px] font-semibold wrap-anywhere">
                         {stepName(i)}

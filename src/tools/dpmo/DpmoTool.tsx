@@ -31,7 +31,7 @@ function Stat({ label, value, calc }: { label: ReactNode; value: string; calc: D
       <span className="font-display text-[19px] font-bold tabular-nums wrap-anywhere">{value}</span>
     </>
   );
-  const cls = 'flex min-w-0 flex-col gap-0.5 rounded-[14px] bg-surface-2 p-3';
+  const cls = 'flex min-w-0 flex-col gap-0.5 rounded-[10px] bg-surface-2 p-3';
   return calc ? <Explained calc={calc} className={`${cls} w-full`}>{body}</Explained> : <div className={cls}>{body}</div>;
 }
 
@@ -97,7 +97,7 @@ export default function DpmoTool() {
       out && warnings.length > 0 ? (
         <div className="flex flex-col gap-2">
           {warnings.map((w) => (
-            <p key={w} className="flex items-start gap-2.5 rounded-[14px] bg-bad-soft p-3 text-[14.5px]">
+            <p key={w} className="flex items-start gap-2.5 rounded-[10px] bg-bad-soft p-3 text-[14.5px]">
               <CircleAlert aria-hidden size={18} className="mt-0.5 shrink-0 text-bad" />
               <span>{w}</span>
             </p>
@@ -113,7 +113,7 @@ export default function DpmoTool() {
       <div className="flex flex-col gap-3.5">
         {r.sigmaLevel !== null && ex.sigma ? (
           <div className="flex flex-col items-start gap-1">
-            <Explained calc={ex.sigma} className="flex flex-col gap-1 rounded-[14px]">
+            <Explained calc={ex.sigma} className="flex flex-col gap-1 rounded-[10px]">
               <span className="text-[13px] font-semibold text-muted">
                 <Dotted>{termOf('nivel-sigma', lang)}</Dotted>
               </span>
@@ -124,7 +124,7 @@ export default function DpmoTool() {
             </Explained>
           </div>
         ) : (
-          <Explained calc={ex.dpmo!} className="flex flex-col items-start gap-1 self-start rounded-[14px]">
+          <Explained calc={ex.dpmo!} className="flex flex-col items-start gap-1 self-start rounded-[10px]">
             <span className="text-[13px] font-semibold text-muted">
               <Dotted>DPMO</Dotted>
             </span>

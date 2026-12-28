@@ -10,7 +10,7 @@ function Chain({ data }: { data: DocData }) {
   const { t } = useI18n();
   const p = t.tools.porques;
   const whys = filledRows(data, 'whys');
-  const box = 'rounded-[14px] px-3.5 py-2.5 text-[15px] leading-snug wrap-break-word';
+  const box = 'rounded-[10px] px-3.5 py-2.5 text-[15px] leading-snug wrap-break-word';
   const arrow = (
     <span className="flex items-center gap-1.5 self-center py-1 text-[12.5px] font-semibold text-muted">
       <ArrowDown aria-hidden size={16} />

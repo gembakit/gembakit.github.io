@@ -2,10 +2,10 @@
 // Cada tema tiene versión clara y oscura con las mismas claves.
 // Los colores de estado (ok, aviso, error) son comunes a todos los temas.
 
-export const THEME_IDS = ['lino', 'salvia', 'pizarra', 'grafito', 'ciruela'] as const;
+export const THEME_IDS = ['grafito', 'lino', 'salvia', 'pizarra', 'ciruela'] as const;
 export type ThemeId = (typeof THEME_IDS)[number];
 export type Mode = 'light' | 'dark';
-export const DEFAULT_THEME: ThemeId = 'lino';
+export const DEFAULT_THEME: ThemeId = 'grafito';
 
 export interface Palette {
   bg: string;
@@ -47,11 +47,38 @@ export const THEMES: Record<ThemeId, Record<Mode, Palette>> = {
   },
   grafito: {
     light: { bg: '#F1F1EF', surface: '#FFFFFF', surface2: '#E8E8E5', line: '#DCDCD8', text: '#1A1A19', muted: '#5A5A56', faint: '#9A9A95', accent: '#D99A2B', accentInk: '#7F5400', onAccent: '#1A1300', soft: '#F6E6C4', band: '#1A1A19', bandText: '#F1F1EF' },
-    dark: { bg: '#111111', surface: '#1A1A1A', surface2: '#232323', line: '#303030', text: '#EDEDEA', muted: '#A5A5A0', faint: '#6E6E6A', accent: '#F0B44A', accentInk: '#F5C46A', onAccent: '#1A1300', soft: '#33280F', band: '#000000', bandText: '#EDEDEA' },
+    dark: { bg: '#0B0B0D', surface: '#141417', surface2: '#1D1D21', line: '#2D2D32', text: '#F3F2EE', muted: '#ABAAA4', faint: '#74736E', accent: '#E3B55A', accentInk: '#ECC87C', onAccent: '#171102', soft: '#2A2213', band: '#26262B', bandText: '#F3F2EE' },
   },
   ciruela: {
     light: { bg: '#F3EEF1', surface: '#FCFAFB', surface2: '#EAE1E7', line: '#E0D5DC', text: '#2A1D26', muted: '#6C5A66', faint: '#A897A2', accent: '#7B3F66', accentInk: '#6A3357', onAccent: '#FFF7FC', soft: '#EEDCE8', band: '#2A1D26', bandText: '#F3EEF1' },
     dark: { bg: '#171115', surface: '#20181D', surface2: '#291F26', line: '#372A32', text: '#F1E7ED', muted: '#B5A0AD', faint: '#7A6872', accent: '#D69BC1', accentInk: '#E3B2D1', onAccent: '#2A0F20', soft: '#3A2333', band: '#0C080A', bandText: '#F1E7ED' },
+  },
+};
+
+export type Tint = Pick<Palette, 'accent' | 'accentInk' | 'onAccent' | 'soft'>;
+export const TINT_IDS = ['dmaic', 'kaizen', 'a3', '5s', 'seguimiento'] as const;
+export type TintId = (typeof TINT_IDS)[number];
+/** Color propio de cada tipo de proyecto (el de su portada): sustituye al acento del tema mientras se está dentro de él. */
+export const TINTS: Record<TintId, Record<Mode, Tint>> = {
+  dmaic: {
+    light: { accent: '#85590B', accentInk: '#6B4606', onAccent: '#FFFFFF', soft: '#F5E9CF' },
+    dark: { accent: '#E3B55A', accentInk: '#ECC87C', onAccent: '#171102', soft: '#2A2213' },
+  },
+  kaizen: {
+    light: { accent: '#B0380F', accentInk: '#8F2C0A', onAccent: '#FFFFFF', soft: '#FAE3DA' },
+    dark: { accent: '#FF8D61', accentInk: '#FFA684', onAccent: '#1C0A03', soft: '#33190F' },
+  },
+  a3: {
+    light: { accent: '#2257B8', accentInk: '#1B4796', onAccent: '#FFFFFF', soft: '#DFE9FA' },
+    dark: { accent: '#85B3FF', accentInk: '#A3C6FF', onAccent: '#071226', soft: '#15233F' },
+  },
+  '5s': {
+    light: { accent: '#0C6848', accentInk: '#09563B', onAccent: '#FFFFFF', soft: '#D9F0E5' },
+    dark: { accent: '#58DBA7', accentInk: '#7DE6BD', onAccent: '#04160F', soft: '#102C21' },
+  },
+  seguimiento: {
+    light: { accent: '#5B3FB8', accentInk: '#4A3299', onAccent: '#FFFFFF', soft: '#E9E3FA' },
+    dark: { accent: '#B79FFF', accentInk: '#CBB9FF', onAccent: '#130A2B', soft: '#261C45' },
   },
 };
 
@@ -71,9 +98,9 @@ export const CHART: Record<Mode, Record<`series${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8}`
   dark: { series1: '#3987E5', series2: '#D95926', series3: '#199E70', series4: '#C98500', series5: '#D55181', series6: '#008300', series7: '#9085E9', series8: '#E66767' },
 };
 
-/** Variables CSS para un tema y modo: --bg, --surface, --accent-ink, --series-1, … */
-export function cssVariables(theme: ThemeId, mode: Mode): Record<string, string> {
-  const all = { ...THEMES[theme][mode], ...STATUS[mode], ...CHART[mode] };
+/** Variables CSS para un tema y modo: --bg, --surface, --accent-ink, --series-1, … Con `tint`, el acento es el del tipo de proyecto. */
+export function cssVariables(theme: ThemeId, mode: Mode, tint: TintId | null = null): Record<string, string> {
+  const all = { ...THEMES[theme][mode], ...(tint ? TINTS[tint][mode] : {}), ...STATUS[mode], ...CHART[mode] };
   const out: Record<string, string> = {};
   for (const [k, v] of Object.entries(all)) {
     out[`--${k.replace(/[A-Z0-9]/g, (c) => `-${c.toLowerCase()}`)}`] = v;

@@ -12,7 +12,7 @@ import { APP_VERSION } from '../version';
 import type { SheetDef } from '../sheet/types';
 import { openIntro } from '../app/router';
 import { formatHeadline, useLive } from './live';
-import { latest, listActions, listMeasurements, listMilestones, rememberProject } from './store';
+import { latest, listActions, listMeasurements, listMilestones } from './store';
 import { PHASE_GUIDE, phaseChecks } from './phaseGuide';
 import { projectReport, type ReportInclude } from './report';
 
@@ -24,7 +24,7 @@ const TAB_ICONS: Record<ProjectTab, LucideIcon> = { fases: Flag, hoja: Sheet, ac
 export function ProjectTabs({ value, onChange }: { value: ProjectTab; onChange: (t: ProjectTab) => void }) {
   const { t } = useI18n();
   return (
-    <div role="tablist" aria-label={t.projectPlus.tabsLabel} className="grid grid-cols-4 gap-1 rounded-[16px] bg-surface-2 p-1">
+    <div role="tablist" aria-label={t.projectPlus.tabsLabel} className="grid grid-cols-4 gap-1 rounded-[10px] bg-surface-2 p-1">
       {PROJECT_TABS.map((k) => {
         const Icon = TAB_ICONS[k];
         const on = value === k;
@@ -35,7 +35,7 @@ export function ProjectTabs({ value, onChange }: { value: ProjectTab; onChange: 
             role="tab"
             aria-selected={on}
             onClick={() => onChange(k)}
-            className={`press flex min-h-14 min-w-0 flex-col items-center justify-center gap-0.5 rounded-[13px] px-1 py-1.5 text-[13px] leading-tight font-semibold ${on ? 'raised-sm text-accent-ink' : 'text-muted'}`}
+            className={`press flex min-h-14 min-w-0 flex-col items-center justify-center gap-0.5 rounded-[9px] px-1 py-1.5 text-[13px] leading-tight font-semibold ${on ? 'raised-sm text-accent-ink' : 'text-muted'}`}
           >
             <Icon aria-hidden size={19} />
             <span className="max-w-full truncate">{t.projectPlus.tabs[k]}</span>
@@ -46,19 +46,14 @@ export function ProjectTabs({ value, onChange }: { value: ProjectTab; onChange: 
   );
 }
 
-/** Abre la presentación de una herramienta; con proyecto, lo deja elegido para guardar. */
-async function openTool(projectId: string | undefined, toolId: string) {
-  if (projectId) await rememberProject(projectId);
-  openIntro(introPath(toolId));
-}
-
+/** Ficha que abre la presentación de una herramienta; con proyecto, lo que se guarde va a él. */
 export function ToolChip({ projectId, toolId }: { projectId?: string; toolId: string }) {
   const { t } = useI18n();
   const tool = findTool(toolId);
   if (!tool) return null;
   const Icon = tool.icon;
   return (
-    <button type="button" onClick={() => void openTool(projectId, toolId)} className="press raised-sm inline-flex min-h-12 items-center gap-2 rounded-[14px] px-3 py-2 text-left text-[14.5px] font-semibold">
+    <button type="button" onClick={() => openIntro(introPath(toolId, projectId))} className="press raised-sm inline-flex min-h-12 items-center gap-2 rounded-[10px] px-3 py-2 text-left text-[14.5px] font-semibold">
       <Icon aria-hidden size={18} className="shrink-0 text-accent-ink" />
       <span className="min-w-0">{tool.text(t).name}</span>
     </button>
@@ -81,7 +76,7 @@ export function SuggestionsPanel({ project }: { project: Project }) {
   const checks = phaseChecks(project, project.phase, measurements, actions);
   const done = checks.filter((c) => c.done).length;
   return (
-    <section className="raised overflow-hidden rounded-[20px]">
+    <section className="raised overflow-hidden rounded-[14px]">
       <button
         type="button"
         aria-expanded={open}
@@ -110,7 +105,7 @@ export function SuggestionsPanel({ project }: { project: Project }) {
                 </li>
               ))}
             </ul>
-            {done === checks.length && <p className="rounded-[12px] bg-ok-soft p-2.5 text-[14px]">{x.allDone}</p>}
+            {done === checks.length && <p className="rounded-[8px] bg-ok-soft p-2.5 text-[14px]">{x.allDone}</p>}
           </div>
           <div className="flex flex-col gap-2">
             <h3 className="text-[14px] font-bold text-accent-ink">{x.usualTools}</h3>

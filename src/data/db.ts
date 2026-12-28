@@ -17,6 +17,8 @@ export interface Project extends SyncedRecord {
   name: string;
   type: ProjectType;
   goal: string;
+  /** «Notas de resumen»: lo que se ve en la portada del proyecto, una línea por punto. Los proyectos de antes no la tienen. */
+  summary?: string;
   /** Fase actual (identificador de PHASES[type]); vacía si el tipo no tiene fases. */
   phase: string;
   fields: ContextField[];

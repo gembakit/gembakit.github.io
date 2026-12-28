@@ -10,7 +10,7 @@ export function LinesScreen() {
     <Screen>
       <DetailHeader title={t.recipes.title} onBack={() => navigate('/ajustes')} backLabel={t.common.back} />
       <p className="px-1 text-[15px] leading-relaxed text-muted">{t.recipes.intro}</p>
-      <section className="raised overflow-hidden rounded-[20px]">
+      <section className="raised overflow-hidden rounded-[14px]">
         <MyLines />
       </section>
     </Screen>

@@ -6,7 +6,7 @@ decisiones se han tomado ya, y PLAN.md, que es el plan de ejecución.
 
 Modificado el 2026-11-13 con acuerdo del dueño: restricciones 1 y 3, conexión
 con Google, fases 0, 4 y 6, y origen de las fichas y los casos de referencia.
-Modificado el 2026-12-28 con acuerdo del dueño: navegación.
+Modificado el 2026-12-28 con acuerdo del dueño: navegación y estilo visual.
 
 ## Rol
 
@@ -78,22 +78,27 @@ empresa. Tampoco sustituye a Excel: le ahorra al profesional montarlo cada vez.
 
 ## Navegación
 
-Barra inferior fija con tres botones (cambiada con el dueño el 2026-12-28: la
-app anterior enseñaba demasiadas herramientas sin decir qué hacían):
+Un único botón fijo abajo, Inicio, y todo parte de ahí (pedido del dueño el
+2026-12-28: una sola interfaz, un HOME de verdad, con nivel de software de
+primera línea y no de app de juguete):
 
-1. Inicio: «¿Qué necesitas?», con cinco grupos (Tomar datos en planta, Saber
-   cómo vamos, Encontrar el problema, Buscar la causa, Actuar y que no
-   vuelva). Dentro de cada grupo se elige una pregunta («¿Qué se repite
-   más?»), nunca un nombre técnico suelto. Cada herramienta se presenta antes
-   de abrirse: para qué sirve, un ejemplo de respuesta, qué hace falta y
-   «Empezar». Arriba, «Te toca»: lo siguiente del último proyecto tocado.
-2. Proyectos: lista de proyectos con su fase, su indicador y lo que vence.
-   Todo lo que se guarda pertenece a un proyecto. Se puede calcular sin
-   proyecto; para guardar, la app pide el proyecto.
-3. Ayuda: buscador por nombre técnico, Ajustes (tema, idioma, cuenta de
-   Google, copia de seguridad), guía de uso, fórmulas y glosario.
+1. Inicio: un proyecto por pantalla, a sangre, con la portada de su tipo; se
+   pasa de uno a otro deslizando, de forma fluida. Cada portada enseña el
+   nombre, las fases en grande y las «Notas de resumen» que el dueño escribe
+   dentro del proyecto. La última portada crea un proyecto. Todo lo que se
+   guarda pertenece a un proyecto.
+2. «¿Qué necesitas?»: cinco grupos (Tomar datos en planta, Saber cómo vamos,
+   Encontrar el problema, Buscar la causa, Actuar y que no vuelva). Dentro se
+   elige una pregunta («¿Qué se repite más?»), nunca un nombre técnico
+   suelto, y cada herramienta se presenta antes de abrirse. Está dentro del
+   proyecto (lo guardado va a él) y en Inicio, bajo las portadas (al guardar
+   se elige proyecto o se crea uno).
+3. El engranaje de Inicio: Ayuda, con el buscador por nombre técnico, Ajustes
+   (tema, idioma, cuenta de Google, copia de seguridad), guía de uso, fórmulas
+   y glosario.
 
-Dentro de cada proyecto: Fases (con sus herramientas y lo que falta para
+Dentro de cada proyecto, bajo su portada: «¿Qué necesitas?», «Te toca» (lo
+siguiente que le falta) y cuatro pestañas: Fases (con sus herramientas y lo que falta para
 cerrar cada fase), Hoja, Acciones e Informe. Tipos de proyecto: DMAIC, Kaizen
 rápido, A3 · PDCA, Implantación 5S, Seguimiento de proceso y plantillas
 propias del usuario.
@@ -118,10 +123,11 @@ Todas las herramientas usan la misma pantalla, en este orden:
 - Texto base de 16 px, alto contraste, tema claro y oscuro.
 - Nada depende solo del color: los estados llevan icono y texto.
 - Guardado automático y "deshacer" al borrar.
-- Un color de acento por tema, sin decoración gratuita. Temas a elegir (por
-  defecto crema y marrón claro), cada uno claro y oscuro. Tipografía Inter e
-  Inter Tight incluida en la app. Tarjetas y botones separados, con relieve.
-  Referencia visual aprobada: ver ESTADO.md.
+- Un color de acento por tema; dentro de un proyecto, el de su portada. Temas
+  a elegir (por defecto grafito y oro, en oscuro), cada uno claro y oscuro.
+  Tipografía Inter e Inter Tight incluida en la app. Superficies planas de
+  filo fino, sin brillos ni esquinas muy redondas. Referencia visual del dueño
+  (2026-12-28): la portada del calendario de ciencia 2027 de la NASA.
 - Nada cortado ni encima de otra cosa a 320-360 px de ancho.
 - La interfaz debe impresionar por moderna y bien cuidada, las herramientas
   deben ser muy fáciles de usar y todo debe estar muy organizado. El impacto

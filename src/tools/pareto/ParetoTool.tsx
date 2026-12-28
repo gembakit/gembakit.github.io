@@ -118,7 +118,7 @@ export default function ParetoTool() {
         {rows.map((row, i) => {
           const name = row.name.trim() || d.itemName(i + 1);
           return (
-            <li key={row.id} className="flex flex-col gap-2 rounded-[16px] bg-surface-2 p-2.5">
+            <li key={row.id} className="flex flex-col gap-2 rounded-[10px] bg-surface-2 p-2.5">
               <div className="flex items-start gap-2">
                 <NameInput value={row.name} placeholder={d.itemName(i + 1)} label={d.itemNameLabel(i + 1)} onChange={(v) => update(row.id, { name: v })} />
                 <IconButton icon={Trash2} label={d.removeItem(name)} disabled={rows.length <= 1} onClick={() => remove(row, name)} />
@@ -168,7 +168,7 @@ export default function ParetoTool() {
       warnings.length && saved.items.length ? (
         <div className="flex flex-col gap-2">
           {warnings.map((w) => (
-            <p key={w} className="flex items-start gap-2.5 rounded-[14px] bg-bad-soft p-3 text-[14.5px]">
+            <p key={w} className="flex items-start gap-2.5 rounded-[10px] bg-bad-soft p-3 text-[14.5px]">
               <CircleAlert aria-hidden size={18} className="mt-0.5 shrink-0 text-bad" />
               <span>{w}</span>
             </p>
@@ -214,7 +214,7 @@ export default function ParetoTool() {
             <span className="text-[13px] font-semibold text-muted">{d.vitalLabel}</span>
             <span className="font-display text-[40px] leading-[0.95] font-bold tracking-[-0.03em] tabular-nums">{d.vitalCount(r.vital, r.rows.length)}</span>
           </div>
-          <Explained calc={ex[r.vital - 1]!.cumulative} className="flex min-w-0 flex-col items-start gap-1 rounded-[14px]">
+          <Explained calc={ex[r.vital - 1]!.cumulative} className="flex min-w-0 flex-col items-start gap-1 rounded-[10px]">
             <span className="text-[13px] font-semibold text-muted">
               <Dotted>{d.cumulative}</Dotted>
             </span>

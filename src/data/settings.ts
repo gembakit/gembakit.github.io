@@ -10,7 +10,7 @@ export interface Settings {
   favorites: string[];
 }
 
-export const DEFAULT_SETTINGS: Settings = { language: 'auto', theme: DEFAULT_THEME, mode: 'system', favorites: [] };
+export const DEFAULT_SETTINGS: Settings = { language: 'auto', theme: DEFAULT_THEME, mode: 'dark', favorites: [] };
 
 /** Lee los ajustes guardados; si falta alguno o es inválido, usa el valor por defecto. */
 export async function loadSettings(database: GembaDB = db): Promise<Settings> {
@@ -22,6 +22,20 @@ export async function loadSettings(database: GembaDB = db): Promise<Settings> {
   if (raw.mode === 'light' || raw.mode === 'dark' || raw.mode === 'system') s.mode = raw.mode;
   if (Array.isArray(raw.favorites) && raw.favorites.every((f) => typeof f === 'string')) s.favorites = raw.favorites as string[];
   return s;
+}
+
+/**
+ * Estilo nuevo del 2026-12-28 (grafito y oro, en oscuro): quien tenía el tema de
+ * antes («Lino», el que venía puesto) pasa a él una sola vez. Un tema distinto
+ * o un modo claro u oscuro elegidos a mano se respetan.
+ */
+export async function adoptNewLook(database: GembaDB = db): Promise<void> {
+  await database.transaction('rw', database.settings, async () => {
+    if (await database.settings.get('look')) return;
+    if ((await database.settings.get('theme'))?.value === 'lino') await database.settings.put({ key: 'theme', value: DEFAULT_SETTINGS.theme });
+    if ((await database.settings.get('mode'))?.value === 'system') await database.settings.put({ key: 'mode', value: DEFAULT_SETTINGS.mode });
+    await database.settings.put({ key: 'look', value: 2 });
+  });
 }
 
 export async function saveSetting<K extends keyof Settings>(key: K, value: Settings[K], database: GembaDB = db): Promise<void> {

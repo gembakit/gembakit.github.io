@@ -87,9 +87,9 @@ export function ExportPanel({ open, onClose, build, figure }: { open: boolean; o
 
   return (
     <Sheet open={open} onClose={onClose} title={e.title}>
-      <section className="flex flex-col gap-3 rounded-[18px] bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--line)]">
+      <section className="flex flex-col gap-3 rounded-[12px] bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--line)]">
         <div className="grid grid-cols-[44px_minmax(0,1fr)] items-start gap-3">
-          <span className="grid size-11 place-items-center rounded-[13px] bg-soft text-accent-ink">
+          <span className="grid size-11 place-items-center rounded-[9px] bg-soft text-accent-ink">
             <SheetIcon aria-hidden size={22} />
           </span>
           <div className="min-w-0">
@@ -103,7 +103,7 @@ export function ExportPanel({ open, onClose, build, figure }: { open: boolean; o
             href={phase.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="press btn-primary inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-[15px] px-4 text-[16px] font-semibold text-on-accent"
+            className="press btn-primary inline-flex min-h-[54px] w-full items-center justify-center gap-2 rounded-[10px] px-4 text-[16px] font-semibold text-on-accent"
           >
             <ExternalLink aria-hidden size={20} strokeWidth={1.9} />
             <span>{e.open}</span>
@@ -115,9 +115,9 @@ export function ExportPanel({ open, onClose, build, figure }: { open: boolean; o
         )}
       </section>
 
-      <section className="flex flex-col gap-3 rounded-[18px] bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--line)]">
+      <section className="flex flex-col gap-3 rounded-[12px] bg-surface p-4 shadow-[inset_0_0_0_1.5px_var(--line)]">
         <div className="grid grid-cols-[44px_minmax(0,1fr)] items-start gap-3">
-          <span className="grid size-11 place-items-center rounded-[13px] bg-soft text-accent-ink">
+          <span className="grid size-11 place-items-center rounded-[9px] bg-soft text-accent-ink">
             <FileText aria-hidden size={22} />
           </span>
           <div className="min-w-0">
@@ -131,8 +131,8 @@ export function ExportPanel({ open, onClose, build, figure }: { open: boolean; o
       </section>
       {printing && <PrintNow def={printing} figure={figure} onDone={donePrinting} />}
 
-      <section aria-disabled="true" className="grid grid-cols-[44px_minmax(0,1fr)] items-center gap-3 rounded-[18px] p-4 opacity-70 shadow-[inset_0_0_0_1.5px_var(--line)]">
-        <span className="grid size-11 place-items-center rounded-[13px] bg-surface-2 text-muted">
+      <section aria-disabled="true" className="grid grid-cols-[44px_minmax(0,1fr)] items-center gap-3 rounded-[12px] p-4 opacity-70 shadow-[inset_0_0_0_1.5px_var(--line)]">
+        <span className="grid size-11 place-items-center rounded-[9px] bg-surface-2 text-muted">
           <FileSpreadsheet aria-hidden size={22} />
         </span>
         <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1">

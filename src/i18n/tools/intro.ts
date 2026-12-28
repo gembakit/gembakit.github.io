@@ -1,8 +1,8 @@
 import type { Widen } from '../types';
 
-// Textos del Inicio guiado: los cinco grupos de «¿Qué necesitas?», la
+// Textos del Inicio (portadas de proyectos) y de «¿Qué necesitas?»: los cinco grupos, la
 // presentación de cada herramienta (la pregunta que contesta, para qué sirve,
-// qué hace falta y un ejemplo de respuesta), la tarjeta «Te toca» y Ayuda.
+// qué hace falta y un ejemplo de respuesta), la tarjeta «Te toca» del proyecto y Ayuda.
 
 export interface ToolIntro {
   question: string;
@@ -13,7 +13,27 @@ export interface ToolIntro {
 
 export const homeEs = {
   title: '¿Qué necesitas?',
-  yourTurn: (project: string) => `Te toca · ${project}`,
+  yourTurn: 'Te toca',
+  savesHere: 'Lo que guardes irá a este proyecto.',
+  savesFree: 'Al guardar eliges en qué proyecto va, o creas uno nuevo.',
+  cover: {
+    label: 'Proyectos',
+    open: 'Abrir proyecto',
+    noNotes: 'Lo que escribas en «Notas de resumen», dentro del proyecto, se verá aquí.',
+    first: 'Tu primer proyecto',
+    pick: 'Elige el tipo para crearlo',
+    gear: 'Ayuda y ajustes',
+    all: 'Todos los proyectos',
+    prev: 'Proyecto anterior',
+    next: 'Proyecto siguiente',
+    position: (i: number, n: number) => `${i} de ${n}`,
+  },
+  notes: {
+    title: 'Notas de resumen',
+    hint: 'Se ven en la portada del proyecto, en Inicio. Cada renglón es un punto.',
+    placeholder: 'Ej.: Rechazo actual: 8 %\nMeta: 4 % en marzo\nPróxima reunión: martes',
+    saved: 'Guardado',
+  },
   groups: {
     datos: { name: 'Tomar datos en planta', hint: 'Cronometrar, contar, recorrer' },
     vamos: { name: 'Saber cómo vamos', hint: 'Máquina, calidad, ritmo' },
@@ -73,7 +93,27 @@ export const homeEs = {
 
 export const homeEn: Widen<typeof homeEs> = {
   title: 'What do you need?',
-  yourTurn: (project) => `Your next step · ${project}`,
+  yourTurn: 'Your next step',
+  savesHere: 'What you save will go to this project.',
+  savesFree: 'When you save, you choose which project it goes to, or create a new one.',
+  cover: {
+    label: 'Projects',
+    open: 'Open project',
+    noNotes: 'What you write in “Summary notes”, inside the project, will show here.',
+    first: 'Your first project',
+    pick: 'Choose the type to create it',
+    gear: 'Help and settings',
+    all: 'All projects',
+    prev: 'Previous project',
+    next: 'Next project',
+    position: (i, n) => `${i} of ${n}`,
+  },
+  notes: {
+    title: 'Summary notes',
+    hint: 'They show on the project cover, on Home. Each line is one point.',
+    placeholder: 'e.g. Current rejects: 8%\nTarget: 4% by March\nNext meeting: Tuesday',
+    saved: 'Saved',
+  },
   groups: {
     datos: { name: 'Collect data on the floor', hint: 'Time, count, walk' },
     vamos: { name: 'See how we are doing', hint: 'Machine, quality, pace' },

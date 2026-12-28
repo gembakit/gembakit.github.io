@@ -93,7 +93,7 @@ export function DerivationView({ calc }: { calc: Derivation }) {
   return (
     <>
       {e && <p className="-mt-2 font-semibold text-muted">{e.name}</p>}
-      <div className="rounded-[16px] bg-surface-2 p-4">
+      <div className="rounded-[10px] bg-surface-2 p-4">
         <div className="grid grid-cols-[auto_auto_minmax(0,1fr)] items-center gap-x-2 gap-y-3 font-display text-[19px] leading-snug tabular-nums">
           {stacked && <span className="col-span-3 font-bold">{calc.lhs}</span>}
           {calc.steps.map((s, i) => (
@@ -116,7 +116,7 @@ export function DerivationView({ calc }: { calc: Derivation }) {
           <dl className="flex flex-col gap-1.5">
             {calc.where.map((w) => (
               // Si la cifra es larga («48.000 botellas/h»), pasa a la línea de abajo en vez de pisar el nombre.
-              <div key={w.sym} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-[12px] bg-surface-2 px-3 py-2.5">
+              <div key={w.sym} className="flex flex-wrap items-baseline gap-x-3 gap-y-1 rounded-[8px] bg-surface-2 px-3 py-2.5">
                 <dt className="min-w-[2.75rem] font-display text-[17px] font-bold">{w.sym}</dt>
                 <dd className="min-w-[7rem] flex-1 text-[15px] leading-snug wrap-break-word">{w.label}</dd>
                 <dd className="ml-auto text-right font-display text-[16px] font-bold tabular-nums">{w.value ?? ''}</dd>

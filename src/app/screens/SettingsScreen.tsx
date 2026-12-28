@@ -13,7 +13,7 @@ import { useRecipeCount } from '../../recipes/RecipeUI';
 
 function Segmented<T extends string>({ value, options, onChange, label }: { value: T; options: { id: T; label: string; icon?: ReactNode }[]; onChange: (v: T) => void; label: string }) {
   return (
-    <div role="radiogroup" aria-label={label} className="grid gap-1 rounded-[15px] bg-surface-2 p-1 shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)]" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0,1fr))` }}>
+    <div role="radiogroup" aria-label={label} className="grid gap-1 rounded-[10px] bg-surface-2 p-1 shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)]" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0,1fr))` }}>
       {options.map((o) => {
         const on = o.id === value;
         return (
@@ -23,7 +23,7 @@ function Segmented<T extends string>({ value, options, onChange, label }: { valu
             role="radio"
             aria-checked={on}
             onClick={() => onChange(o.id)}
-            className={`flex items-center justify-center rounded-[11px] px-1 text-[14px] font-semibold ${o.icon ? 'min-h-[60px] flex-col gap-1' : 'min-h-12 gap-1.5'} ${on ? 'raised-sm text-text' : 'text-muted'}`}
+            className={`flex items-center justify-center rounded-[8px] px-1 text-[14px] font-semibold ${o.icon ? 'min-h-[60px] flex-col gap-1' : 'min-h-12 gap-1.5'} ${on ? 'raised-sm text-text' : 'text-muted'}`}
           >
             {o.icon}
             <span className="truncate">{o.label}</span>
@@ -86,7 +86,7 @@ export function SettingsScreen({ persisted }: { persisted: boolean | null }) {
                   role="radio"
                   aria-checked={on}
                   onClick={() => setTheme(id)}
-                  className={`press grid min-h-[72px] grid-cols-[72px_minmax(0,1fr)_28px] items-center gap-3.5 rounded-[16px] border-[1.5px] p-2.5 text-left ${on ? 'border-accent bg-surface' : 'border-transparent'}`}
+                  className={`press grid min-h-[72px] grid-cols-[72px_minmax(0,1fr)_28px] items-center gap-3.5 rounded-[10px] border-[1.5px] p-2.5 text-left ${on ? 'border-accent bg-surface' : 'border-transparent'}`}
                 >
                   <span aria-hidden className="flex h-[54px] flex-col gap-1 rounded-[10px] border border-black/10 p-1.5" style={{ background: p.bg }}>
                     <span className="flex flex-1 flex-col gap-1 rounded-[5px] p-1.5" style={{ background: p.surface }}>
@@ -121,9 +121,9 @@ export function SettingsScreen({ persisted }: { persisted: boolean | null }) {
         <button
           type="button"
           onClick={() => navigate('/ajustes/lineas')}
-          className="press raised grid min-h-18 grid-cols-[48px_minmax(0,1fr)_20px] items-center gap-3 rounded-[20px] p-3 text-left"
+          className="press raised grid min-h-18 grid-cols-[48px_minmax(0,1fr)_20px] items-center gap-3 rounded-[14px] p-3 text-left"
         >
-          <span className="grid size-12 place-items-center rounded-[14px] bg-soft text-accent-ink">
+          <span className="grid size-12 place-items-center rounded-[10px] bg-soft text-accent-ink">
             <Factory aria-hidden size={22} />
           </span>
           <span className="min-w-0">
@@ -143,9 +143,9 @@ export function SettingsScreen({ persisted }: { persisted: boolean | null }) {
         <button
           type="button"
           onClick={() => navigate('/ajustes/datos')}
-          className="press raised grid min-h-18 grid-cols-[48px_minmax(0,1fr)_20px] items-center gap-3 rounded-[20px] p-3 text-left"
+          className="press raised grid min-h-18 grid-cols-[48px_minmax(0,1fr)_20px] items-center gap-3 rounded-[14px] p-3 text-left"
         >
-          <span className="grid size-12 place-items-center rounded-[14px] bg-soft text-accent-ink">
+          <span className="grid size-12 place-items-center rounded-[10px] bg-soft text-accent-ink">
             <DatabaseBackup aria-hidden size={22} />
           </span>
           <span className="min-w-0">

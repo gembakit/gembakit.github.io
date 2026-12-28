@@ -40,14 +40,14 @@ export function ToastProvider({ children }: { children: ReactNode }) {
           <div
             key={toast.id}
             role="status"
-            className="toast-in pointer-events-auto flex w-full max-w-[520px] items-center gap-3 rounded-[16px] bg-band py-2 pr-2 pl-4 text-band-text shadow-lg"
+            className="toast-in pointer-events-auto flex w-full max-w-[520px] items-center gap-3 rounded-[10px] bg-band py-2 pr-2 pl-4 text-band-text shadow-lg"
           >
             <Icon aria-hidden size={18} className="shrink-0" />
             <span className="min-w-0 flex-1 py-2 text-[14.5px] leading-snug">{toast.text}</span>
             {toast.action && (
               <button
                 type="button"
-                className="min-h-12 shrink-0 rounded-[12px] px-3 font-semibold text-[var(--accent)]"
+                className="min-h-12 shrink-0 rounded-[8px] px-3 font-semibold text-[var(--accent)]"
                 style={{ filter: 'brightness(1.25)' }}
                 onClick={() => {
                   toast.action!.onAction();

@@ -34,7 +34,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
         role="dialog"
         aria-modal="true"
         aria-labelledby={titleId}
-        className="sheet-panel relative flex max-h-[88dvh] w-full max-w-[560px] flex-col gap-4 overflow-y-auto rounded-t-[28px] px-[max(18px,env(safe-area-inset-left))] pt-3 pb-[max(20px,env(safe-area-inset-bottom))] md:rounded-[28px] outline-none"
+        className="sheet-panel relative flex max-h-[88dvh] w-full max-w-[560px] flex-col gap-4 overflow-y-auto rounded-t-[20px] px-[max(18px,env(safe-area-inset-left))] pt-3 pb-[max(20px,env(safe-area-inset-bottom))] md:rounded-[20px] outline-none"
       >
         <div className="mx-auto h-[5px] w-[42px] shrink-0 rounded-full bg-line md:hidden" aria-hidden />
         <div className="flex items-start justify-between gap-3">
@@ -45,7 +45,7 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
             type="button"
             onClick={onClose}
             aria-label={t.common.close}
-            className="press raised-sm -mt-1 grid size-12 shrink-0 place-items-center rounded-[14px]"
+            className="press raised-sm -mt-1 grid size-12 shrink-0 place-items-center rounded-[10px]"
           >
             <X aria-hidden size={20} />
           </button>

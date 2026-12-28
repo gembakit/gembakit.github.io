@@ -102,7 +102,7 @@ export default function CapacidadTool() {
       show && warnings.length ? (
         <div className="flex flex-col gap-2">
           {warnings.map((w) => (
-            <p key={w} className="flex items-start gap-2.5 rounded-[14px] bg-bad-soft p-3 text-[14.5px]">
+            <p key={w} className="flex items-start gap-2.5 rounded-[10px] bg-bad-soft p-3 text-[14.5px]">
               <CircleAlert aria-hidden size={18} className="mt-0.5 shrink-0 text-bad" />
               <span>{w}</span>
             </p>
@@ -145,14 +145,14 @@ export default function CapacidadTool() {
     result = (
       <div className="flex flex-col gap-4">
         <div className="grid grid-cols-2 gap-3">
-          <Explained calc={ex.cpk!} className="flex min-w-0 flex-col items-start gap-1 rounded-[14px]">
+          <Explained calc={ex.cpk!} className="flex min-w-0 flex-col items-start gap-1 rounded-[10px]">
             <span className="text-[13px] font-semibold text-muted">
               <Dotted>Cpk</Dotted>
             </span>
             <span className="font-display text-[44px] leading-[0.95] font-bold tracking-[-0.03em] tabular-nums">{f.idx(r.within.cpk)}</span>
             <span className="text-[12.5px] text-muted">{d.shortTerm}</span>
           </Explained>
-          <Explained calc={ex.ppk!} className="flex min-w-0 flex-col items-start gap-1 rounded-[14px]">
+          <Explained calc={ex.ppk!} className="flex min-w-0 flex-col items-start gap-1 rounded-[10px]">
             <span className="text-[13px] font-semibold text-muted">
               <Dotted>Ppk</Dotted>
             </span>
@@ -160,7 +160,7 @@ export default function CapacidadTool() {
             <span className="text-[12.5px] text-muted">{d.longTerm}</span>
           </Explained>
         </div>
-        <p className={`flex items-start gap-2.5 rounded-[14px] p-3 ${tone}`}>
+        <p className={`flex items-start gap-2.5 rounded-[10px] p-3 ${tone}`}>
           <Icon aria-hidden size={19} className={`mt-0.5 shrink-0 ${iconTone}`} />
           <span className="flex flex-col">
             <span className="text-[15.5px] font-semibold">{v === 'good' ? d.verdictGood : v === 'marginal' ? d.verdictMarginal : d.verdictBad}</span>

@@ -129,7 +129,7 @@ function HeroButton({
   return (
     <button
       type="button"
-      className={`press inline-flex min-h-[54px] items-center justify-center gap-2 rounded-[15px] px-6 text-[16px] font-semibold ${look} ${className}`}
+      className={`press inline-flex min-h-[54px] items-center justify-center gap-2 rounded-[10px] px-6 text-[16px] font-semibold ${look} ${className}`}
       {...rest}
     >
       {Icon && <Icon aria-hidden size={20} strokeWidth={1.9} className="shrink-0" />}
@@ -141,7 +141,7 @@ function HeroButton({
 /** Tarjeta de cristal oscuro para conectar la cuenta y para «Todo listo». */
 function Panel({ children }: { children: ReactNode }) {
   return (
-    <aside className="wk-in flex w-full max-w-140 flex-col gap-5 rounded-[26px] border border-white/10 bg-surface/90 p-5 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)] backdrop-blur-xl sm:p-7 lg:max-w-none">
+    <aside className="wk-in flex w-full max-w-140 flex-col gap-5 rounded-[18px] border border-white/10 bg-surface/90 p-5 shadow-[0_30px_80px_-30px_rgb(0_0_0/0.8)] backdrop-blur-xl sm:p-7 lg:max-w-none">
       {children}
     </aside>
   );

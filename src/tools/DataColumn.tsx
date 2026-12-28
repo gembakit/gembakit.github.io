@@ -58,18 +58,18 @@ export function DataColumn({ text, onChange, label, hint }: { text: string; onCh
         spellCheck={false}
         autoComplete="off"
         rows={Math.min(10, Math.max(5, lines + 1))}
-        className="w-full resize-y rounded-[15px] border-[1.5px] border-line bg-surface px-4 py-3 font-mono text-[16px] leading-[1.55] tabular-nums outline-none placeholder:font-sans placeholder:text-muted focus:border-accent"
+        className="w-full resize-y rounded-[10px] border-[1.5px] border-line bg-surface px-4 py-3 font-mono text-[16px] leading-[1.55] tabular-nums outline-none placeholder:font-sans placeholder:text-muted focus:border-accent"
       />
       <p className="text-[13px] leading-relaxed text-muted">{hint ?? c.hint}</p>
       {parsed.invalid.slice(0, 3).map((x) => (
-        <p key={x.line} className="flex items-start gap-2 rounded-[12px] bg-bad-soft p-2.5 text-[14px]">
+        <p key={x.line} className="flex items-start gap-2 rounded-[8px] bg-bad-soft p-2.5 text-[14px]">
           <CircleAlert aria-hidden size={17} className="mt-0.5 shrink-0 text-bad" />
           <span className="min-w-0 wrap-anywhere">{c.invalid(x.line, x.raw)}</span>
         </p>
       ))}
       {parsed.invalid.length > 3 && <p className="text-[13px] text-bad">{c.moreInvalid(parsed.invalid.length - 3)}</p>}
       {parsed.ambiguous.slice(0, 1).map((x) => (
-        <p key={x.line} className="flex items-start gap-2 rounded-[12px] bg-warn-soft p-2.5 text-[14px]">
+        <p key={x.line} className="flex items-start gap-2 rounded-[8px] bg-warn-soft p-2.5 text-[14px]">
           <TriangleAlert aria-hidden size={17} className="mt-0.5 shrink-0 text-warn" />
           <span className="min-w-0 wrap-anywhere">{c.ambiguous(x.raw)}</span>
         </p>
@@ -107,7 +107,7 @@ export function TextField({ label, value, placeholder, onChange, maxLength = 40 
         autoComplete="off"
         maxLength={maxLength}
         onChange={(e) => onChange(e.target.value)}
-        className="h-12 w-full min-w-0 rounded-[15px] border-[1.5px] border-line bg-surface px-4 text-[16px] outline-none placeholder:text-muted focus:border-accent"
+        className="h-12 w-full min-w-0 rounded-[10px] border-[1.5px] border-line bg-surface px-4 text-[16px] outline-none placeholder:text-muted focus:border-accent"
       />
     </label>
   );

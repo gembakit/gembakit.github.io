@@ -23,7 +23,7 @@ export function Stat({ label, value, calc }: { label: string; value: string; cal
       <span className="font-display text-[19px] font-bold tabular-nums wrap-anywhere">{value}</span>
     </>
   );
-  const cls = 'flex min-w-0 flex-col gap-0.5 rounded-[14px] bg-surface-2 p-3';
+  const cls = 'flex min-w-0 flex-col gap-0.5 rounded-[10px] bg-surface-2 p-3';
   return calc ? (
     <Explained calc={calc} className={`${cls} w-full`}>
       {body}
@@ -38,7 +38,7 @@ export function Segmented<T extends string>({ label, value, options, onChange }:
   return (
     <div className="flex flex-col gap-1.5">
       <span className="text-[13px] font-semibold text-muted">{label}</span>
-      <div role="group" aria-label={label} className="grid gap-1 rounded-[16px] bg-surface-2 p-1" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
+      <div role="group" aria-label={label} className="grid gap-1 rounded-[10px] bg-surface-2 p-1" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
         {options.map((o) => (
           <button
             key={o.value}
@@ -46,7 +46,7 @@ export function Segmented<T extends string>({ label, value, options, onChange }:
             aria-pressed={value === o.value}
             aria-label={o.aria}
             onClick={() => onChange(o.value)}
-            className={`press min-h-11 rounded-[13px] px-2 py-1.5 text-[14.5px] leading-tight font-semibold ${value === o.value ? 'raised-sm text-accent-ink' : 'text-muted'}`}
+            className={`press min-h-11 rounded-[9px] px-2 py-1.5 text-[14.5px] leading-tight font-semibold ${value === o.value ? 'raised-sm text-accent-ink' : 'text-muted'}`}
           >
             {o.label}
           </button>
@@ -63,7 +63,7 @@ export function UnitSelect({ value, onChange, label }: { value: TimeUnit; onChan
       aria-label={label}
       value={value}
       onChange={(e) => onChange(e.target.value as TimeUnit)}
-      className="h-12 w-[80px] shrink-0 rounded-[15px] border-[1.5px] border-line bg-surface px-3 text-[16px] font-semibold text-text outline-none focus:border-accent"
+      className="h-12 w-[80px] shrink-0 rounded-[10px] border-[1.5px] border-line bg-surface px-3 text-[16px] font-semibold text-text outline-none focus:border-accent"
     >
       {TIME_UNITS.map((u) => (
         <option key={u} value={u}>
@@ -128,7 +128,7 @@ export function Tag({ children }: { children: ReactNode }) {
 export function Fold({ name, tag, summary, bad, open, onToggle, children }: { name: string; tag?: ReactNode; summary: string; bad: boolean; open: boolean; onToggle: () => void; children: ReactNode }) {
   const panelId = useId();
   return (
-    <li className="rounded-[16px] bg-surface-2">
+    <li className="rounded-[10px] bg-surface-2">
       <button
         type="button"
         aria-expanded={open}
@@ -179,7 +179,7 @@ export function StatLine({ label, value }: { label: string; value: string }) {
 export function MeasureBox({ label, unit, value, onChange, className = '' }: { label: string; unit?: string; value: string; onChange: (v: string) => void; className?: string }) {
   const invalid = value.trim() !== '' && parseDecimal(value) === null;
   return (
-    <div className={`flex h-12 min-w-0 items-center rounded-[13px] border-[1.5px] bg-surface px-3 ${invalid ? 'border-bad' : 'border-line focus-within:border-accent'} ${className}`}>
+    <div className={`flex h-12 min-w-0 items-center rounded-[9px] border-[1.5px] bg-surface px-3 ${invalid ? 'border-bad' : 'border-line focus-within:border-accent'} ${className}`}>
       <input
         type="text"
         inputMode="decimal"
@@ -197,8 +197,8 @@ export function MeasureBox({ label, unit, value, onChange, className = '' }: { l
 
 export function ExampleOption({ icon: Icon, title, hint, onPick }: { icon: LucideIcon; title: string; hint: string; onPick: () => void }) {
   return (
-    <button type="button" onClick={onPick} className="press raised grid w-full grid-cols-[40px_minmax(0,1fr)] items-center gap-3 rounded-[18px] p-3.5 text-left">
-      <span className="grid size-10 place-items-center rounded-[12px] bg-soft text-accent-ink">
+    <button type="button" onClick={onPick} className="press raised grid w-full grid-cols-[40px_minmax(0,1fr)] items-center gap-3 rounded-[12px] p-3.5 text-left">
+      <span className="grid size-10 place-items-center rounded-[8px] bg-soft text-accent-ink">
         <Icon aria-hidden size={20} />
       </span>
       <span className="flex min-w-0 flex-col gap-0.5">
@@ -221,7 +221,7 @@ export function NameInput({ value, placeholder, label, onChange }: { value: stri
       maxLength={60}
       onChange={(e) => onChange(e.target.value.replace(/\s*\n\s*/g, ' '))}
       onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()}
-      className="field-sizing-content min-h-12 w-0 min-w-0 flex-1 resize-none rounded-[12px] border-[1.5px] border-line bg-surface px-3 py-2.5 text-[16px] leading-snug font-semibold outline-none placeholder:font-normal placeholder:text-muted focus:border-accent"
+      className="field-sizing-content min-h-12 w-0 min-w-0 flex-1 resize-none rounded-[8px] border-[1.5px] border-line bg-surface px-3 py-2.5 text-[16px] leading-snug font-semibold outline-none placeholder:font-normal placeholder:text-muted focus:border-accent"
     />
   );
 }
@@ -253,7 +253,7 @@ export function PaceSelect({ value, item, label, onChange, className = '' }: { v
       aria-label={label}
       value={paceKey(value)}
       onChange={(e) => onChange(paceOf(e.target.value))}
-      className={`h-12 min-w-0 rounded-[15px] border-[1.5px] border-line bg-surface px-3 text-[16px] font-semibold text-text outline-none focus:border-accent ${className}`}
+      className={`h-12 min-w-0 rounded-[10px] border-[1.5px] border-line bg-surface px-3 text-[16px] font-semibold text-text outline-none focus:border-accent ${className}`}
     >
       {PACES.map((p) => (
         <option key={paceKey(p)} value={paceKey(p)}>
@@ -311,7 +311,7 @@ export function PaceField({
           value={value}
           aria-invalid={invalid}
           onChange={(e) => onValue(e.target.value)}
-          className={`h-12 w-24 min-w-0 shrink-0 rounded-[15px] border-[1.5px] bg-surface px-3 font-display text-[18px] font-bold tabular-nums shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)] outline-none ${invalid ? 'border-bad' : 'border-line focus:border-accent'}`}
+          className={`h-12 w-24 min-w-0 shrink-0 rounded-[10px] border-[1.5px] bg-surface px-3 font-display text-[18px] font-bold tabular-nums shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)] outline-none ${invalid ? 'border-bad' : 'border-line focus:border-accent'}`}
         />
         <PaceSelect value={pace} item={item} label={unitLabel} onChange={onPace} className="min-w-[8rem] flex-1" />
       </div>
@@ -323,7 +323,7 @@ export function PaceField({
 export function Check({ label, hint, checked, onChange, aside }: { label: string; hint?: string; checked: boolean; onChange: (on: boolean) => void; aside?: ReactNode }) {
   return (
     <div className="flex items-start gap-2">
-      <label className="grid min-h-11 min-w-0 flex-1 cursor-pointer grid-cols-[22px_minmax(0,1fr)] items-start gap-3 rounded-[12px] py-2">
+      <label className="grid min-h-11 min-w-0 flex-1 cursor-pointer grid-cols-[22px_minmax(0,1fr)] items-start gap-3 rounded-[8px] py-2">
         <input type="checkbox" className="mt-0.5 size-[18px] accent-accent" checked={checked} onChange={(e) => onChange(e.target.checked)} />
         <span className="flex min-w-0 flex-col">
           <span className="text-[15px] leading-snug font-semibold wrap-break-word">{label}</span>

@@ -155,7 +155,7 @@ function LinkButton({ href, icon: Icon, text }: { href: string; icon: typeof Ext
       href={href}
       target="_blank"
       rel="noopener noreferrer"
-      className="press raised-sm inline-flex min-h-12 items-center justify-center gap-2 rounded-[15px] px-4 text-[15px] font-semibold"
+      className="press raised-sm inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] px-4 text-[15px] font-semibold"
     >
       <Icon aria-hidden size={20} strokeWidth={1.9} />
       <span>{text}</span>

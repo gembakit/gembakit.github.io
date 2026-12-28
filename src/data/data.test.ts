@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, test } from 'vitest';
 import { GembaDB } from './db';
 import { create, listActive, restore, softDelete, update } from './repo';
 import { now } from './record';
-import { DEFAULT_SETTINGS, loadSettings, saveSetting } from './settings';
+import { adoptNewLook, DEFAULT_SETTINGS, loadSettings, saveSetting } from './settings';
 
 let database: GembaDB;
 // Proyecto mínimo para probar las reglas de los registros.
@@ -59,6 +59,24 @@ describe('ajustes', () => {
     await saveSetting('mode', 'dark', database);
     await saveSetting('favorites', ['pareto'], database);
     expect(await loadSettings(database)).toEqual({ language: 'en', theme: 'salvia', mode: 'dark', favorites: ['pareto'] });
+  });
+
+  test('el estilo nuevo sustituye una sola vez al tema de antes y respeta lo elegido a mano', async () => {
+    await saveSetting('theme', 'lino', database);
+    await saveSetting('mode', 'system', database);
+    await adoptNewLook(database);
+    expect(await loadSettings(database)).toMatchObject({ theme: 'grafito', mode: 'dark' });
+    // Si después vuelve al de antes, se queda.
+    await saveSetting('theme', 'lino', database);
+    await adoptNewLook(database);
+    expect(await loadSettings(database)).toMatchObject({ theme: 'lino', mode: 'dark' });
+  });
+
+  test('un tema y un modo elegidos a mano no cambian con el estilo nuevo', async () => {
+    await saveSetting('theme', 'salvia', database);
+    await saveSetting('mode', 'light', database);
+    await adoptNewLook(database);
+    expect(await loadSettings(database)).toMatchObject({ theme: 'salvia', mode: 'light' });
   });
 
   test('un valor guardado inválido se ignora', async () => {

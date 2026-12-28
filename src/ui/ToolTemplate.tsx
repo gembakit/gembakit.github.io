@@ -2,7 +2,7 @@ import { useCallback, useId, useState, type ReactNode } from 'react';
 import type { SheetDef } from '../sheet/types';
 import { ExportPanel } from './ExportPanel';
 import { BookOpenText, ChevronDown, ChevronLeft, FolderPlus, Save, Share, SquareFunction, TriangleAlert, Lightbulb } from 'lucide-react';
-import { useSaved } from '../projects/live';
+import { useSaved, useWorkProject } from '../projects/live';
 import { addVersion, FrozenError, latest } from '../projects/store';
 import { SaveSheet, type SavePayload } from '../projects/SaveSheet';
 import { MeasurementPanel } from '../projects/MeasurementPanel';
@@ -10,7 +10,7 @@ import { useI18n } from '../i18n';
 import { Button } from './Button';
 import { BottomAction, Card, DetailHeader, Label, Screen } from './Layout';
 import { useToast } from './Toast';
-import { navigate } from '../app/router';
+import { navigate, workProjectId } from '../app/router';
 import { introPath } from '../tools/registry';
 
 export interface Reading {
@@ -61,6 +61,7 @@ export function ToolTemplate({
   const { t, lang } = useI18n();
   const toast = useToast();
   const saved = useSaved();
+  const work = useWorkProject();
   const [showFormula, setShowFormula] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
   const closeExport = useCallback(() => setExportOpen(false), []);
@@ -101,7 +102,7 @@ export function ToolTemplate({
   } else if (hasData) {
     bottom = (
       <Button variant="primary" icon={FolderPlus} className="w-full" onClick={() => (save && toolId ? setSaveOpen(true) : toast(t.template.saveLater))}>
-        {t.template.saveToProject}
+        {work ? t.template.saveHere : t.template.saveToProject}
       </Button>
     );
   } else {
@@ -116,13 +117,13 @@ export function ToolTemplate({
     <Screen wide>
       <DetailHeader
         title={name}
-        subtitle={saved ? saved.project.name : subtitle}
-        onBack={() => navigate(saved ? projectPath : introPath(toolId))}
+        subtitle={saved ? saved.project.name : work ? work.name : subtitle}
+        onBack={() => navigate(saved ? projectPath : introPath(toolId, workProjectId()))}
         backLabel={t.common.back}
       />
       {saved && <MeasurementPanel saved={saved} />}
       {guide && guide.length > 0 && (
-        <section className="raised overflow-hidden rounded-[20px]">
+        <section className="raised overflow-hidden rounded-[14px]">
           <button
             type="button"
             aria-expanded={showGuide}
@@ -163,12 +164,12 @@ export function ToolTemplate({
               <Label>3 · {t.template.reading}</Label>
               <p className="text-[16.5px] leading-relaxed">{reading.conclusion}</p>
               {reading.warnings.map((w, i) => (
-                <p key={i} className="flex items-start gap-2.5 rounded-[14px] bg-warn-soft p-3 text-[14px] text-text">
+                <p key={i} className="flex items-start gap-2.5 rounded-[10px] bg-warn-soft p-3 text-[14px] text-text">
                   <TriangleAlert aria-hidden size={18} className="mt-0.5 shrink-0 text-warn" />
                   <span>{w}</span>
                 </p>
               ))}
-              <p className="flex items-start gap-2.5 rounded-[14px] bg-soft p-3 text-[14px] text-text">
+              <p className="flex items-start gap-2.5 rounded-[10px] bg-soft p-3 text-[14px] text-text">
                 <Lightbulb aria-hidden size={18} className="mt-0.5 shrink-0 text-accent-ink" />
                 <span>{reading.typicalError}</span>
               </p>
@@ -185,7 +186,7 @@ export function ToolTemplate({
                   {showFormula ? t.template.hideFormula : t.template.showFormula}
                 </Button>
               </div>
-              {showFormula && <div className="rounded-[14px] bg-surface-2 p-3.5 text-[14.5px]">{formula}</div>}
+              {showFormula && <div className="rounded-[10px] bg-surface-2 p-3.5 text-[14.5px]">{formula}</div>}
             </Card>
           )}
         </div>

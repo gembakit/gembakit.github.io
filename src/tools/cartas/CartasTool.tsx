@@ -125,7 +125,7 @@ export default function CartasTool() {
       warnings.length && parsed.values.length ? (
         <div className="flex flex-col gap-2">
           {warnings.map((w) => (
-            <p key={w} className="flex items-start gap-2.5 rounded-[14px] bg-bad-soft p-3 text-[14.5px]">
+            <p key={w} className="flex items-start gap-2.5 rounded-[10px] bg-bad-soft p-3 text-[14.5px]">
               <CircleAlert aria-hidden size={18} className="mt-0.5 shrink-0 text-bad" />
               <span>{w}</span>
             </p>
@@ -192,7 +192,7 @@ export default function CartasTool() {
     );
     result = (
       <div className="flex flex-col gap-4">
-        <p className={`flex items-start gap-2.5 rounded-[14px] p-3 ${n ? 'bg-warn-soft' : 'bg-ok-soft'}`}>
+        <p className={`flex items-start gap-2.5 rounded-[10px] p-3 ${n ? 'bg-warn-soft' : 'bg-ok-soft'}`}>
           {n ? <TriangleAlert aria-hidden size={19} className="mt-0.5 shrink-0 text-warn" /> : <CircleCheck aria-hidden size={19} className="mt-0.5 shrink-0 text-ok" />}
           <span className="text-[15.5px] font-semibold">{n ? d.unstable(n) : d.stable}</span>
         </p>
@@ -217,7 +217,7 @@ export default function CartasTool() {
           <div className="flex flex-col gap-2 border-t border-line pt-3">
             <SubTitle>{d.signals}</SubTitle>
             {signals.map((s) => (
-              <p key={s} className="flex items-start gap-2.5 rounded-[14px] bg-warn-soft p-3 text-[14.5px]">
+              <p key={s} className="flex items-start gap-2.5 rounded-[10px] bg-warn-soft p-3 text-[14.5px]">
                 <TriangleAlert aria-hidden size={18} className="mt-0.5 shrink-0 text-warn" />
                 <span>{s}</span>
               </p>

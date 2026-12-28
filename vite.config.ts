@@ -28,8 +28,8 @@ export default defineConfig({
         start_url: './',
         scope: './',
         display: 'standalone',
-        background_color: '#F4EEE4',
-        theme_color: '#F4EEE4',
+        background_color: '#0B0B0D',
+        theme_color: '#0B0B0D',
         icons: [
           { src: 'icons/icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icons/icon-512.png', sizes: '512x512', type: 'image/png' },
@@ -38,8 +38,8 @@ export default defineConfig({
       },
       workbox: {
         // Todo lo necesario para funcionar en modo avión. De las fuentes, solo
-        // el alfabeto latino (español e inglés).
-        globPatterns: ['**/*.{js,css,html,svg,png}', '**/*-latin-*.woff2'],
+        // el alfabeto latino (español e inglés). Las portadas de los proyectos también.
+        globPatterns: ['**/*.{js,css,html,svg,png}', '**/*-latin-*.woff2', 'covers/*.webp'],
         cleanupOutdatedCaches: true,
       },
     }),

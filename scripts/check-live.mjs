@@ -15,6 +15,9 @@ await page.setViewport({ width: 360, height: 780, deviceScaleFactor: 2, isMobile
 const results = [];
 
 await page.goto(url, { waitUntil: 'networkidle0' });
+// La primera vez sale la bienvenida: se sigue sin cuenta, como un usuario nuevo.
+await page.evaluate(() => [...document.querySelectorAll('button')].find((b) => /Seguir sin cuenta|Continue without/.test(b.textContent))?.click());
+await page.waitForSelector('main h1', { timeout: 10000 }).catch(() => {});
 results.push(['carga en línea', Boolean(await page.$('main h1'))]);
 
 const manifest = await page.evaluate(async () => {
@@ -38,6 +41,11 @@ await page.goto(url + '#/herramientas/dpmo', { waitUntil: 'domcontentloaded' });
 await page.waitForSelector('main h1', { timeout: 10000 }).catch(() => {});
 const offlineOk = await page.evaluate(() => document.querySelector('main h1')?.textContent ?? '');
 results.push([`abre sin red (título: «${offlineOk}»)`, offlineOk.length > 0]);
+// Las portadas del Inicio, también sin red.
+await page.evaluate(() => { location.hash = '#/inicio'; });
+await page.waitForSelector('.cover img', { timeout: 10000 }).catch(() => {});
+const cover = await page.evaluate(async () => { const i = document.querySelector('.cover img'); await i?.decode().catch(() => {}); return i?.naturalWidth ?? 0; });
+results.push(['portada del Inicio sin red', cover > 0]);
 await page.screenshot({ path: `${outDir}/sin-red.png` });
 
 await browser.close();

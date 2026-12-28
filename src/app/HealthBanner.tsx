@@ -37,14 +37,14 @@ export function HealthBanner() {
   if (!problem || hidden) return null;
   return (
     <div role="alert" className="mx-auto w-full max-w-160 px-[max(16px,env(safe-area-inset-left))] pt-[max(8px,env(safe-area-inset-top))]">
-      <div className="flex flex-col gap-2.5 rounded-[18px] bg-bad-soft p-3.5">
+      <div className="flex flex-col gap-2.5 rounded-[12px] bg-bad-soft p-3.5">
         <div className="flex items-start gap-2.5">
           <TriangleAlert aria-hidden size={20} className="mt-0.5 shrink-0 text-bad" />
           <div className="flex min-w-0 flex-1 flex-col gap-1">
             <p className="text-[15px] font-semibold">{t.health.title}</p>
             <p className="text-[14px] leading-relaxed">{t.health.body}</p>
           </div>
-          <button type="button" aria-label={t.health.dismiss} onClick={() => setHidden(true)} className="-mt-1 -mr-1 grid size-12 shrink-0 place-items-center rounded-[12px]">
+          <button type="button" aria-label={t.health.dismiss} onClick={() => setHidden(true)} className="-mt-1 -mr-1 grid size-12 shrink-0 place-items-center rounded-[8px]">
             <X aria-hidden size={18} />
           </button>
         </div>

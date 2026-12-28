@@ -12,33 +12,33 @@ import { useLive } from '../../projects/live';
 import { navigate } from '../router';
 
 /** Crear un proyecto (sin `id`) o editar uno: nombre, tipo, objetivo y campos de contexto. */
-export function ProjectFormScreen({ id }: { id?: string }) {
+export function ProjectFormScreen({ id, type }: { id?: string; type?: ProjectType }) {
   const { t } = useI18n();
   const project = useLive(() => (id ? getProject(id) : Promise.resolve(null)), [id]);
   if (id && project === undefined) return null;
   if (id && !project) {
     return (
       <Screen>
-        <DetailHeader title={t.projects.notFound} onBack={() => navigate('/proyectos')} backLabel={t.common.back} />
+        <DetailHeader title={t.projects.notFound} onBack={() => navigate('/inicio')} backLabel={t.common.back} />
       </Screen>
     );
   }
-  return <ProjectForm project={id ? project! : null} />;
+  return <ProjectForm project={id ? project! : null} initialType={type} />;
 }
 
-function ProjectForm({ project }: { project: Project | null }) {
+function ProjectForm({ project, initialType = 'dmaic' }: { project: Project | null; initialType?: ProjectType }) {
   const { t } = useI18n();
   const p = t.projects;
   const f = p.form;
   const toast = useToast();
   const ids = useId();
   const [name, setName] = useState(project?.name ?? '');
-  const [type, setType] = useState<ProjectType>(project?.type ?? 'dmaic');
+  const [type, setType] = useState<ProjectType>(project?.type ?? initialType);
   const [goal, setGoal] = useState(project?.goal ?? '');
   const [fields, setFields] = useState<ContextField[]>(() => project?.fields ?? defaultFields(p.fields));
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
-  const back = () => navigate(project ? `/proyectos/${project.id}` : '/proyectos');
+  const back = () => navigate(project ? `/proyectos/${project.id}` : '/inicio');
 
   const submit = async () => {
     if (!name.trim()) return setError(f.nameRequired);
@@ -80,7 +80,7 @@ function ProjectForm({ project }: { project: Project | null }) {
             value={goal}
             placeholder={f.goalPlaceholder}
             onChange={(e) => setGoal(e.target.value)}
-            className="w-full rounded-[13px] border-[1.5px] border-line bg-surface px-3 py-2.5 text-[16px] leading-snug outline-none placeholder:text-muted focus:border-accent"
+            className="w-full rounded-[9px] border-[1.5px] border-line bg-surface px-3 py-2.5 text-[16px] leading-snug outline-none placeholder:text-muted focus:border-accent"
           />
         </Field>
       </Card>
@@ -93,7 +93,7 @@ function ProjectForm({ project }: { project: Project | null }) {
           {PROJECT_TYPES.map((ty) => (
             <label
               key={ty}
-              className={`flex min-h-14 cursor-pointer items-start gap-3 rounded-[15px] p-3 ${type === ty ? 'bg-soft shadow-[inset_0_0_0_1.5px_var(--accent)]' : 'bg-surface-2'}`}
+              className={`flex min-h-14 cursor-pointer items-start gap-3 rounded-[10px] p-3 ${type === ty ? 'bg-soft shadow-[inset_0_0_0_1.5px_var(--accent)]' : 'bg-surface-2'}`}
             >
               <input type="radio" name={`${ids}t`} value={ty} checked={type === ty} onChange={() => setType(ty)} className="mt-1 size-5 shrink-0 accent-accent" />
               <span className="flex min-w-0 flex-col">

@@ -15,8 +15,23 @@ export function navigate(path: string): void {
   window.scrollTo({ top: 0 });
 }
 
+/**
+ * Proyecto dentro del que se está eligiendo o usando una herramienta. Va en la
+ * dirección (#/proyectos/<id>/necesito…, #/proyectos/<id>/usar/<herramienta>):
+ * así lo que se guarde va a ese proyecto aunque la app se cierre y se reabra.
+ */
+export function workProjectId(path = currentPath()): string | null {
+  return /^\/proyectos\/([^/]+)\/(?:necesito|usar)(?:\/|$)/.exec(path)?.[1] ?? null;
+}
+
+const inProject = (projectId: string | null) => (projectId ? `/proyectos/${projectId}` : '');
+/** «¿Qué necesitas?», fuera o dentro de un proyecto; con grupo, sus herramientas. */
+export const needsPath = (projectId: string | null = null, group?: string) => `${inProject(projectId)}/necesito${group ? `/${group}` : ''}`;
+/** La herramienta abierta, suelta o dentro de un proyecto. */
+export const toolPath = (toolId: string, projectId: string | null = null) => (projectId ? `${inProject(projectId)}/usar/${toolId}` : `/herramientas/${toolId}`);
+
 // Desde dónde se abrió la presentación de una herramienta, para que su flecha
-// vuelva allí (un proyecto, Ayuda…). Sin origen, vuelve a su grupo del Inicio.
+// vuelva allí (un proyecto, Ayuda…). Sin origen, vuelve a su grupo.
 let origin: string | null = null;
 export const introOrigin = () => origin;
 export const clearIntroOrigin = () => {

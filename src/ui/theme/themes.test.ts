@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'vitest';
-import { CHART, STATUS, THEMES, THEME_IDS, contrast, cssVariables, type Mode } from './themes';
+import { CHART, STATUS, THEMES, THEME_IDS, TINT_IDS, TINTS, contrast, cssVariables, type Mode } from './themes';
 
 const MODES: Mode[] = ['light', 'dark'];
 
@@ -42,6 +42,15 @@ describe.each(THEME_IDS.flatMap((t) => MODES.map((m) => [t, m] as const)))('tema
       expect(contrast(fg, p.surface)).toBeGreaterThanOrEqual(4.5);
     }
   });
+});
+
+test.each(TINT_IDS.flatMap((id) => MODES.map((m) => [id, m] as const)))('color del proyecto %s (%s) legible con los cinco temas (≥ 4,5)', (id, mode) => {
+  const c = TINTS[id][mode];
+  expect(contrast(c.onAccent, c.accent)).toBeGreaterThanOrEqual(4.5);
+  expect(contrast(c.accentInk, c.soft)).toBeGreaterThanOrEqual(4.5);
+  for (const th of THEME_IDS) for (const bg of [THEMES[th][mode].bg, THEMES[th][mode].surface]) expect(contrast(c.accentInk, bg), th).toBeGreaterThanOrEqual(4.5);
+  // Sobre la portada, siempre casi negra: el texto en su color y el texto oscuro encima de él.
+  expect(contrast(TINTS[id].dark.accent, '#0C0C0F')).toBeGreaterThanOrEqual(7);
 });
 
 test('las variables CSS usan nombres con guiones', () => {

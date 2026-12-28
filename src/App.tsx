@@ -4,7 +4,7 @@ import { ThemeProvider, useTheme } from './ui/theme/ThemeProvider';
 import { ToastProvider } from './ui/Toast';
 import { AppShell } from './app/AppShell';
 import { UpdatePrompt } from './app/UpdatePrompt';
-import { DEFAULT_SETTINGS, loadSettings, requestPersistentStorage, saveSetting, type Settings } from './data/settings';
+import { adoptNewLook, DEFAULT_SETTINGS, loadSettings, requestPersistentStorage, saveSetting, type Settings } from './data/settings';
 
 /** Guarda en el dispositivo cada cambio de idioma, tema o modo. */
 function PersistSettings() {
@@ -28,7 +28,8 @@ export function App({ withServiceWorker = false }: { withServiceWorker?: boolean
   const [persisted, setPersisted] = useState<boolean | null>(null);
 
   useEffect(() => {
-    loadSettings()
+    adoptNewLook()
+      .then(() => loadSettings())
       .catch(() => DEFAULT_SETTINGS)
       .then(setSettings);
     requestPersistentStorage()

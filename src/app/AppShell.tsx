@@ -1,13 +1,13 @@
-import { Suspense, useCallback, useState } from 'react';
+import { Suspense, useCallback, useEffect, useState } from 'react';
 import { useI18n } from '../i18n';
 import { Screen, DetailHeader } from '../ui/Layout';
 import { findTool } from '../tools/registry';
 import { CATEGORIES } from '../tools/types';
-import { BottomNav, SideNav } from './Nav';
+import { HomeButton } from './Nav';
 import { HealthBanner } from './HealthBanner';
 import { navigate, useRoute } from './router';
-import { ProjectsScreen } from './screens/ProjectsScreen';
-import { HomeScreen } from './screens/HomeScreen';
+import { HomeScreen, showOnHome } from './screens/HomeScreen';
+import { NeedsScreen } from './screens/NeedsScreen';
 import { GroupScreen } from './screens/GroupScreen';
 import { ToolIntroScreen } from './screens/ToolIntroScreen';
 import { HelpScreen } from './screens/HelpScreen';
@@ -23,6 +23,8 @@ import { PROJECT_TABS, type ProjectTab } from '../projects/ProjectPanels';
 import { ProjectHistoryScreen } from './screens/ProjectHistoryScreen';
 import { SavedProvider, useLive } from '../projects/live';
 import { useAutoSync } from '../projects/useAutoSync';
+import { PROJECT_TYPES } from '../projects/model';
+import { useTheme } from '../ui/theme/ThemeProvider';
 import { useDeviceSync } from '../google/useDeviceSync';
 import { getMeasurement, getProject } from '../projects/store';
 
@@ -53,7 +55,7 @@ function MeasurementRoute({ projectId, id }: { projectId: string; id: string }) 
   if (!project || !analysis || !tool || analysis.projectId !== project.id) {
     return (
       <Screen>
-        <DetailHeader title={t.measurement.notFound} onBack={() => navigate(project ? `/proyectos/${project.id}` : '/proyectos')} backLabel={t.common.back} />
+        <DetailHeader title={t.measurement.notFound} onBack={() => navigate(project ? `/proyectos/${project.id}` : '/inicio')} backLabel={t.common.back} />
       </Screen>
     );
   }
@@ -66,8 +68,20 @@ function MeasurementRoute({ projectId, id }: { projectId: string; id: string }) 
   );
 }
 
+/** Dentro de un proyecto, la app toma el color de su portada y el Inicio se queda en ella. */
+function ProjectTint({ id }: { id: string }) {
+  const { setTint } = useTheme();
+  const type = useLive(() => getProject(id), [id])?.type;
+  useEffect(() => showOnHome(id), [id]);
+  useEffect(() => {
+    if (type) setTint(type);
+  }, [type, setTint]);
+  useEffect(() => () => setTint(null), [id, setTint]);
+  return null;
+}
+
 export function AppShell({ persisted }: { persisted: boolean | null }) {
-  const [section = 'inicio', sub, kind, third] = useRoute();
+  const [section = 'inicio', sub, kind, third, fourth] = useRoute();
   useAutoSync();
   useDeviceSync();
   // La bienvenida sale la primera vez que se abre la app sin cuenta conectada, o en #/bienvenida.
@@ -83,35 +97,49 @@ export function AppShell({ persisted }: { persisted: boolean | null }) {
     );
   }
 
-  const group = section === 'inicio' ? CATEGORIES.find((c) => c === sub) : undefined;
-  const intro = group && kind ? findTool(kind) : undefined;
+  // «¿Qué necesitas?» y las herramientas existen sueltas y dentro de un proyecto (#/proyectos/<id>/…).
+  const inside = section === 'proyectos' && !!sub && (kind === 'necesito' || kind === 'usar');
+  const needs = section === 'necesito' || (inside && kind === 'necesito');
+  const groupId = section === 'necesito' ? sub : needs ? third : undefined;
+  const introId = section === 'necesito' ? kind : needs ? fourth : undefined;
+  const group = CATEGORIES.find((c) => c === groupId);
+  const intro = group && introId ? findTool(introId) : undefined;
+  const newType = PROJECT_TYPES.find((ty) => ty === kind);
   let screen;
-  if (section === 'herramientas' && sub) screen = <ToolRoute id={sub} />;
+  if (section === 'herramientas' && sub) screen = <ToolRoute key={sub} id={sub} />;
+  else if (inside && kind === 'usar' && third) screen = <ToolRoute key={`${sub}-${third}`} id={third} />;
   else if (intro) screen = <ToolIntroScreen key={intro.id} tool={intro} />;
   else if (group) screen = <GroupScreen key={group} group={group} />;
+  else if (needs) screen = <NeedsScreen />;
   else if (section === 'ayuda') screen = <HelpScreen />;
   else if (section === 'ajustes' && sub === 'datos') screen = <DataScreen />;
   else if (section === 'ajustes' && sub === 'lineas') screen = <LinesScreen />;
   else if (section === 'ajustes') screen = <SettingsScreen persisted={persisted} />;
-  else if (section !== 'proyectos') screen = <HomeScreen />;
-  else if (sub === 'nuevo') screen = <ProjectFormScreen />;
-  else if (sub && kind === 'editar') screen = <ProjectFormScreen key={sub} id={sub} />;
-  else if (sub && kind === 'historial') screen = <ProjectHistoryScreen key={sub} id={sub} />;
-  else if (sub && kind === 'm' && third) screen = <MeasurementRoute key={third} projectId={sub} id={third} />;
-  else if (sub && kind && (PROJECT_TABS as readonly string[]).includes(kind)) screen = <ProjectScreen key={`${sub}-${kind}`} id={sub} tab={kind as ProjectTab} />;
-  else if (sub) screen = <ProjectScreen key={sub} id={sub} />;
-  else screen = <ProjectsScreen />;
-  // Las herramientas son del Inicio, y los ajustes, de Ayuda.
-  const navSection = section === 'ajustes' ? 'ayuda' : section === 'proyectos' || section === 'ayuda' ? section : 'inicio';
+  else if (section !== 'proyectos' || !sub) screen = null;
+  else if (sub === 'nuevo') screen = <ProjectFormScreen key={newType} type={newType} />;
+  else if (kind === 'editar') screen = <ProjectFormScreen key={sub} id={sub} />;
+  else if (kind === 'historial') screen = <ProjectHistoryScreen key={sub} id={sub} />;
+  else if (kind === 'm' && third) screen = <MeasurementRoute key={third} projectId={sub} id={third} />;
+  else if (kind && (PROJECT_TABS as readonly string[]).includes(kind)) screen = <ProjectScreen key={`${sub}-${kind}`} id={sub} tab={kind as ProjectTab} />;
+  else screen = <ProjectScreen key={sub} id={sub} />;
 
+  if (!screen)
+    return (
+      <main>
+        <HomeScreen />
+        <div className="relative z-50">
+          <HealthBanner />
+        </div>
+      </main>
+    );
   return (
     <div className="min-h-dvh bg-bg text-text">
-      <SideNav active={navSection} />
-      <main className="pb-(--nav-h) md:pl-(--side-w)">
+      {section === 'proyectos' && sub && sub !== 'nuevo' && <ProjectTint id={sub} />}
+      <main className="pb-(--nav-h)">
         <HealthBanner />
         {screen}
       </main>
-      <BottomNav active={navSection} />
+      <HomeButton />
     </div>
   );
 }

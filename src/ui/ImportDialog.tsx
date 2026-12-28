@@ -117,7 +117,7 @@ export function ImportDialog({
   };
 
   const show = (v: string | number | undefined) => (v === undefined ? '—' : typeof v === 'number' ? formatNumber(v, lang, 4) : v);
-  const selectClass = 'h-12 w-full min-w-0 rounded-[13px] border-[1.5px] border-line bg-surface px-3 text-[15.5px] outline-none focus:border-accent';
+  const selectClass = 'h-12 w-full min-w-0 rounded-[9px] border-[1.5px] border-line bg-surface px-3 text-[15.5px] outline-none focus:border-accent';
 
   return (
     <Sheet open={open} onClose={onClose} title={m.title}>
@@ -150,7 +150,7 @@ export function ImportDialog({
               onChange={(e) => setPaste(e.target.value)}
               rows={4}
               placeholder={m.paste}
-              className="min-h-28 w-full rounded-[15px] border-[1.5px] border-line bg-surface p-3 text-[15px] outline-none placeholder:text-muted focus:border-accent"
+              className="min-h-28 w-full rounded-[10px] border-[1.5px] border-line bg-surface p-3 text-[15px] outline-none placeholder:text-muted focus:border-accent"
             />
             <Button icon={ClipboardPaste} disabled={paste.trim() === ''} onClick={() => load({ name: m.pasted, sheets: [delimitedSheet(m.pasted, paste)] })}>
               {m.readPaste}
@@ -209,7 +209,7 @@ export function ImportDialog({
                 {m.preview} · {m.found(ready.length)}
               </h3>
               {ready.length > 0 ? (
-                <div className="overflow-hidden rounded-[14px] shadow-[inset_0_0_0_1.5px_var(--line)]">
+                <div className="overflow-hidden rounded-[10px] shadow-[inset_0_0_0_1.5px_var(--line)]">
                   <table className="w-full table-fixed border-collapse text-[14px]">
                     <thead>
                       <tr className="bg-surface-2">
@@ -273,7 +273,7 @@ export function ImportDialog({
 function Problem({ tone, text }: { tone: 'warn' | 'bad'; text: string }) {
   const Icon = tone === 'bad' ? CircleAlert : TriangleAlert;
   return (
-    <p className={`flex items-start gap-2.5 rounded-[14px] p-3 text-[14px] ${tone === 'bad' ? 'bg-bad-soft' : 'bg-warn-soft'}`}>
+    <p className={`flex items-start gap-2.5 rounded-[10px] p-3 text-[14px] ${tone === 'bad' ? 'bg-bad-soft' : 'bg-warn-soft'}`}>
       <Icon aria-hidden size={18} className={`mt-0.5 shrink-0 ${tone === 'bad' ? 'text-bad' : 'text-warn'}`} />
       <span className="min-w-0">{text}</span>
     </p>

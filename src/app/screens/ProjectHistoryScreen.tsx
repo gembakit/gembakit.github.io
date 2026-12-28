@@ -51,7 +51,7 @@ export function ProjectHistoryScreen({ id }: { id: string }) {
   if (project === null) {
     return (
       <Screen>
-        <DetailHeader title={t.projects.notFound} onBack={() => navigate('/proyectos')} backLabel={t.common.back} />
+        <DetailHeader title={t.projects.notFound} onBack={() => navigate('/inicio')} backLabel={t.common.back} />
       </Screen>
     );
   }
@@ -101,7 +101,7 @@ export function ProjectHistoryScreen({ id }: { id: string }) {
       {current && (
         <section className="flex flex-col gap-2.5">
           <Label>{h.now}</Label>
-          <div className="flex flex-col gap-0.5 rounded-[18px] bg-soft p-3.5">
+          <div className="flex flex-col gap-0.5 rounded-[12px] bg-soft p-3.5">
             <span className="text-[15.5px] font-semibold">{formatDateTime(current.changedAt, lang)}</span>
             <StateLine state={current.state} />
           </div>
@@ -161,7 +161,7 @@ function VersionList({ title, empty, list, onOpen }: { title: string; empty: str
         <ul className="flex flex-col gap-2">
           {list.map((v) => (
             <li key={v.id}>
-              <button type="button" onClick={() => onOpen(v)} className="press raised grid w-full grid-cols-[minmax(0,1fr)_20px] items-center gap-3 rounded-[18px] p-3.5 text-left">
+              <button type="button" onClick={() => onOpen(v)} className="press raised grid w-full grid-cols-[minmax(0,1fr)_20px] items-center gap-3 rounded-[12px] p-3.5 text-left">
                 <span className="flex min-w-0 flex-col gap-1">
                   {v.label ? (
                     <>
@@ -246,7 +246,7 @@ function CheckpointSheet({ open, onClose, projectId }: { open: boolean; onClose:
         <fieldset className="flex flex-col gap-2">
           <legend className="mb-2 text-[15px] leading-relaxed">{h.full(MAX_CHECKPOINTS)}</legend>
           {full.map((v) => (
-            <label key={v.id} className="grid cursor-pointer grid-cols-[22px_minmax(0,1fr)] items-start gap-3 rounded-[14px] bg-surface-2 p-3 has-checked:outline-2 has-checked:outline-accent">
+            <label key={v.id} className="grid cursor-pointer grid-cols-[22px_minmax(0,1fr)] items-start gap-3 rounded-[10px] bg-surface-2 p-3 has-checked:outline-2 has-checked:outline-accent">
               <input
                 type="radio"
                 name={`${ids}pick`}
@@ -347,7 +347,7 @@ function VersionDetail({ state }: { state: ProjectState }) {
   const milestones = [...state.children.milestones].sort((a, b) => b.at - a.at);
   const phases = PHASES[project.type];
   return (
-    <div className="flex flex-col gap-3 rounded-[16px] bg-surface-2 p-4">
+    <div className="flex flex-col gap-3 rounded-[10px] bg-surface-2 p-4">
       <p className="text-[16px] font-semibold wrap-anywhere">{project.name}</p>
       {phases.length > 0 && project.phase && (
         <p className="text-[14.5px]">

@@ -2,20 +2,23 @@ import { useI18n } from '../../i18n';
 import { Button } from '../../ui/Button';
 import { BackBar, BottomAction, Screen, Title } from '../../ui/Layout';
 import type { ToolDef } from '../../tools/types';
-import { introOrigin, navigate } from '../router';
+import { introOrigin, navigate, needsPath, toolPath, workProjectId } from '../router';
 
 /** Presentación de una herramienta: qué contesta, para qué sirve, cómo responde y qué hace falta. */
 export function ToolIntroScreen({ tool }: { tool: ToolDef }) {
   const { t } = useI18n();
   const x = t.home.tools[tool.id]!;
+  const pid = workProjectId();
+  // Las acciones son del proyecto: dentro de uno, «Empezar» va directo a las suyas.
+  const start = pid && tool.id === 'acciones' ? `/proyectos/${pid}/acciones` : toolPath(tool.id, pid);
   return (
     <Screen>
-      <BackBar text={tool.text(t).name} onBack={() => navigate(introOrigin() ?? `/inicio/${tool.category}`)} backLabel={t.common.back} />
+      <BackBar text={tool.text(t).name} onBack={() => navigate(introOrigin() ?? needsPath(pid, tool.category))} backLabel={t.common.back} />
       <Title>{x.question}</Title>
       <p className="text-[17px] leading-relaxed">{x.purpose}</p>
-      <section className="flex flex-col gap-1.5 rounded-[22px] bg-soft p-4.5">
+      <section className="flex flex-col gap-2 border-l-2 border-accent py-1 pl-4.5">
         <h2 className="text-[14px] text-muted">{t.home.answerLabel}</h2>
-        <p className="font-display text-[20px] leading-snug font-bold">{x.answer}</p>
+        <p className="font-display text-[23px] leading-[1.25] font-bold text-balance">{x.answer}</p>
       </section>
       <section className="flex flex-col gap-2">
         <h2 className="font-display text-[19px] font-bold">{t.home.needsLabel}</h2>
@@ -29,7 +32,7 @@ export function ToolIntroScreen({ tool }: { tool: ToolDef }) {
         </ul>
       </section>
       <BottomAction>
-        <Button variant="primary" className="w-full" onClick={() => navigate(`/herramientas/${tool.id}`)}>
+        <Button variant="primary" className="w-full" onClick={() => navigate(start)}>
           {t.home.start}
         </Button>
       </BottomAction>

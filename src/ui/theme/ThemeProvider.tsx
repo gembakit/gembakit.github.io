@@ -1,5 +1,5 @@
-import { createContext, useCallback, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
-import { DEFAULT_THEME, THEMES, cssVariables, type Mode, type ThemeId } from './themes';
+import { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useState, type ReactNode } from 'react';
+import { DEFAULT_THEME, THEMES, cssVariables, type Mode, type ThemeId, type TintId } from './themes';
 
 export type ModeChoice = Mode | 'system';
 
@@ -10,8 +10,10 @@ interface ThemeValue {
   setModeChoice: (m: ModeChoice) => void;
   /** Modo efectivo después de resolver "system". */
   mode: Mode;
-  /** Pinta la app con otro tema (y modo) sin cambiar lo elegido (la bienvenida va en «Pizarra» oscuro); null lo quita. */
+  /** Pinta la app con otro tema (y modo) sin cambiar lo elegido (la bienvenida y el Inicio van siempre en oscuro); null lo quita. */
   setPaintAs: (t: ThemeId | null, mode?: Mode) => void;
+  /** Pone como acento el color de un tipo de proyecto mientras se está dentro de él; null lo quita. */
+  setTint: (t: TintId | null) => void;
 }
 
 const ThemeContext = createContext<ThemeValue | null>(null);
@@ -33,6 +35,7 @@ export function ThemeProvider({
   const [modeChoice, setModeChoice] = useState<ModeChoice>(initialMode);
   const [sysMode, setSysMode] = useState<Mode>(systemMode);
   const [paint, setPaint] = useState<{ theme: ThemeId; mode?: Mode } | null>(null);
+  const [tint, setTint] = useState<TintId | null>(null);
   const setPaintAs = useCallback((t: ThemeId | null, m?: Mode) => setPaint(t ? { theme: t, mode: m } : null), []);
 
   useEffect(() => {
@@ -47,17 +50,17 @@ export function ThemeProvider({
 
   const shown = paint?.theme ?? theme;
   const shownMode = paint?.mode ?? mode;
-  useEffect(() => {
+  useLayoutEffect(() => {
     const root = document.documentElement;
-    for (const [k, v] of Object.entries(cssVariables(shown, shownMode))) root.style.setProperty(k, v);
+    for (const [k, v] of Object.entries(cssVariables(shown, shownMode, tint))) root.style.setProperty(k, v);
     root.dataset.theme = shown;
     root.dataset.mode = shownMode;
     root.style.colorScheme = shownMode;
     document.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEMES[shown][shownMode].bg);
-  }, [shown, shownMode]);
+  }, [shown, shownMode, tint]);
 
   const value = useMemo(
-    () => ({ theme, setTheme, modeChoice, setModeChoice, mode, setPaintAs }),
+    () => ({ theme, setTheme, modeChoice, setModeChoice, mode, setPaintAs, setTint }),
     [theme, modeChoice, mode, setPaintAs],
   );
   return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;

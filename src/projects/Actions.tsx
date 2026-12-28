@@ -117,7 +117,7 @@ function ActionRow({ a, onOpen }: { a: Action; onOpen: () => void }) {
   const tone = a.status === 'done' ? 'text-ok' : overdue ? 'text-bad' : a.status === 'doing' ? 'text-accent-ink' : 'text-muted';
   return (
     <li>
-      <button type="button" onClick={onOpen} className="press raised grid w-full grid-cols-[28px_minmax(0,1fr)] items-start gap-3 rounded-[18px] p-3.5 text-left">
+      <button type="button" onClick={onOpen} className="press raised grid w-full grid-cols-[28px_minmax(0,1fr)] items-start gap-3 rounded-[12px] p-3.5 text-left">
         <Icon aria-hidden size={22} className={`mt-0.5 ${tone}`} />
         <span className="flex min-w-0 flex-col gap-0.5">
           <span className={`text-[15.5px] font-semibold wrap-break-word ${a.status === 'done' ? 'text-muted line-through' : ''}`}>{a.what}</span>
@@ -157,7 +157,7 @@ export function ActionsSection({ projectId }: { projectId: string }) {
         {all.length > 0 && <span className="text-[13px] text-muted">{x.counts(open.length, done.length)}</span>}
       </div>
       {(due.overdue > 0 || due.soon > 0) && (
-        <p className={`flex items-start gap-2.5 rounded-[14px] p-3 text-[14.5px] ${due.overdue ? 'bg-bad-soft' : 'bg-warn-soft'}`}>
+        <p className={`flex items-start gap-2.5 rounded-[10px] p-3 text-[14.5px] ${due.overdue ? 'bg-bad-soft' : 'bg-warn-soft'}`}>
           <TriangleAlert aria-hidden size={18} className={`mt-0.5 shrink-0 ${due.overdue ? 'text-bad' : 'text-warn'}`} />
           <span>{[due.overdue ? x.overdue(due.overdue) : null, due.soon ? x.dueSoon(due.soon) : null].filter(Boolean).join(' · ')}</span>
         </p>

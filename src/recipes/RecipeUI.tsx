@@ -42,7 +42,7 @@ export function stationText(st: RecipeStation, unitName: string, t: Messages, la
 }
 
 const inputCls =
-  'h-12 w-full rounded-[15px] border-[1.5px] border-line bg-surface px-4 text-[16px] outline-none placeholder:text-muted focus:border-accent';
+  'h-12 w-full rounded-[10px] border-[1.5px] border-line bg-surface px-4 text-[16px] outline-none placeholder:text-muted focus:border-accent';
 
 /** Ventana con la planta, la línea y el nombre: para guardar una receta o cambiarle el nombre. */
 function NamesSheet({
@@ -109,8 +109,8 @@ function NamesSheet({
         {field('plant', r.plant, r.plantPh, ids.plants, plants)}
         {field('line', r.line, r.linePh, ids.lines, lines)}
         {field('name', r.name, r.namePh, ids.names, recipes.map((x) => x.name))}
-        {exists && !ignoreId && <p className="rounded-[14px] bg-warn-soft p-3 text-[14.5px]">{r.exists}</p>}
-        {exists && ignoreId && <p className="rounded-[14px] bg-bad-soft p-3 text-[14.5px]">{r.existsError}</p>}
+        {exists && !ignoreId && <p className="rounded-[10px] bg-warn-soft p-3 text-[14.5px]">{r.exists}</p>}
+        {exists && ignoreId && <p className="rounded-[10px] bg-bad-soft p-3 text-[14.5px]">{r.existsError}</p>}
         <Button variant="primary" icon={Save} disabled={!ready || (!!exists && !!ignoreId)} onClick={() => void onSubmit(names)}>
           {exists && !ignoreId ? submit.replace : submit.save}
         </Button>
@@ -139,7 +139,7 @@ function PickSheet({ open, onClose, onPick }: { open: boolean; onClose: () => vo
                 <div key={l.line} className="flex flex-col gap-2">
                   <h4 className="text-[13px] font-semibold text-muted">{l.line}</h4>
                   {l.recipes.map((x) => (
-                    <button key={x.id} type="button" onClick={() => onPick(x)} className="press raised-sm flex min-h-14 flex-col items-start justify-center gap-0.5 rounded-[15px] px-4 py-2.5 text-left">
+                    <button key={x.id} type="button" onClick={() => onPick(x)} className="press raised-sm flex min-h-14 flex-col items-start justify-center gap-0.5 rounded-[10px] px-4 py-2.5 text-left">
                       <span className="text-[16px] font-semibold wrap-break-word">{x.name}</span>
                       <span className="text-[13px] text-muted">{r.summary(x.stations.length, x.unitName.trim() || t.tools.takt.defaultUnit)}</span>
                     </button>
@@ -209,7 +209,7 @@ export function RecipeBar({
         </Button>
       </div>
       {current && (
-        <p className="rounded-[14px] bg-soft p-3 text-[14px] leading-snug">
+        <p className="rounded-[10px] bg-soft p-3 text-[14px] leading-snug">
           <span className="block font-semibold wrap-break-word">{r.loaded(recipeLabel(current))}</span>
           <span className="block text-muted">{r.loadedHint}</span>
         </p>
@@ -278,7 +278,7 @@ export function MyLines() {
               {l.recipes.map((x) => {
                 const isOpen = open === x.id;
                 return (
-                  <div key={x.id} className="rounded-[15px] bg-surface-2">
+                  <div key={x.id} className="rounded-[10px] bg-surface-2">
                     <button
                       type="button"
                       aria-expanded={isOpen}

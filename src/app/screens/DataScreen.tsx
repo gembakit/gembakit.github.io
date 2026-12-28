@@ -191,7 +191,7 @@ export function DataScreen() {
             href={folderUrl(op.folder)}
             target="_blank"
             rel="noopener noreferrer"
-            className="press raised-sm inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-[15px] px-4 text-[15px] font-semibold"
+            className="press raised-sm inline-flex min-h-12 items-center justify-center gap-2 self-start rounded-[10px] px-4 text-[15px] font-semibold"
           >
             <ExternalLink aria-hidden size={20} strokeWidth={1.9} />
             <span>{d.openFolder}</span>
@@ -288,7 +288,7 @@ export function DataScreen() {
               <button
                 type="button"
                 onClick={() => pickDrive(item)}
-                className="press raised grid min-h-14 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-[16px] p-3.5 text-left"
+                className="press raised grid min-h-14 w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-[10px] p-3.5 text-left"
               >
                 <span className="text-[15.5px] font-semibold">{item.createdTime ? formatDateTime(Date.parse(item.createdTime), lang) : item.name}</span>
                 {item.size && <span className="text-[13.5px] text-muted tabular-nums">{formatBytes(Number(item.size), lang)}</span>}
@@ -300,7 +300,7 @@ export function DataScreen() {
 
       <Sheet open={pending !== null} onClose={closePending} title={d.confirmTitle}>
         {summary && (
-          <div className="flex flex-col gap-1 rounded-[16px] bg-surface-2 p-4">
+          <div className="flex flex-col gap-1 rounded-[10px] bg-surface-2 p-4">
             <p className="text-[16px] font-semibold">{d.copyOf(formatDateTime(summary.createdAt, lang))}</p>
             <p className="text-[15px]">{d.counts(summary.projects, summary.measurements, summary.milestones)}</p>
           </div>
@@ -311,7 +311,7 @@ export function DataScreen() {
             <p className="text-[15px] leading-relaxed">{d.confirmBody}</p>
             <ul className="flex flex-col gap-2">
               {plan.map((x) => (
-                <li key={x.id} className="flex flex-col gap-0.5 rounded-[14px] border border-line p-3">
+                <li key={x.id} className="flex flex-col gap-0.5 rounded-[10px] border border-line p-3">
                   <span className="text-[15px] font-semibold wrap-anywhere">{x.name}</span>
                   <span className={`text-[14px] leading-snug ${x.action === 'same' ? 'text-muted' : ''}`}>{d.actions[x.action]}</span>
                 </li>

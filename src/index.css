@@ -64,72 +64,53 @@ textarea::placeholder {
   opacity: 1;
 }
 
-/* Relieve: piezas separadas que flotan sobre el fondo (dirección visual aprobada). */
+/* Superficies: planas, con filo fino y sombra corta. Nada de brillos (estilo del 2026-12-28: instrumento, no juguete). */
 :root {
-  --elev: 0 1px 0 rgb(255 255 255 / 0.75) inset, 0 1px 2px rgb(50 35 20 / 0.07),
-    0 6px 12px -6px rgb(50 35 20 / 0.14), 0 20px 34px -22px rgb(50 35 20 / 0.38);
-  --elev-sm: 0 1px 0 rgb(255 255 255 / 0.7) inset, 0 1px 2px rgb(50 35 20 / 0.08),
-    0 4px 10px -5px rgb(50 35 20 / 0.18);
-  --press: 0 1px 0 rgb(255 255 255 / 0.5) inset, 0 1px 1px rgb(50 35 20 / 0.12);
+  --elev: 0 1px 2px rgb(20 16 10 / 0.05), 0 14px 28px -20px rgb(20 16 10 / 0.28);
+  --elev-sm: 0 1px 2px rgb(20 16 10 / 0.06);
 }
 :root[data-mode='dark'] {
-  --elev: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 1px 2px rgb(0 0 0 / 0.45), 0 10px 24px -10px rgb(0 0 0 / 0.7);
-  --elev-sm: 0 1px 0 rgb(255 255 255 / 0.06) inset, 0 1px 2px rgb(0 0 0 / 0.45), 0 6px 14px -8px rgb(0 0 0 / 0.6);
-  --press: 0 1px 0 rgb(255 255 255 / 0.04) inset, 0 1px 1px rgb(0 0 0 / 0.5);
+  --elev: inset 0 1px 0 rgb(255 255 255 / 0.045), 0 18px 34px -24px rgb(0 0 0 / 0.9);
+  --elev-sm: inset 0 1px 0 rgb(255 255 255 / 0.05);
 }
 
 @utility raised {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 72%, #fff), var(--surface) 60%);
+  background: var(--surface);
   border: 1px solid var(--line);
   box-shadow: var(--elev);
 }
 @utility raised-sm {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 72%, #fff), var(--surface));
+  background: color-mix(in srgb, var(--surface) 70%, var(--surface-2));
   border: 1px solid var(--line);
   box-shadow: var(--elev-sm);
-}
-:root[data-mode='dark'] .raised,
-:root[data-mode='dark'] .raised-sm {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 90%, #fff), var(--surface) 60%);
 }
 
 /* Alturas que comparten la barra inferior, el botón fijo al pie y los avisos. */
 :root {
   --nav-h: calc(80px + env(safe-area-inset-bottom));
   --cta-h: 0px;
-  --side-w: 0px;
-}
-@media (min-width: 48rem) {
-  :root {
-    --nav-h: 0px;
-    --side-w: 248px;
-  }
 }
 
 @utility btn-primary {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 84%, #fff), var(--accent));
-  box-shadow: 0 1px 0 rgb(255 255 255 / 0.3) inset, 0 -2px 0 rgb(0 0 0 / 0.12) inset,
-    0 12px 22px -12px var(--accent);
+  background: var(--accent);
+  box-shadow: 0 14px 30px -18px var(--accent);
 }
 
-/* Respuesta al toque: la pieza "se hunde" un poco. */
+/* Respuesta al toque: la pieza cede un poco y se ilumina. */
 @utility press {
-  transition: transform 0.12s ease, box-shadow 0.12s ease;
+  transition: transform 0.18s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.18s ease;
   -webkit-tap-highlight-color: transparent;
   &:active:not(:disabled) {
-    transform: translateY(1px) scale(0.995);
-    box-shadow: var(--press);
+    transform: scale(0.985);
+    filter: brightness(1.12);
   }
 }
 
 .sheet-panel {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 72%, #fff), var(--surface) 30%);
+  background: var(--surface);
   box-shadow: 0 -20px 40px -20px rgb(0 0 0 / 0.4);
   border-top: 1px solid var(--line);
   animation: sheet-up 0.26s cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-:root[data-mode='dark'] .sheet-panel {
-  background: linear-gradient(180deg, color-mix(in srgb, var(--surface) 90%, #fff), var(--surface) 30%);
 }
 @keyframes sheet-up {
   from { transform: translateY(30%); opacity: 0.6; }
@@ -143,9 +124,99 @@ textarea::placeholder {
   to { transform: none; opacity: 1; }
 }
 
-:focus-visible {
+:focus-visible:not([tabindex='-1'], .covers) {
   outline: 3px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* ── Portadas de los proyectos (Inicio) ─────────────────────────────────
+   El deslizamiento es el del propio teléfono, con parada en cada portada. El
+   fondo se mueve más despacio que el texto (profundidad) atado al dedo con
+   animaciones de desplazamiento del navegador: no pasa por JavaScript, así que
+   no puede ir con retraso. Donde no existan, la portada desliza sin ese efecto. */
+.covers {
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  touch-action: pan-x pan-y;
+}
+.covers::-webkit-scrollbar {
+  display: none;
+}
+.cover {
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+  overflow: clip;
+  view-timeline: --cover inline;
+}
+@keyframes cover-art {
+  from { transform: translate3d(-34%, 0, 0); }
+  to { transform: translate3d(34%, 0, 0); }
+}
+@keyframes cover-text {
+  0%, 12% { opacity: 0; }
+  50% { opacity: 1; }
+  88%, 100% { opacity: 0; }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .cover-art {
+      will-change: transform;
+      animation: cover-art linear both;
+      animation-timeline: --cover;
+    }
+    .cover-text {
+      animation: cover-text linear both;
+      animation-timeline: --cover;
+    }
+  }
+}
+/* Al llegar a una portada, la imagen se asienta despacio. */
+@keyframes cover-settle {
+  from { scale: 1.07; }
+  to { scale: 1; }
+}
+.cover-on {
+  animation: cover-settle 2.4s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+/* Velo que sigue al texto: sube y baja con lo que ocupa, así el nombre se lee aunque el dibujo pase por detrás. */
+.cover-veil::before {
+  content: '';
+  position: absolute;
+  inset: -72px -20px -8px;
+  z-index: -1;
+  background: linear-gradient(180deg, transparent, rgb(7 7 9 / 0.6) 84px, rgb(7 7 9 / 0.72));
+}
+@media (orientation: landscape) {
+  .cover-veil::before {
+    content: none;
+  }
+}
+:root {
+  --hero-end: #070709;
+}
+:root[data-mode='dark'] {
+  --hero-end: var(--bg);
+}
+/* Cristal oscuro sobre una portada. */
+/* Móviles bajos: todo un punto más junto, para que quepan las notas. */
+@custom-variant short (@media (max-height: 700px));
+@utility glass {
+  background: rgb(16 16 19 / 0.52);
+  border: 1px solid rgb(255 255 255 / 0.17);
+  backdrop-filter: blur(14px) saturate(1.3);
+}
+/* Notas largas: se desplazan y se funden al pie en vez de cortarse. */
+@utility fade-foot {
+  mask-image: linear-gradient(180deg, #000 calc(100% - 16px), transparent);
+}
+/* Entrada de cada pantalla: un fundido corto. Solo opacidad: con «transform» se moverían los botones fijos. */
+@keyframes screen-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.screen-in {
+  animation: screen-in 0.24s ease-out both;
 }
 
 /* Bienvenida: el logotipo se dibuja (barras que crecen, línea que se traza) y el verbo del eslogan va cambiando. */

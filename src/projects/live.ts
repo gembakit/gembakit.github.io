@@ -3,7 +3,8 @@ import { liveQuery } from 'dexie';
 import type { Analysis, Headline, Project } from '../data/db';
 import type { Messages } from '../i18n';
 import { formatNumber } from '../ui/number';
-import { latest } from './store';
+import { getProject, latest } from './store';
+import { workProjectId } from '../app/router';
 import { clearProblem, pendingCount, record, reportProblem, STUCK_MS } from '../data/health';
 
 /**
@@ -43,6 +44,12 @@ export function useLive<T>(query: () => Promise<T>, deps: readonly unknown[]): T
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
   return value;
+}
+
+/** El proyecto dentro del que se está trabajando (`workProjectId`), o null si la herramienta está suelta. */
+export function useWorkProject(): Project | null {
+  const id = workProjectId();
+  return useLive(() => (id ? getProject(id) : Promise.resolve(null)), [id]) ?? null;
 }
 
 /** Nombre del resultado principal de cada herramienta. */

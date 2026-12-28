@@ -1,7 +1,7 @@
 import { useId, useMemo, useState, type ReactNode } from 'react';
 import { BookA, BookOpenText, ChevronDown, Search, Settings, Sigma, type LucideIcon } from 'lucide-react';
 import { useI18n } from '../../i18n';
-import { BigHeader, Screen } from '../../ui/Layout';
+import { BackBar, Screen, Title } from '../../ui/Layout';
 import { GLOSSARY_CATEGORIES, normalize, searchGlossary, type GlossaryCategory } from '../../reference/glossary';
 import { guideFor } from '../../reference/guide';
 import { ToolChip } from '../../projects/ProjectPanels';
@@ -25,7 +25,7 @@ function toolFormulas(tools: unknown): { id: string; lines: string[] }[] {
 function Block({ icon: Icon, title, count, open, onToggle, children }: { icon: LucideIcon; title: string; count: string; open: boolean; onToggle: () => void; children: ReactNode }) {
   const panelId = useId();
   return (
-    <section className="raised overflow-hidden rounded-[20px]">
+    <section className="raised overflow-hidden rounded-[14px]">
       <button
         type="button"
         aria-expanded={open}
@@ -130,15 +130,20 @@ export function HelpScreen() {
 
   return (
     <Screen>
-      <BigHeader title={t.home.help.title} />
+      <BackBar text={t.nav.home} onBack={() => navigate('/inicio')} backLabel={t.common.back} />
+      <Title>{t.home.help.title}</Title>
 
-      <p className="rounded-[22px] bg-soft p-4.5 font-display text-[19px] leading-snug font-bold">{t.home.help.pitch}</p>
+      <p className="text-[17px] leading-relaxed text-muted">{t.home.help.pitch}</p>
+
+      <div className="border-t border-line">
+        <RowButton icon={Settings} title={t.settings.title} sub={t.home.help.settingsHint} onClick={() => navigate('/ajustes')} />
+      </div>
 
       <div className="flex flex-col gap-2">
         <label htmlFor={toolSearchId} className="text-[15px] font-semibold">
           {t.home.help.search}
         </label>
-        <div className="flex h-[54px] items-center gap-2.5 rounded-[15px] bg-surface-2 px-3.5 text-muted shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)]">
+        <div className="flex h-[54px] items-center gap-2.5 rounded-[10px] bg-surface-2 px-3.5 text-muted shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)]">
           <Search aria-hidden size={20} />
           <input
             id={toolSearchId}
@@ -154,8 +159,6 @@ export function HelpScreen() {
           <RowButton key={x.id} title={x.text(t).name} sub={t.home.tools[x.id]!.question} onClick={() => openIntro(introPath(x.id))} />
         ))}
       </div>
-
-      <RowButton icon={Settings} title={t.settings.title} sub={t.home.help.settingsHint} onClick={() => navigate('/ajustes')} />
 
       <Block icon={BookOpenText} title={t.reference.guide} count={t.reference.topics(guide.length)} open={openGuide} onToggle={toggleGuide}>
         {guide.map((g) => (
@@ -173,7 +176,7 @@ export function HelpScreen() {
           const tool = TOOLS.find((x) => x.id === f.id)!;
           return (
             <Fold key={f.id} title={tool.text(t).name} open={openTools.has(f.id)} onToggle={() => toggleTool(f.id)}>
-              <ul className="flex flex-col gap-1.5 rounded-[14px] bg-surface-2 p-3.5 text-[14.5px] font-semibold">
+              <ul className="flex flex-col gap-1.5 rounded-[10px] bg-surface-2 p-3.5 text-[14.5px] font-semibold">
                 {f.lines.map((l) => (
                   <li key={l}>{l}</li>
                 ))}
@@ -189,7 +192,7 @@ export function HelpScreen() {
 
       <Block icon={BookA} title={t.reference.glossary} count={t.reference.count(total)} open={openGlossary} onToggle={toggleGlossary}>
         <div className="flex flex-col gap-3 p-4">
-          <label htmlFor={searchId} className="flex h-[50px] items-center gap-2.5 rounded-[15px] bg-surface-2 px-3.5 text-muted shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)]">
+          <label htmlFor={searchId} className="flex h-[50px] items-center gap-2.5 rounded-[10px] bg-surface-2 px-3.5 text-muted shadow-[inset_0_1px_2px_rgb(0_0_0/0.08)]">
             <Search aria-hidden size={20} />
             <input
               id={searchId}
@@ -210,7 +213,7 @@ export function HelpScreen() {
                 id={categoryId}
                 value={cat}
                 onChange={(e) => setCat(e.target.value as GlossaryCategory | '')}
-                className="h-12 w-full appearance-none rounded-[15px] border-[1.5px] border-line bg-surface pr-10 pl-3.5 text-[16px] text-text outline-none focus:border-accent"
+                className="h-12 w-full appearance-none rounded-[10px] border-[1.5px] border-line bg-surface pr-10 pl-3.5 text-[16px] text-text outline-none focus:border-accent"
               >
                 <option value="">{t.reference.allCategories}</option>
                 {GLOSSARY_CATEGORIES.map((c) => (

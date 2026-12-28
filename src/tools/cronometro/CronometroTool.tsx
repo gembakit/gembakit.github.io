@@ -96,7 +96,7 @@ export default function CronometroTool() {
   const data = (
     <>
       <TextField label={d.what} value={live.name} placeholder={d.whatPh} onChange={(v) => update((l) => ({ ...l, name: v }))} />
-      <div className={`flex flex-col items-center gap-1 rounded-[18px] p-4 ${running ? 'bg-soft' : 'bg-surface-2'}`} aria-live="off">
+      <div className={`flex flex-col items-center gap-1 rounded-[12px] p-4 ${running ? 'bg-soft' : 'bg-surface-2'}`} aria-live="off">
         <span className="text-[13px] font-semibold text-muted">{running ? d.current : d.cycles(live.laps.length)}</span>
         <span className="font-display text-[48px] leading-none font-bold tabular-nums">{running ? seconds(elapsed, lang) : live.laps.length ? seconds(dur[dur.length - 1]!, lang) : seconds(0, lang)}</span>
         {running && <span className="text-[13px] text-muted">{d.cycles(live.laps.length)}</span>}

@@ -86,7 +86,7 @@ export default function CorridaTool() {
       warnings.length && parsed.values.length ? (
         <div className="flex flex-col gap-2">
           {warnings.map((w) => (
-            <p key={w} className="flex items-start gap-2.5 rounded-[14px] bg-bad-soft p-3 text-[14.5px]">
+            <p key={w} className="flex items-start gap-2.5 rounded-[10px] bg-bad-soft p-3 text-[14.5px]">
               <CircleAlert aria-hidden size={18} className="mt-0.5 shrink-0 text-bad" />
               <span>{w}</span>
             </p>
@@ -127,13 +127,13 @@ export default function CorridaTool() {
         <div className="flex flex-col gap-2 border-t border-line pt-3">
           <SubTitle>{d.signals}</SubTitle>
           {signals.length === 0 ? (
-            <p className="flex items-start gap-2.5 rounded-[14px] bg-ok-soft p-3 text-[14.5px]">
+            <p className="flex items-start gap-2.5 rounded-[10px] bg-ok-soft p-3 text-[14.5px]">
               <CircleCheck aria-hidden size={18} className="mt-0.5 shrink-0 text-ok" />
               <span>{d.noSignals}</span>
             </p>
           ) : (
             signals.map((s) => (
-              <p key={s} className="flex items-start gap-2.5 rounded-[14px] bg-warn-soft p-3 text-[14.5px]">
+              <p key={s} className="flex items-start gap-2.5 rounded-[10px] bg-warn-soft p-3 text-[14.5px]">
                 <TriangleAlert aria-hidden size={18} className="mt-0.5 shrink-0 text-warn" />
                 <span>{s}</span>
               </p>

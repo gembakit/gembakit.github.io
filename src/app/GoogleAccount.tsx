@@ -37,7 +37,7 @@ export function FolderTree({ ready = false }: { ready?: boolean }) {
   const Mark = ({ size }: { size: number }) =>
     ready ? <CircleCheck aria-hidden size={size} className="shrink-0 text-ok" /> : <Folder aria-hidden size={size} className="shrink-0 text-muted" />;
   return (
-    <div className="rounded-[14px] bg-surface-2 px-3.5 py-3 text-[14.5px]">
+    <div className="rounded-[10px] bg-surface-2 px-3.5 py-3 text-[14.5px]">
       <p className="flex items-center gap-2 font-semibold">
         {ready ? <Mark size={18} /> : <Folder aria-hidden size={18} className="shrink-0 text-accent-ink" />}
         <span className="min-w-0">{d.folderRoot}</span>
@@ -140,7 +140,7 @@ export function OpenFolderLink({ id, className = '' }: { id: string; className?:
       href={folderUrl(id)}
       target="_blank"
       rel="noopener noreferrer"
-      className={`press raised-sm inline-flex min-h-12 items-center justify-center gap-2 rounded-[15px] px-4 text-[15px] font-semibold ${className}`}
+      className={`press raised-sm inline-flex min-h-12 items-center justify-center gap-2 rounded-[10px] px-4 text-[15px] font-semibold ${className}`}
     >
       <ExternalLink aria-hidden size={20} strokeWidth={1.9} className="shrink-0" />
       <span>{t.account.openFolder}</span>

@@ -1,7 +1,7 @@
 # Estado del proyecto Gemba Kit
 
-Última actualización: 2026-12-28 (rediseño de la interfaz, paso 1; ver la
-sección 2).
+Última actualización: 2026-12-28 (rediseño de la interfaz, pasos 1 y 2; ver
+la sección 2).
 
 Este archivo es la memoria del proyecto. Quien abra una sesión nueva debe
 poder seguir trabajando solo con leerlo. Mantenlo al día al terminar cada
@@ -290,10 +290,35 @@ se añaden funciones nuevas (6b y «Proyecto modelo», en pausa).
    `#/herramientas/<id>`, la herramienta. Referencia pasa a Ayuda, con el
    buscador de herramientas y Ajustes dentro. Quitados: el catálogo, el botón
    central «Capturar» y «¿Qué herramienta uso?» (los sustituye el Inicio).
+   El dueño lo probó: le gusta más, pero lo ve «app de juguete».
+2. [x] Inicio de portadas y estilo nuevo (2026-12-28, pedido del dueño con la
+   portada del calendario 2027 de la NASA como referencia):
+   - Un solo botón abajo (`HomeButton`). `HomeScreen`: carrusel de portadas a
+     sangre con el desplazamiento nativo del navegador (`scroll-snap`) y
+     profundidad con `view-timeline` (CSS, sin JavaScript). Orden: último
+     proyecto tocado primero (`byActivity`); recuerda la portada en la que se
+     estaba. Lista de todos en `ProjectListSheet` (sustituye a la pantalla
+     Proyectos, borrada). Engranaje → Ayuda.
+   - Portadas: dibujos propios hechos con `scripts/covers.mjs` (sombreador
+     WebGL; se regeneran con `node scripts/covers.mjs`), en `public/covers`,
+     incluidos en la copia sin conexión (1,2 MB). DMAIC: muchas trayectorias
+     que se juntan en una. Kaizen: eclipse. A3 · PDCA: planeta con anillo de
+     cuatro tramos. 5S: bloques del desorden al orden. Seguimiento: el pulso
+     del proceso. Neutra para «Nuevo proyecto».
+   - Color por tipo (`TINTS` en `themes.ts`) para toda la app mientras se está
+     dentro del proyecto. Tema por defecto: grafito y oro en oscuro;
+     `adoptNewLook` cambia una sola vez a quien tenía «Lino».
+   - «Notas de resumen»: campo opcional `summary` del proyecto, se guarda
+     solo; un renglón, un punto en la portada (sin notas, el objetivo).
+   - «¿Qué necesitas?» fuera (`#/necesito/…`, `#/herramientas/<id>`) y dentro
+     del proyecto (`#/proyectos/<id>/necesito/…`, `#/proyectos/<id>/usar/<id>`).
+     El proyecto va en la dirección (`workProjectId`): al guardar dentro no se
+     pregunta; fuera, se elige de la lista o se crea uno.
+   - «Te toca» pasa del Inicio a la pantalla del proyecto.
    **Falta que el dueño lo pruebe en su Android.**
-2. [ ] Las herramientas por dentro, una a una, empezando por Pareto: un dato
+3. [ ] Las herramientas por dentro, una a una, empezando por Pareto: un dato
    por pantalla, la respuesta en una frase y «Siguiente».
-3. [ ] El proyecto como un camino de pasos, con lo hecho y lo que toca.
+4. [ ] El proyecto como un camino de pasos, con lo hecho y lo que toca.
 
 ### Interfaz más limpia (pedido del dueño el 2026-11-25)
 
@@ -946,7 +971,7 @@ Todas del 2026-11-13. No reabrirlas sin él.
 | Teléfono de pruebas | Android del dueño. Compatible con iPhone, pero no se prueba allí. |
 | Todo dentro de un proyecto | No hay bandeja "Sin proyecto". Todo lo que se guarda pertenece a un proyecto. Calcular sin guardar sí se puede sin proyecto; para guardar, la app pide el proyecto. |
 | Tipos de proyecto | DMAIC (Definir, Medir, Analizar, Mejorar, Controlar), Kaizen rápido (Preparar, Evento, Seguimiento), A3 · PDCA (Planificar, Hacer, Verificar, Actuar), Implantación 5S (Clasificar, Ordenar, Limpiar, Estandarizar, Sostener) y Seguimiento de proceso (sin fases). Más plantillas propias del usuario (nombre, fases y herramientas del catálogo; solo herramientas que existan). |
-| Navegación | Barra inferior: Inicio («¿Qué necesitas?») · Proyectos · Ayuda (con Ajustes dentro). Cambiada el 2026-12-28; antes Proyectos · Herramientas · Capturar · Referencia · Ajustes. Dentro de cada proyecto: Fases, Hoja, Acciones, Informe. |
+| Navegación | Un solo botón abajo, Inicio, con un proyecto por pantalla (portadas que se deslizan); «¿Qué necesitas?» en Inicio y dentro de cada proyecto; engranaje → Ayuda y Ajustes. Decidida el 2026-12-28 (ese mismo día, antes: Inicio · Proyectos · Ayuda). Dentro de cada proyecto: Fases, Hoja, Acciones, Informe. |
 | Ordenador | La misma app en el navegador, a dos columnas, con los mismos datos. Es un uso principal. |
 | Copia de seguridad | En archivo, en la Fase 4 (adelantada desde la 6). |
 | Convenciones de cálculo | Las de Minitab por defecto, visibles, cambiables en Ajustes y anotadas en la exportación. El dueño no tiene Minitab: los casos de referencia salen de fuentes públicas (NIST, libros de texto, documentación de Minitab) con su fuente citada. |

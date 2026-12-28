@@ -258,11 +258,6 @@ export async function rememberLast(projectId: string, context: Record<string, st
   ]);
 }
 
-/** Deja elegido el proyecto para guardar lo siguiente, sin tocar el contexto recordado. */
-export async function rememberProject(projectId: string, database: GembaDB = defaultDb): Promise<void> {
-  await database.settings.put({ key: LAST_PROJECT, value: projectId });
-}
-
 export async function lastUsed(database: GembaDB = defaultDb): Promise<{ projectId: string | null; context: (projectId: string) => Promise<Record<string, string>> }> {
   const p = await database.settings.get(LAST_PROJECT);
   return {

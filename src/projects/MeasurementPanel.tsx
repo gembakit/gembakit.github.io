@@ -31,7 +31,7 @@ export function MeasurementPanel({ saved }: { saved: SavedMeasurement }) {
   };
 
   return (
-    <section className="raised flex flex-col gap-3 rounded-[20px] p-4">
+    <section className="raised flex flex-col gap-3 rounded-[14px] p-4">
       <div className="flex items-start gap-3">
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <span className="text-[13px] font-semibold text-muted">{m.info}</span>
@@ -54,7 +54,7 @@ export function MeasurementPanel({ saved }: { saved: SavedMeasurement }) {
       )}
       {a.note && <p className="text-[14.5px] leading-relaxed wrap-anywhere">{a.note}</p>}
       {a.frozen === 1 && (
-        <p className="flex items-start gap-2.5 rounded-[14px] bg-soft p-3 text-[14px]">
+        <p className="flex items-start gap-2.5 rounded-[10px] bg-soft p-3 text-[14px]">
           <Snowflake aria-hidden size={18} className="mt-0.5 shrink-0 text-accent-ink" />
           <span>{m.frozen}</span>
         </p>
@@ -74,7 +74,7 @@ export function MeasurementPanel({ saved }: { saved: SavedMeasurement }) {
           {history && (
             <ol className="flex flex-col gap-1.5">
               {[...a.versions].reverse().map((v) => (
-                <li key={v.n} className="flex flex-wrap justify-between gap-x-3 gap-y-0.5 rounded-[12px] bg-surface-2 px-3 py-2 text-[14px]">
+                <li key={v.n} className="flex flex-wrap justify-between gap-x-3 gap-y-0.5 rounded-[8px] bg-surface-2 px-3 py-2 text-[14px]">
                   <span>{m.historyItem(v.n, formatDateTime(v.at, lang))}</span>
                   {v.headline && <span className="font-semibold tabular-nums">{formatHeadline(v.headline, t, lang)}</span>}
                 </li>

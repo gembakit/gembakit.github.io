@@ -1,5 +1,4 @@
 import { Check } from 'lucide-react';
-import { Fragment } from 'react';
 import { useI18n } from '../i18n';
 import type { ProjectType } from '../data/db';
 import { PHASES } from './model';
@@ -13,78 +12,61 @@ export function phaseStates(type: ProjectType, current: string): { id: string; s
   return phases.map((id, i) => ({ id, state: i < at ? 'done' : i === at ? 'current' : 'todo' }));
 }
 
+const LOOK: Record<State, string> = {
+  current: 'z-1 bg-(--cover) text-[#0b0b0d] shadow-[0_0_34px_-4px_var(--cover)]',
+  done: 'bg-[color-mix(in_srgb,var(--cover)_24%,rgb(12_12_15/0.62))] text-(--cover)',
+  todo: 'bg-[rgb(12_12_15/0.5)] text-white/70',
+};
+
 /**
- * Recorrido de fases (maqueta aprobada): una letra por fase marcando lo
- * completado, lo actual y lo pendiente, y debajo los nombres en una línea.
- * Con `onPick`, tocar una fase la hace la actual.
+ * Recorrido de fases sobre la portada: una casilla grande por fase (D·M·A·I·C),
+ * con lo completado (✓), lo actual (encendida) y lo pendiente, y debajo en qué
+ * fase va. Usa el color de la portada (`--cover`). Con `onPick`, tocar una fase
+ * la hace la actual.
  */
-export function PhaseTrack({ type, phase, onPick, compact = false }: { type: ProjectType; phase: string; onPick?: (id: string) => void; compact?: boolean }) {
+export function PhaseTrack({ type, phase, onPick }: { type: ProjectType; phase: string; onPick?: (id: string) => void }) {
   const { t } = useI18n();
   const p = t.projects;
   const states = phaseStates(type, phase);
   if (!states.length) return null;
   const letters = p.letters[type] ?? [];
   const names = states.map((s) => p.phases[s.id] ?? s.id);
-  const cols = { gridTemplateColumns: `repeat(${states.length}, minmax(0, 1fr))` };
-
-  if (compact) {
-    return (
-      <div className="flex flex-col gap-1.5">
-        <div aria-hidden className="grid gap-1" style={cols}>
-          {states.map((s, i) => (
-            <span
-              key={s.id}
-              className={`grid h-6.5 place-items-center rounded-[8px] font-display text-[12.5px] font-bold ${
-                s.state === 'current' ? 'btn-primary text-on-accent' : s.state === 'done' ? 'bg-soft text-accent-ink' : 'bg-surface-2 text-muted'
-              }`}
-            >
-              {letters[i]}
-            </span>
-          ))}
-        </div>
-        <span className="sr-only">{p.phaseNow(names[states.findIndex((s) => s.state === 'current')] ?? '')}</span>
-      </div>
-    );
-  }
+  const at = states.findIndex((s) => s.state === 'current');
+  const cell = 'relative grid min-w-0 flex-1 place-items-center font-display text-[24px] leading-none max-[345px]:text-[20px] font-bold backdrop-blur-md first:rounded-l-[10px] last:rounded-r-[10px]';
 
   return (
-    <div className="flex flex-col gap-2.5">
-      <div role="group" aria-label={p.phase} className="grid gap-1.5" style={cols}>
-        {states.map((s, i) => (
-          <button
-            key={s.id}
-            type="button"
-            aria-pressed={s.state === 'current'}
-            aria-label={`${names[i]}${s.state === 'done' ? ` (${p.phaseDone})` : ''}`}
-            onClick={() => onPick?.(s.id)}
-            className={`press relative grid min-h-13 place-items-center rounded-[14px] font-display text-[22px] leading-none font-bold ${
-              s.state === 'current'
-                ? 'btn-primary text-on-accent'
-                : s.state === 'done'
-                  ? 'bg-soft text-accent-ink'
-                  : 'bg-surface-2 text-muted shadow-[inset_0_1px_2px_rgb(0_0_0/0.07)]'
-            }`}
-          >
-            {letters[i]}
-            {s.state === 'done' && (
-              <span aria-hidden className="absolute -top-1.5 -right-1 grid size-5 place-items-center rounded-full bg-ok text-surface shadow-[0_0_0_2px_var(--surface)]">
-                <Check size={12} strokeWidth={3} />
-              </span>
-            )}
-          </button>
-        ))}
-      </div>
-      <p className="text-[13.5px] leading-relaxed">
-        {states.map((s, i) => (
-          <Fragment key={s.id}>
-            {i > 0 && <span className="text-muted"> · </span>}
-            <span className={s.state === 'current' ? 'font-bold text-accent-ink' : s.state === 'done' ? 'text-text' : 'text-muted'}>
-              {s.state === 'done' && '✓ '}
-              {names[i]}
+    <div className="flex shrink-0 flex-col gap-2.5 short:gap-1.5">
+      <div role={onPick ? 'group' : undefined} aria-label={onPick ? p.phase : undefined} aria-hidden={onPick ? undefined : true} className={`flex gap-px ${onPick ? 'h-16' : 'h-13 short:h-11'}`}>
+        {states.map((s, i) => {
+          const inner = (
+            <>
+              {letters[i]}
+              {s.state === 'done' && <Check aria-hidden size={12} strokeWidth={3.2} className="absolute top-1.5 right-1.5" />}
+            </>
+          );
+          return onPick ? (
+            <button
+              key={s.id}
+              type="button"
+              aria-pressed={s.state === 'current'}
+              aria-label={`${names[i]}${s.state === 'done' ? ` (${p.phaseDone})` : ''}`}
+              onClick={() => onPick(s.id)}
+              className={`press ${cell} ${LOOK[s.state]}`}
+            >
+              {inner}
+            </button>
+          ) : (
+            <span key={s.id} className={`${cell} ${LOOK[s.state]}`}>
+              {inner}
             </span>
-          </Fragment>
-        ))}
-      </p>
+          );
+        })}
+      </div>
+      {at >= 0 && (
+        <p className="text-[15px] text-white/80">
+          {p.phaseOf(at + 1, states.length)} · <strong className="font-semibold text-white">{names[at]}</strong>
+        </p>
+      )}
     </div>
   );
 }

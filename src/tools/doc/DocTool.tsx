@@ -21,7 +21,7 @@ export interface DocAnalysis {
   warnings: string[];
 }
 
-const inputCls = 'w-full min-w-0 rounded-[14px] border-[1.5px] border-line bg-surface px-3.5 text-[16px] outline-none placeholder:text-muted focus:border-accent';
+const inputCls = 'w-full min-w-0 rounded-[10px] border-[1.5px] border-line bg-surface px-3.5 text-[16px] outline-none placeholder:text-muted focus:border-accent';
 
 /** Un campo de texto corto, largo o de fecha. */
 function FieldInput({ kind, label, value, placeholder, onChange, aria }: { kind: DocField['kind'] | 'select'; label: string; value: string; placeholder?: string; onChange: (v: string) => void; aria?: string }) {
@@ -86,7 +86,7 @@ export function DocPreview({ schema, texts, data }: { schema: DocSchema; texts: 
           <h3 className="font-display text-[16.5px] font-bold">{s.title}</h3>
           <dl className="flex flex-col gap-1.5">
             {s.rows.map((r, i) => (
-              <div key={`${r.label}${i}`} className="rounded-[12px] bg-surface-2 px-3 py-2">
+              <div key={`${r.label}${i}`} className="rounded-[8px] bg-surface-2 px-3 py-2">
                 <dt className="text-[12.5px] font-semibold text-muted">{r.label}</dt>
                 <dd className="text-[15px] leading-snug whitespace-pre-wrap wrap-break-word">{r.value}</dd>
               </div>
@@ -187,7 +187,7 @@ export function DocTool({
                       {rows.map((row, i) => {
                         const name = L.item(i + 1);
                         return (
-                          <li key={i} className="flex flex-col gap-2.5 rounded-[16px] bg-surface-2 p-3">
+                          <li key={i} className="flex flex-col gap-2.5 rounded-[10px] bg-surface-2 p-3">
                             <div className="flex items-center justify-between gap-2">
                               <span className="text-[14px] font-bold text-accent-ink">{name}</span>
                               <IconButton icon={Trash2} label={t.common.removeItem(name)} onClick={() => removeRow(sec.list!.key, i, name)} />

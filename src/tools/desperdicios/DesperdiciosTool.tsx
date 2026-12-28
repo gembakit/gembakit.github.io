@@ -15,8 +15,8 @@ import { TextField } from '../DataColumn';
 import { byType, findingsOf, MAX_PHOTOS, readWasteSaved, SEVERITIES, WASTES, wasteExample, wasteReading, wasteSheet, type Finding, type WasteSaved } from './model';
 
 const blank = (): Finding => ({ type: 'transport', where: '', what: '', idea: '', severity: 'medium', photos: [] });
-const areaCls = 'w-full min-w-0 rounded-[14px] border-[1.5px] border-line bg-surface px-3.5 py-2.5 text-[16px] leading-snug outline-none placeholder:text-muted focus:border-accent field-sizing-content min-h-[76px] resize-none';
-const selCls = 'h-12 w-full rounded-[14px] border-[1.5px] border-line bg-surface px-3 text-[16px] font-semibold outline-none focus:border-accent';
+const areaCls = 'w-full min-w-0 rounded-[10px] border-[1.5px] border-line bg-surface px-3.5 py-2.5 text-[16px] leading-snug outline-none placeholder:text-muted focus:border-accent field-sizing-content min-h-[76px] resize-none';
+const selCls = 'h-12 w-full rounded-[10px] border-[1.5px] border-line bg-surface px-3 text-[16px] font-semibold outline-none focus:border-accent';
 
 function FindingEditor({ f, n, onChange, onRemove }: { f: Finding; n: number; onChange: (f: Finding) => void; onRemove: () => void }) {
   const { t } = useI18n();
@@ -79,7 +79,7 @@ function FindingEditor({ f, n, onChange, onRemove }: { f: Finding; n: number; on
           <div className="grid grid-cols-3 gap-2">
             {f.photos.map((p, i) => (
               <div key={i} className="relative">
-                <img src={p} alt={d.photoAlt(n, i + 1)} className="aspect-square w-full rounded-[12px] object-cover" />
+                <img src={p} alt={d.photoAlt(n, i + 1)} className="aspect-square w-full rounded-[8px] object-cover" />
                 <button
                   type="button"
                   aria-label={d.removePhoto(i + 1)}
@@ -189,7 +189,7 @@ export default function DesperdiciosTool() {
     const items = (
       <ol className="flex flex-col gap-2">
         {list.map((f, i) => (
-          <li key={i} className="flex flex-col gap-1.5 rounded-[14px] bg-surface-2 p-3">
+          <li key={i} className="flex flex-col gap-1.5 rounded-[10px] bg-surface-2 p-3">
             <span className="flex flex-wrap items-center gap-2 text-[14.5px] font-semibold">
               {i + 1}. {d.types[f.type]} <Tag>{d.severities[f.severity]}</Tag>
             </span>

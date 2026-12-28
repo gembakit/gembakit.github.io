@@ -66,7 +66,7 @@ export default function Auditoria5sTool() {
               onToggle={() => setOpen(open === si ? null : si)}
             >
               {d.questions[si]!.map((q, qi) => (
-                <div key={qi} className="flex flex-col gap-2 rounded-[14px] bg-surface-2 p-3">
+                <div key={qi} className="flex flex-col gap-2 rounded-[10px] bg-surface-2 p-3">
                   <p className="text-[15px] leading-snug">
                     <strong>{qi + 1}.</strong> {q}
                   </p>
@@ -81,7 +81,7 @@ export default function Auditoria5sTool() {
                           aria-checked={on}
                           aria-label={d.scoreLabel(String(v))}
                           onClick={() => setScore(si, qi, v)}
-                          className={`press grid h-12 place-items-center rounded-[12px] font-display text-[18px] font-bold ${on ? 'btn-primary text-on-accent' : 'raised-sm'}`}
+                          className={`press grid h-12 place-items-center rounded-[8px] font-display text-[18px] font-bold ${on ? 'btn-primary text-on-accent' : 'raised-sm'}`}
                         >
                           {v}
                         </button>
@@ -94,7 +94,7 @@ export default function Auditoria5sTool() {
                     placeholder={d.notePh}
                     aria-label={d.noteLabel(name, qi + 1)}
                     onChange={(e) => setNote(si, qi, e.target.value)}
-                    className="h-11 w-full rounded-[12px] border-[1.5px] border-line bg-surface px-3 text-[15px] outline-none placeholder:text-muted focus:border-accent"
+                    className="h-11 w-full rounded-[8px] border-[1.5px] border-line bg-surface px-3 text-[15px] outline-none placeholder:text-muted focus:border-accent"
                   />
                 </div>
               ))}
@@ -131,7 +131,7 @@ export default function Auditoria5sTool() {
             {d.ofMax(r.points, r.max)} · {d.answered(r.answered, 20)}
           </span>
         </div>
-        <p className={`flex items-center gap-2.5 rounded-[14px] p-3 ${good ? 'bg-ok-soft' : 'bg-warn-soft'}`}>
+        <p className={`flex items-center gap-2.5 rounded-[10px] p-3 ${good ? 'bg-ok-soft' : 'bg-warn-soft'}`}>
           {good ? <CircleCheck aria-hidden size={19} className="shrink-0 text-ok" /> : <TriangleAlert aria-hidden size={19} className="shrink-0 text-warn" />}
           <span className="text-[15.5px] font-semibold">{d.levels[r.level]}</span>
         </p>

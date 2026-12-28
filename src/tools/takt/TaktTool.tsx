@@ -396,7 +396,7 @@ export default function TaktTool() {
           {state.deductions.length > 0 && (
             <ol className="flex flex-col gap-2">
               {state.deductions.map((row, i) => (
-                <li key={row.id} className="flex flex-col gap-2 rounded-[16px] bg-surface-2 p-2.5">
+                <li key={row.id} className="flex flex-col gap-2 rounded-[10px] bg-surface-2 p-2.5">
                   <div className="flex items-start gap-2">
                     <NameInput value={row.name} placeholder={d.deductionName(i + 1)} label={d.deductionNameLabel(i + 1)} onChange={(v) => updateDed(row.id, { name: v })} />
                     <IconButton
@@ -423,7 +423,7 @@ export default function TaktTool() {
             <Hint>{d.shiftsHint}</Hint>
           </div>
           {subtraction && (
-            <p className="rounded-[14px] bg-soft p-3 text-[15px] leading-relaxed font-semibold tabular-nums wrap-anywhere">
+            <p className="rounded-[10px] bg-soft p-3 text-[15px] leading-relaxed font-semibold tabular-nums wrap-anywhere">
               <span className="block text-[13px] font-semibold text-muted">{d.availableStat}</span>
               {subtraction}
             </p>
@@ -448,7 +448,7 @@ export default function TaktTool() {
                 autoComplete="off"
                 maxLength={30}
                 onChange={(e) => set({ unitName: e.target.value })}
-                className="h-12 rounded-[15px] border-[1.5px] border-line bg-surface px-4 text-[16px] outline-none placeholder:text-muted focus:border-accent"
+                className="h-12 rounded-[10px] border-[1.5px] border-line bg-surface px-4 text-[16px] outline-none placeholder:text-muted focus:border-accent"
               />
             </label>
             <Hint>{d.unitNameHint}</Hint>
@@ -523,7 +523,7 @@ export default function TaktTool() {
                           autoComplete="off"
                           maxLength={30}
                           onChange={(e) => updateSt(row.id, (x) => ({ ...x, item: e.target.value }))}
-                          className="h-12 rounded-[15px] border-[1.5px] border-line bg-surface px-4 text-[16px] outline-none placeholder:text-muted focus:border-accent"
+                          className="h-12 rounded-[10px] border-[1.5px] border-line bg-surface px-4 text-[16px] outline-none placeholder:text-muted focus:border-accent"
                         />
                       </label>
                       {item && (
@@ -565,7 +565,7 @@ export default function TaktTool() {
                       <Hint>{d.actualHint}</Hint>
                     </div>
                     {stats && stats.n >= 2 && (
-                      <div className="flex flex-col gap-2 rounded-[12px] bg-surface p-3">
+                      <div className="flex flex-col gap-2 rounded-[8px] bg-surface p-3">
                         <dl className="grid grid-cols-2 gap-x-3 gap-y-1.5 text-[14px]">
                           <StatLine label={d.stat.mean} value={shown(stats.mean)} />
                           <StatLine label={d.stat.repeatable[row.measure]!} value={shown(stats.repeatable!)} />
@@ -616,7 +616,7 @@ export default function TaktTool() {
     result = problems.length ? (
       <div className="flex flex-col gap-2">
         {problems.map((w) => (
-          <p key={w} className="flex items-start gap-2.5 rounded-[14px] bg-bad-soft p-3 text-[14.5px]">
+          <p key={w} className="flex items-start gap-2.5 rounded-[10px] bg-bad-soft p-3 text-[14.5px]">
             <CircleAlert aria-hidden size={18} className="mt-0.5 shrink-0 text-bad" />
             <span>{w}</span>
           </p>
@@ -637,7 +637,7 @@ export default function TaktTool() {
     const pos = (cycle: number) => `${Math.min(100, (shownValue(cycle) / scale) * 100)}%`;
     result = (
       <div className="flex flex-col gap-4">
-        <Explained calc={ex.takt!} className="flex flex-col items-start gap-1 self-start rounded-[14px]">
+        <Explained calc={ex.takt!} className="flex flex-col items-start gap-1 self-start rounded-[10px]">
           <span className="text-[13px] font-semibold text-muted">
             <Dotted>{isTime ? d.taktTitle : d.rateTitle}</Dotted>
           </span>
@@ -722,13 +722,13 @@ export default function TaktTool() {
               <Hint>{d.oeeHint}</Hint>
             </div>
             {oeeProblems.map((w) => (
-              <p key={w} className="flex items-start gap-2.5 rounded-[14px] bg-warn-soft p-3 text-[14px]">
+              <p key={w} className="flex items-start gap-2.5 rounded-[10px] bg-warn-soft p-3 text-[14px]">
                 <TriangleAlert aria-hidden size={18} className="mt-0.5 shrink-0 text-warn" />
                 <span>{w}</span>
               </p>
             ))}
             {r.oee && (
-              <div className={`grid grid-cols-2 gap-2 rounded-[16px] p-2 ${r.oee.meets ? 'bg-ok-soft' : 'bg-warn-soft'}`}>
+              <div className={`grid grid-cols-2 gap-2 rounded-[10px] p-2 ${r.oee.meets ? 'bg-ok-soft' : 'bg-warn-soft'}`}>
                 <Stat label={d.expected} value={f.units(r.oee.expected)} calc={ex.expected} />
                 <Stat label={d.minOee} value={f.pct(r.oee.minOee)} calc={ex.minOee} />
                 <div className="col-span-2">

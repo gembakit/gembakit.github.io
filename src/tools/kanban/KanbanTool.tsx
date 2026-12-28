@@ -36,7 +36,7 @@ function Segmented<T extends string>({ label, options, value, onChange }: { labe
   return (
     <div className="flex flex-col gap-1.5">
       <span className="text-[13px] font-semibold text-muted">{label}</span>
-      <div role="group" aria-label={label} className="grid gap-1 rounded-[16px] bg-surface-2 p-1" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
+      <div role="group" aria-label={label} className="grid gap-1 rounded-[10px] bg-surface-2 p-1" style={{ gridTemplateColumns: `repeat(${options.length}, minmax(0, 1fr))` }}>
         {options.map((o) => (
           <button
             key={o.id}
@@ -44,7 +44,7 @@ function Segmented<T extends string>({ label, options, value, onChange }: { labe
             aria-pressed={value === o.id}
             aria-label={o.aria}
             onClick={() => onChange(o.id)}
-            className={`press min-h-11 rounded-[13px] px-2 py-1.5 text-center text-[14.5px] leading-tight font-semibold ${value === o.id ? 'raised-sm text-accent-ink' : 'text-muted'}`}
+            className={`press min-h-11 rounded-[9px] px-2 py-1.5 text-center text-[14.5px] leading-tight font-semibold ${value === o.id ? 'raised-sm text-accent-ink' : 'text-muted'}`}
           >
             {o.text}
           </button>
@@ -61,7 +61,7 @@ function Stat({ label, value, calc }: { label: string; value: string; calc: Deri
       <span className="font-display text-[19px] font-bold tabular-nums wrap-anywhere">{value}</span>
     </>
   );
-  const cls = 'flex min-w-0 flex-col gap-0.5 rounded-[14px] bg-surface-2 p-3';
+  const cls = 'flex min-w-0 flex-col gap-0.5 rounded-[10px] bg-surface-2 p-3';
   return calc ? <Explained calc={calc} className={`${cls} w-full`}>{body}</Explained> : <div className={cls}>{body}</div>;
 }
 
@@ -147,7 +147,7 @@ export default function KanbanTool() {
       out && warnings.length > 0 ? (
         <div className="flex flex-col gap-2">
           {warnings.map((w) => (
-            <p key={w} className="flex items-start gap-2.5 rounded-[14px] bg-bad-soft p-3 text-[14.5px]">
+            <p key={w} className="flex items-start gap-2.5 rounded-[10px] bg-bad-soft p-3 text-[14.5px]">
               <CircleAlert aria-hidden size={18} className="mt-0.5 shrink-0 text-bad" />
               <span>{w}</span>
             </p>
@@ -160,7 +160,7 @@ export default function KanbanTool() {
     const ex = kanbanExplain(s, r, t, lang);
     result = (
       <div className="flex flex-col gap-4">
-        <Explained calc={ex.cards!} className="flex flex-col items-start gap-1 self-start rounded-[14px]">
+        <Explained calc={ex.cards!} className="flex flex-col items-start gap-1 self-start rounded-[10px]">
           <span className="text-[13px] font-semibold text-muted">
             <Dotted>{d.cardsLabel}</Dotted>
           </span>

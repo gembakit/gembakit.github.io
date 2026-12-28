@@ -2,17 +2,29 @@ import { beforeEach, expect, test } from 'vitest';
 import { act, render, screen, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from './App';
+import { createProject, deleteProject, listMeasurements } from './projects/store';
 
 beforeEach(() => {
   window.location.hash = '';
 });
 
-test('arranca en Inicio: cinco opciones, barra de tres botones y, sin proyectos, sin «Te toca»', async () => {
+test('arranca en Inicio: sin proyectos, la portada para crear el primero, un solo botón abajo, el engranaje y «¿Qué necesitas?»', async () => {
+  const user = userEvent.setup();
   render(<App />);
+  expect(await screen.findByRole('heading', { level: 2, name: /^(Tu primer proyecto|Your first project)$/ })).toBeInTheDocument();
+  expect(within(screen.getByRole('navigation')).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['#/inicio']);
+  await user.click(screen.getByRole('button', { name: /^(Ayuda y ajustes|Help and settings)$/ }));
+  expect(await screen.findByRole('heading', { level: 1, name: /^(Ayuda|Help)$/ })).toBeInTheDocument();
+  await user.click(screen.getByRole('button', { name: /^(Volver|Back)$/ }));
+  await user.click(await screen.findByRole('button', { name: /^(¿Qué necesitas\?|What do you need\?)$/ }));
   expect(await screen.findByRole('heading', { level: 1, name: /^(¿Qué necesitas\?|What do you need\?)$/ })).toBeInTheDocument();
-  expect(within(screen.getByRole('main')).getAllByRole('button')).toHaveLength(5);
-  expect(within(screen.getAllByRole('navigation').at(-1)!).getAllByRole('link').map((a) => a.getAttribute('href'))).toEqual(['#/inicio', '#/proyectos', '#/ayuda']);
-  expect(screen.queryByText(/^(Te toca|Your next step)/)).toBeNull();
+  expect(within(screen.getByRole('main')).getAllByRole('listitem')).toHaveLength(5);
+  // Tocar un tipo en la portada abre el formulario con ese tipo puesto.
+  await act(async () => {
+    window.location.hash = '#/inicio';
+  });
+  await user.click(await screen.findByRole('button', { name: /^(Kaizen rápido|Quick Kaizen)$/ }));
+  expect(await screen.findByRole('radio', { name: /^(Kaizen rápido|Quick Kaizen)/ })).toBeChecked();
 });
 
 test('Ayuda: buscar por el nombre técnico lleva a la presentación, y su flecha vuelve a Ayuda', async () => {
@@ -286,14 +298,15 @@ test('proyecto: crearlo, guardar una medición de DPMO, abrirla, guardar la vers
   expect(await screen.findByRole('heading', { level: 1, name: 'Rechazo línea 3' })).toBeInTheDocument();
   expect(screen.getByText(/Todavía no hay mediciones|No measurements yet/)).toBeInTheDocument();
 
-  // Guardar desde DPMO: el proyecto (el único) ya viene elegido.
+  // Guardar desde DPMO suelto: primero pregunta en qué proyecto, con la lista y la opción de crear uno.
   window.location.hash = '#/herramientas/dpmo';
   await user.click(await screen.findByRole('button', { name: /Cargar ejemplo|Load example/ }));
   await user.click(screen.getByRole('button', { name: /Guardar en un proyecto|Save to a project/ }));
   const dialog = await screen.findByRole('dialog');
-  await within(dialog).findByRole('option', { name: 'Rechazo línea 3', selected: true });
-  await user.type(within(dialog).getByRole('textbox', { name: /^(Equipo|Crew)$/ }), 'Day shift 1');
-  await user.click(within(dialog).getByRole('button', { name: /^(Guardar|Save)$/ }));
+  expect(within(dialog).getByRole('button', { name: /^(Crear un proyecto nuevo|Create a new project)$/ })).toBeInTheDocument();
+  await user.click(await within(dialog).findByRole('button', { name: /^Rechazo línea 3/ }));
+  await user.type(within(await screen.findByRole('dialog')).getByRole('textbox', { name: /^(Equipo|Crew)$/ }), 'Day shift 1');
+  await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: /^(Guardar|Save)$/ }));
   expect(await screen.findByText(/Guardado en «Rechazo línea 3»|Saved to “Rechazo línea 3”/)).toBeInTheDocument();
 
   // En el proyecto aparece con su resultado y su contexto.
@@ -472,7 +485,7 @@ test('Espina de pescado: el ejemplo dibuja las seis espinas y agrupa las causas'
   expect(screen.getByText(/^(9 causas en 6 categorías|9 causes in 6 categories)/)).toBeInTheDocument();
 });
 
-test('Acciones: se añaden en el proyecto y la lista de proyectos avisa de las vencidas', async () => {
+test('Acciones: se añaden en el proyecto y la app avisa de las vencidas', async () => {
   const user = userEvent.setup();
   window.location.hash = '#/proyectos/nuevo';
   render(<App />);
@@ -493,23 +506,69 @@ test('Acciones: se añaden en el proyecto y la lista de proyectos avisa de las v
   await user.click(within(dialog).getByRole('button', { name: /^(Guardar|Save)$/ }));
   await screen.findByText(/^Comprar guías$/);
   expect((await screen.findAllByText(/^(1 vencida|1 overdue)$/)).length).toBeGreaterThan(0);
-  await act(async () => {
-    window.location.hash = '#/proyectos';
-  });
-  await screen.findByRole('heading', { level: 1, name: /^(Proyectos|Projects)$/ });
-  expect((await screen.findAllByText(/^(1 vencida|1 overdue)$/)).length).toBeGreaterThan(0);
-  // En Inicio, «Te toca» pone primero la acción vencida y lleva a las acciones del proyecto.
+  // «Te toca», dentro del proyecto, pone primero la acción vencida y lleva a la pestaña Acciones.
+  await user.click(screen.getByRole('tab', { name: /^(Fases|Phases)$/ }));
+  await user.click(await screen.findByRole('button', { name: /^(Te toca|Your next step)\s*(Revisar 1 acción vencida|Review 1 overdue action)/ }));
+  expect(screen.getByRole('tab', { name: /^(Acciones|Actions)$/, selected: true })).toBeInTheDocument();
+  // En Inicio, la lista de todos los proyectos también avisa.
+  await createProject({ name: 'Otro proyecto', type: 'a3', goal: '', fields: [] });
   await act(async () => {
     window.location.hash = '#/inicio';
   });
-  await user.click(await screen.findByRole('button', { name: /^(Te toca|Your next step) · .*(Revisar 1 acción vencida|Review 1 overdue action)/ }));
-  expect(await screen.findByRole('tab', { name: /^(Acciones|Actions)$/, selected: true })).toBeInTheDocument();
+  await user.click(await screen.findByRole('button', { name: /^(Todos los proyectos|All projects)$/ }));
+  const all = await screen.findByRole('dialog');
+  expect(await within(all).findByText(/^(1 vencida|1 overdue)$/)).toBeInTheDocument();
+  expect(within(all).getByRole('button', { name: /^Otro proyecto/ })).toBeInTheDocument();
+});
+
+test('Portada: las notas de resumen se escriben en el proyecto, se guardan solas y salen en Inicio', async () => {
+  const user = userEvent.setup();
+  const project = await createProject({ name: 'Portada con notas', type: 'dmaic', goal: 'Meta de prueba', fields: [] });
+  render(<App />);
+  const cover = await screen.findByRole('listitem', { name: 'Portada con notas' });
+  // Sin notas, se ve el objetivo.
+  expect(within(cover).getByText('Meta de prueba')).toBeInTheDocument();
+  await user.click(within(cover).getByRole('button', { name: /^(Abrir proyecto|Open project)$/ }));
+  await user.type(await screen.findByRole('textbox', { name: /^(Notas de resumen|Summary notes)$/ }), 'Rechazo: 8 %{enter}- Meta: 4 %');
+  await user.click(screen.getByRole('button', { name: /^(Volver|Back)$/ }));
+  const after = await screen.findByRole('listitem', { name: 'Portada con notas' });
+  expect(await within(after).findByText('Rechazo: 8 %')).toBeInTheDocument();
+  expect(within(after).getByText('Meta: 4 %')).toBeInTheDocument();
+  expect(within(after).queryByText('Meta de prueba')).toBeNull();
+  await deleteProject(project.id);
+});
+
+test('«¿Qué necesitas?» dentro de un proyecto: lo que se guarda va a ese proyecto sin preguntar', async () => {
+  const user = userEvent.setup();
+  const project = await createProject({ name: 'Proyecto de destino', type: 'dmaic', goal: '', fields: [] });
+  await createProject({ name: 'Otro más reciente', type: 'kaizen', goal: '', fields: [] });
+  window.location.hash = `#/proyectos/${project.id}`;
+  render(<App />);
+  await user.click(await screen.findByRole('button', { name: /^(¿Qué necesitas\?|What do you need\?)$/ }));
+  await user.click(await screen.findByRole('button', { name: /^(Saber cómo vamos|See how we are doing)/ }));
+  await user.click(await screen.findByRole('button', { name: /(DPMO y nivel sigma|DPMO and sigma level)$/ }));
+  await user.click(await screen.findByRole('button', { name: /^(Empezar|Start)$/ }));
+  await user.click(await screen.findByRole('button', { name: /Cargar ejemplo|Load example/ }));
+  await user.click(await screen.findByRole('button', { name: /^(Guardar en el proyecto|Save to the project)$/ }));
+  const dialog = await screen.findByRole('dialog');
+  expect(await within(dialog).findByText('Proyecto de destino')).toBeInTheDocument();
+  expect(within(dialog).queryByRole('button', { name: /^(Cambiar|Change)$/ })).toBeNull();
+  await user.click(within(dialog).getByRole('button', { name: /^(Guardar|Save)$/ }));
+  expect(await screen.findByText(/(Guardado en «|Saved to “)Proyecto de destino/)).toBeInTheDocument();
+  expect((await listMeasurements(project.id)).map((m) => m.toolId)).toEqual(['dpmo']);
+  // La flecha vuelve por el mismo camino, sin salir del proyecto.
+  await user.click(screen.getByRole('button', { name: /^(Volver|Back)$/ }));
+  await user.click(await screen.findByRole('button', { name: /^(Volver|Back)$/ }));
+  await user.click(await screen.findByRole('button', { name: /^(Volver|Back)$/ }));
+  await user.click(await screen.findByRole('button', { name: /^(Volver|Back)$/ }));
+  expect(await screen.findByRole('heading', { level: 1, name: 'Proyecto de destino' })).toBeInTheDocument();
 });
 
 test('De Inicio al cronómetro: grupo, presentación, «Empezar», y la flecha vuelve a la presentación', async () => {
   const user = userEvent.setup();
   localStorage.removeItem('gk.crono');
   render(<App />);
+  await user.click(await screen.findByRole('button', { name: /^(¿Qué necesitas\?|What do you need\?)$/ }));
   await user.click(await screen.findByRole('button', { name: /^(Tomar datos en planta|Collect data on the floor)/ }));
   for (const name of [/Cronómetro de ciclos|Cycle stopwatch/, /Hoja de conteo|Tally sheet/, /Recorrido de desperdicios|Waste walk/, /Auditoría 5S|5S audit/]) expect(await screen.findByRole('button', { name })).toBeInTheDocument();
   await user.click(screen.getByRole('button', { name: /Cronómetro de ciclos|Cycle stopwatch/ }));

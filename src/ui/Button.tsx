@@ -20,7 +20,7 @@ export function Button({ variant = 'secondary', icon: Icon, children, className 
   return (
     <button
       type={type}
-      className={`press inline-flex items-center justify-center gap-2 rounded-[15px] px-4 font-semibold disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant]} ${className}`}
+      className={`press inline-flex items-center justify-center gap-2 rounded-[10px] px-4 font-semibold disabled:cursor-not-allowed disabled:opacity-50 ${VARIANTS[variant]} ${className}`}
       {...rest}
     >
       {Icon && <Icon aria-hidden size={20} strokeWidth={1.9} className="shrink-0" />}
@@ -41,7 +41,7 @@ export function IconButton({ icon: Icon, label, className = '', type = 'button',
       type={type}
       aria-label={label}
       title={label}
-      className={`press raised-sm grid size-12 shrink-0 place-items-center rounded-[14px] text-text disabled:cursor-not-allowed disabled:opacity-40 ${className}`}
+      className={`press raised-sm grid size-12 shrink-0 place-items-center rounded-[10px] text-text disabled:cursor-not-allowed disabled:opacity-40 ${className}`}
       {...rest}
     >
       <Icon aria-hidden size={20} strokeWidth={1.9} />

@@ -6,6 +6,7 @@ import type { Measure, TimeUnit } from '../../calc/takt';
 import { formatNumber, parseDecimal, toFieldText } from '../../ui/number';
 import { useSavedInput } from '../../projects/live';
 import { lastUsed, latest, listMeasurements } from '../../projects/store';
+import { workProjectId } from '../../app/router';
 import type { SavePayload } from '../../projects/SaveSheet';
 import { NumberField } from '../../ui/NumberField';
 import { ToolTemplate } from '../../ui/ToolTemplate';
@@ -317,7 +318,7 @@ function NoteInput({ value, label, placeholder, onChange }: { value: string; lab
         maxLength={200}
         onChange={(e) => onChange(e.target.value.replace(/\s*\n\s*/g, ' '))}
         onKeyDown={(e) => e.key === 'Enter' && e.preventDefault()}
-        className="field-sizing-content min-h-12 w-full resize-none rounded-[12px] border-[1.5px] border-line bg-surface px-3 py-2.5 text-[16px] leading-snug outline-none placeholder:text-muted focus:border-accent"
+        className="field-sizing-content min-h-12 w-full resize-none rounded-[8px] border-[1.5px] border-line bg-surface px-3 py-2.5 text-[16px] leading-snug outline-none placeholder:text-muted focus:border-accent"
       />
     </label>
   );
@@ -345,13 +346,13 @@ export default function OeeTool() {
   const closeExamples = useCallback(() => setExamplesOpen(false), []);
   const set = (patch: Partial<State>) => setState((s) => ({ ...s, ...patch }));
 
-  // Una medición nueva empieza con las categorías de la última medición de OEE del último proyecto usado.
+  // Una medición nueva empieza con las categorías de la última medición de OEE del proyecto en el que se está (o del último usado).
   const touched = useRef(false);
   useEffect(() => {
     if (savedInput) return;
     let alive = true;
     void (async () => {
-      const { projectId } = await lastUsed();
+      const projectId = workProjectId() ?? (await lastUsed()).projectId;
       if (!projectId) return;
       const last = (await listMeasurements(projectId)).find((a) => a.toolId === 'oee');
       const cats = last ? readOeeSaved(latest(last).input, t)?.categories : undefined;
@@ -523,7 +524,7 @@ export default function OeeTool() {
               {state.planned.map((row, i) => {
                 const name = row.name.trim() || d.plannedName(i + 1);
                 return (
-                  <li key={row.id} className="flex flex-col gap-2 rounded-[16px] bg-surface-2 p-2.5">
+                  <li key={row.id} className="flex flex-col gap-2 rounded-[10px] bg-surface-2 p-2.5">
                     <div className="flex items-start gap-2">
                       <NameInput value={row.name} placeholder={d.plannedName(i + 1)} label={d.plannedNameLabel(i + 1)} onChange={(v) => updatePlan(row.id, { name: v })} />
                       <IconButton icon={Trash2} label={d.removeItem(name)} onClick={() => removeWithUndo(name, (s) => ({ ...s, planned: s.planned.filter((x) => x.id !== row.id) }))} />
@@ -544,7 +545,7 @@ export default function OeeTool() {
             </Button>
           )}
           {subtraction && (
-            <p className="rounded-[14px] bg-soft p-3 text-[15px] leading-relaxed font-semibold tabular-nums wrap-anywhere">
+            <p className="rounded-[10px] bg-soft p-3 text-[15px] leading-relaxed font-semibold tabular-nums wrap-anywhere">
               <span className="block text-[13px] font-semibold text-muted">{d.groups.planned}</span>
               {subtraction}
             </p>
@@ -598,7 +599,7 @@ export default function OeeTool() {
                         autoComplete="off"
                         maxLength={40}
                         onChange={(e) => updateStop(row.id, { machine: e.target.value })}
-                        className="h-12 w-full rounded-[15px] border-[1.5px] border-line bg-surface px-4 text-[16px] outline-none placeholder:text-muted focus:border-accent"
+                        className="h-12 w-full rounded-[10px] border-[1.5px] border-line bg-surface px-4 text-[16px] outline-none placeholder:text-muted focus:border-accent"
                       />
                       <Hint>{d.machineHint}</Hint>
                     </label>
@@ -608,7 +609,7 @@ export default function OeeTool() {
                     </div>
                     <NoteInput value={row.note} label={d.note} placeholder={d.notePlaceholder} onChange={(v) => updateStop(row.id, { note: v })} />
                     {minutes !== null && standard !== null && standard > 0 && minutes > standard && !row.note.trim() && (
-                      <p className="flex items-start gap-2.5 rounded-[14px] bg-warn-soft p-3 text-[14.5px]">
+                      <p className="flex items-start gap-2.5 rounded-[10px] bg-warn-soft p-3 text-[14.5px]">
                         <CircleAlert aria-hidden size={18} className="mt-0.5 shrink-0 text-warn" />
                         <span>{d.excessAsk(f.min(minutes - standard))}</span>
                       </p>
@@ -710,7 +711,7 @@ export default function OeeTool() {
                 autoComplete="off"
                 maxLength={30}
                 onChange={(e) => set({ unitName: e.target.value })}
-                className="h-12 rounded-[15px] border-[1.5px] border-line bg-surface px-4 text-[16px] outline-none placeholder:text-muted focus:border-accent"
+                className="h-12 rounded-[10px] border-[1.5px] border-line bg-surface px-4 text-[16px] outline-none placeholder:text-muted focus:border-accent"
               />
             </label>
             <Hint>{d.unitNameHint}</Hint>
@@ -738,7 +739,7 @@ export default function OeeTool() {
     result = problems.length ? (
       <div className="flex flex-col gap-2">
         {problems.map((w) => (
-          <p key={w} className="flex items-start gap-2.5 rounded-[14px] bg-bad-soft p-3 text-[14.5px]">
+          <p key={w} className="flex items-start gap-2.5 rounded-[10px] bg-bad-soft p-3 text-[14.5px]">
             <CircleAlert aria-hidden size={18} className="mt-0.5 shrink-0 text-bad" />
             <span>{w}</span>
           </p>
@@ -813,7 +814,7 @@ export default function OeeTool() {
     result = (
       <div className="flex flex-col gap-4">
         <div className="flex flex-col gap-1">
-          <Explained calc={ex.oee} className="flex flex-col items-start gap-1 self-start rounded-[14px]">
+          <Explained calc={ex.oee} className="flex flex-col items-start gap-1 self-start rounded-[10px]">
             <span className="text-[13px] font-semibold text-muted">
               <Dotted>OEE</Dotted>
             </span>
@@ -823,7 +824,7 @@ export default function OeeTool() {
         </div>
         <div className="grid grid-cols-1 gap-2 min-[400px]:grid-cols-3">
           {(['availability', 'performance', 'quality'] as const).map((k) => (
-            <Explained key={k} calc={ex[k]} className="flex w-full min-w-0 flex-col gap-0.5 rounded-[14px] bg-surface-2 p-3">
+            <Explained key={k} calc={ex[k]} className="flex w-full min-w-0 flex-col gap-0.5 rounded-[10px] bg-surface-2 p-3">
               <span className="text-[13px] font-semibold text-muted">
                 <Dotted>{d[k]}</Dotted>
               </span>
@@ -903,7 +904,7 @@ export default function OeeTool() {
                       role="checkbox"
                       aria-checked={!off}
                       onClick={() => toggleSlice(x.key)}
-                      className="press flex min-h-12 min-w-0 flex-1 cursor-pointer items-start gap-3 rounded-[12px] py-2 text-left"
+                      className="press flex min-h-12 min-w-0 flex-1 cursor-pointer items-start gap-3 rounded-[8px] py-2 text-left"
                     >
                       <span
                         aria-hidden
@@ -1035,7 +1036,7 @@ function CategorySelect({ label, aria, value, cats, nameOf, onChange }: { label:
         aria-label={aria}
         value={value}
         onChange={(e) => onChange(Number(e.target.value))}
-        className="h-12 w-full rounded-[15px] border-[1.5px] border-line bg-surface px-3 text-[16px] font-semibold text-text outline-none focus:border-accent"
+        className="h-12 w-full rounded-[10px] border-[1.5px] border-line bg-surface px-3 text-[16px] font-semibold text-text outline-none focus:border-accent"
       >
         {cats.map((c) => (
           <option key={c.id} value={c.id}>

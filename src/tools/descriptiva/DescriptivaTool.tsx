@@ -65,7 +65,7 @@ export default function DescriptivaTool() {
     result = problems.length ? (
       <div className="flex flex-col gap-2">
         {problems.map((w) => (
-          <p key={w} className="flex items-start gap-2.5 rounded-[14px] bg-bad-soft p-3 text-[14.5px]">
+          <p key={w} className="flex items-start gap-2.5 rounded-[10px] bg-bad-soft p-3 text-[14.5px]">
             <CircleAlert aria-hidden size={18} className="mt-0.5 shrink-0 text-bad" />
             <span>{w}</span>
           </p>
@@ -99,14 +99,14 @@ export default function DescriptivaTool() {
     result = (
       <div className="flex flex-col gap-4">
         <div className="grid grid-cols-1 gap-3 min-[380px]:grid-cols-2">
-          <Explained calc={ex.mean!} className="flex min-w-0 flex-col items-start gap-1 rounded-[14px]">
+          <Explained calc={ex.mean!} className="flex min-w-0 flex-col items-start gap-1 rounded-[10px]">
             <span className="text-[13px] font-semibold text-muted">
               <Dotted>{d.mean}</Dotted>
             </span>
             <span className="font-display text-[40px] leading-[0.95] font-bold tracking-[-0.03em] tabular-nums wrap-anywhere">{f.val(r.mean)}</span>
             {u && <span className="text-[13px] text-muted">{saved.unit}</span>}
           </Explained>
-          <Explained calc={ex.sd!} className="flex min-w-0 flex-col items-start gap-1 rounded-[14px]">
+          <Explained calc={ex.sd!} className="flex min-w-0 flex-col items-start gap-1 rounded-[10px]">
             <span className="text-[13px] font-semibold text-muted">
               <Dotted>{d.sd}</Dotted>
             </span>
@@ -115,7 +115,7 @@ export default function DescriptivaTool() {
           </Explained>
         </div>
         {r.normality && ex.ad && (
-          <Explained calc={ex.ad} className={`flex w-full items-start gap-2.5 rounded-[14px] p-3 text-left ${normal ? 'bg-ok-soft' : 'bg-warn-soft'}`}>
+          <Explained calc={ex.ad} className={`flex w-full items-start gap-2.5 rounded-[10px] p-3 text-left ${normal ? 'bg-ok-soft' : 'bg-warn-soft'}`}>
             {normal ? <CircleCheck aria-hidden size={19} className="mt-0.5 shrink-0 text-ok" /> : <TriangleAlert aria-hidden size={19} className="mt-0.5 shrink-0 text-warn" />}
             <span className="flex min-w-0 flex-col">
               <span className="text-[13px] font-semibold text-muted">

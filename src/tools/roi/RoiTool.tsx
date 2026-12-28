@@ -71,7 +71,7 @@ function Segmented<T extends string>({
       <div
         role="group"
         aria-label={label}
-        className={`grid gap-1 rounded-[16px] p-1 ${inCard ? 'bg-surface' : 'bg-surface-2'}`}
+        className={`grid gap-1 rounded-[10px] p-1 ${inCard ? 'bg-surface' : 'bg-surface-2'}`}
         style={{ gridTemplateColumns: stacked ? '1fr' : `repeat(${options.length}, minmax(0, 1fr))` }}
       >
         {options.map((o) => (
@@ -80,7 +80,7 @@ function Segmented<T extends string>({
             type="button"
             aria-pressed={value === o.id}
             onClick={() => onChange(o.id)}
-            className={`press min-h-11 rounded-[13px] px-1 py-1.5 text-center leading-tight font-semibold ${options.length > 2 ? 'text-[13.5px]' : 'text-[14px]'} ${value === o.id ? 'raised-sm text-accent-ink' : 'text-muted'}`}
+            className={`press min-h-11 rounded-[9px] px-1 py-1.5 text-center leading-tight font-semibold ${options.length > 2 ? 'text-[13.5px]' : 'text-[14px]'} ${value === o.id ? 'raised-sm text-accent-ink' : 'text-muted'}`}
           >
             {o.text}
           </button>
@@ -97,7 +97,7 @@ function Stat({ label, value, calc }: { label: string; value: string; calc: Deri
       <span className="font-display text-[19px] font-bold tabular-nums wrap-anywhere">{value}</span>
     </>
   );
-  const cls = 'flex min-w-0 flex-col gap-0.5 rounded-[14px] bg-surface-2 p-3';
+  const cls = 'flex min-w-0 flex-col gap-0.5 rounded-[10px] bg-surface-2 p-3';
   return calc ? <Explained calc={calc} className={`${cls} w-full`}>{body}</Explained> : <div className={cls}>{body}</div>;
 }
 
@@ -216,7 +216,7 @@ export default function RoiTool() {
           maxLength={6}
           autoComplete="off"
           onChange={(e) => set({ currency: e.target.value })}
-          className="h-12 w-28 rounded-[12px] border-[1.5px] border-line bg-surface px-3 text-[16px] font-semibold outline-none focus:border-accent"
+          className="h-12 w-28 rounded-[8px] border-[1.5px] border-line bg-surface px-3 text-[16px] font-semibold outline-none focus:border-accent"
         />
       </label>
       <NumberField label={d.investment} unit={money} value={state.investment} invalidText={d.invalidNumber} onChange={(v) => set({ investment: v })} />
@@ -242,7 +242,7 @@ export default function RoiTool() {
               const parsedLine = parsed.byRow.get(l.id);
               const ex = parsedLine ? lineExplain(parsedLine, lineName(i), t, lang, money) : null;
               return (
-                <li key={l.id} className="flex flex-col gap-2.5 rounded-[16px] bg-surface-2 p-3">
+                <li key={l.id} className="flex flex-col gap-2.5 rounded-[10px] bg-surface-2 p-3">
                   <div className="flex items-center gap-2">
                     <input
                       type="text"
@@ -251,7 +251,7 @@ export default function RoiTool() {
                       aria-label={d.lineNameLabel(i + 1)}
                       autoComplete="off"
                       onChange={(e) => setLine(l.id, { name: e.target.value })}
-                      className="h-12 w-0 min-w-0 flex-1 rounded-[12px] border-[1.5px] border-line bg-surface px-3 text-[16px] font-semibold outline-none placeholder:font-normal placeholder:text-muted focus:border-accent"
+                      className="h-12 w-0 min-w-0 flex-1 rounded-[8px] border-[1.5px] border-line bg-surface px-3 text-[16px] font-semibold outline-none placeholder:font-normal placeholder:text-muted focus:border-accent"
                     />
                     {state.lines.length > 1 && <IconButton icon={Trash2} label={d.removeLine(lineName(i))} onClick={() => removeLine(i)} />}
                   </div>
@@ -330,7 +330,7 @@ export default function RoiTool() {
     result = problems.length ? (
       <div className="flex flex-col gap-2">
         {problems.map((w) => (
-          <p key={w} className="flex items-start gap-2.5 rounded-[14px] bg-bad-soft p-3 text-[14.5px]">
+          <p key={w} className="flex items-start gap-2.5 rounded-[10px] bg-bad-soft p-3 text-[14.5px]">
             <CircleAlert aria-hidden size={18} className="mt-0.5 shrink-0 text-bad" />
             <span>{w}</span>
           </p>
@@ -351,7 +351,7 @@ export default function RoiTool() {
     result = (
       <div className="flex flex-col gap-4">
         {ex.payback ? (
-          <Explained calc={ex.payback} className="flex flex-col items-start gap-1 self-start rounded-[14px]">
+          <Explained calc={ex.payback} className="flex flex-col items-start gap-1 self-start rounded-[10px]">
             <span className="text-[13px] font-semibold text-muted">
               <Dotted>{d.payback}</Dotted>
             </span>

@@ -1,4 +1,5 @@
 import type { ToolDef } from './types';
+import { needsPath } from '../app/router';
 import { dpmoTool } from './dpmo';
 import { fpyTool } from './fpy';
 import { taktTool } from './takt';
@@ -22,16 +23,16 @@ import { desperdiciosTool } from './desperdicios';
 import { auditoria5sTool } from './auditoria5s';
 
 // Registro central de herramientas (CLAUDE.md, arquitectura).
-// Cada herramienta vive en su carpeta y se añade aquí; los grupos del Inicio
-// se construyen a partir de esta lista, en este orden.
+// Cada herramienta vive en su carpeta y se añade aquí; los grupos de
+// «¿Qué necesitas?» se construyen a partir de esta lista, en este orden.
 export const TOOLS: readonly ToolDef[] = [cronometroTool, conteoTool, desperdiciosTool, auditoria5sTool, oeeTool, fpyTool, taktTool, capacidadTool, dpmoTool, paretoTool, corridaTool, cartasTool, descriptivaTool, porquesTool, espinaTool, accionesTool, planControlTool, a3Tool, kaizenTool, roiTool, kanbanTool];
 
 export function findTool(id: string): ToolDef | undefined {
   return TOOLS.find((t) => t.id === id);
 }
 
-/** Ruta de la presentación de una herramienta (la pantalla de antes de «Empezar»). */
-export function introPath(id: string | undefined): string {
+/** Ruta de la presentación de una herramienta (la pantalla de antes de «Empezar»), suelta o dentro de un proyecto. */
+export function introPath(id: string | undefined, projectId: string | null = null): string {
   const tool = id ? findTool(id) : undefined;
-  return tool ? `/inicio/${tool.category}/${tool.id}` : '/inicio';
+  return tool ? `${needsPath(projectId, tool.category)}/${tool.id}` : needsPath(projectId);
 }

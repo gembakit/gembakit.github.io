@@ -1,14 +1,15 @@
 import { useEffect, useId, useState, type ReactNode } from 'react';
-import { CircleAlert, Save } from 'lucide-react';
+import { ArrowRight, CircleAlert, FolderPlus, Save } from 'lucide-react';
 import { useI18n } from '../i18n';
 import type { ContextField, Headline, ProjectType } from '../data/db';
 import { Button } from '../ui/Button';
 import { Sheet } from '../ui/Sheet';
 import { useToast } from '../ui/Toast';
-import { navigate } from '../app/router';
+import { navigate, workProjectId } from '../app/router';
 import { defaultFields, PHASES, PROJECT_TYPES } from './model';
 import { contextSuggestions, createProject, lastUsed, listProjects, rememberLast, saveMeasurement } from './store';
 import { useLive } from './live';
+import { coverAccent } from './Cover';
 
 export interface SavePayload {
   input: unknown;
@@ -30,10 +31,10 @@ export function fromLocalInput(s: string): number | null {
 }
 
 export const inputClass =
-  'h-12 w-full min-w-0 rounded-[13px] border-[1.5px] border-line bg-surface px-3 text-[16px] outline-none placeholder:text-muted focus:border-accent';
+  'h-12 w-full min-w-0 rounded-[9px] border-[1.5px] border-line bg-surface px-3 text-[16px] outline-none placeholder:text-muted focus:border-accent';
 
 export const textareaClass =
-  'min-h-24 w-full rounded-[13px] border-[1.5px] border-line bg-surface p-3 text-[16px] outline-none placeholder:text-muted focus:border-accent';
+  'min-h-24 w-full rounded-[9px] border-[1.5px] border-line bg-surface p-3 text-[16px] outline-none placeholder:text-muted focus:border-accent';
 
 export function Field({ label, children, htmlFor }: { label: string; children: ReactNode; htmlFor?: string }) {
   return (
@@ -48,7 +49,7 @@ export function Field({ label, children, htmlFor }: { label: string; children: R
 
 export function FormError({ children }: { children: ReactNode }) {
   return (
-    <p role="alert" className="flex items-start gap-2.5 rounded-[14px] bg-bad-soft p-3 text-[14px]">
+    <p role="alert" className="flex items-start gap-2.5 rounded-[10px] bg-bad-soft p-3 text-[14px]">
       <CircleAlert aria-hidden size={18} className="mt-0.5 shrink-0 text-bad" />
       <span>{children}</span>
     </p>
@@ -97,8 +98,9 @@ export function ContextInputs({
 }
 
 /**
- * Hoja inferior «Guardar en un proyecto»: proyecto (el último usado), fase,
- * nombre, fecha y hora, contexto (con los valores ya usados) y nota.
+ * Hoja inferior para guardar una medición. Dentro de un proyecto va directa a
+ * él; suelta, primero se elige: la lista de proyectos o crear uno nuevo.
+ * Después, fase, nombre, fecha y hora, contexto (con los valores ya usados) y nota.
  */
 export function SaveSheet({
   open,
@@ -130,17 +132,15 @@ export function SaveSheet({
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
 
-  // Al abrir: el último proyecto usado (o el primero, o uno nuevo si no hay ninguno).
+  // Al abrir: el proyecto en el que se está; suelta, ninguno (se elige en la lista), o uno nuevo si no hay ninguno.
   useEffect(() => {
     if (!open || !projects) return;
     setName(defaultName);
     setWhen(toLocalInput(Date.now()));
     setNote('');
     setError(null);
-    void lastUsed().then((last) => {
-      const pick = projects.find((p) => p.id === last.projectId) ?? projects[0];
-      setProjectId(pick ? pick.id : NEW);
-    });
+    const inside = projects.find((p) => p.id === workProjectId());
+    setProjectId(inside ? inside.id : projects.length ? '' : NEW);
     // Solo al abrir; la lista de proyectos no cambia mientras la hoja está abierta.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open, projects === undefined]);
@@ -165,6 +165,8 @@ export function SaveSheet({
 
   const fields = project ? project.fields : projectId === NEW ? defaultFields(t.projects.fields) : [];
   const phases = PHASES[project ? project.type : newType];
+
+  const fixed = !!project && project.id === workProjectId();
 
   const submit = async () => {
     const data = payload();
@@ -193,20 +195,40 @@ export function SaveSheet({
     }
   };
 
-  return (
-    <Sheet open={open} onClose={onClose} title={s.title}>
-      <Field label={s.project} htmlFor={`${ids}p`}>
-        <select id={`${ids}p`} className={inputClass} value={projectId} onChange={(e) => setProjectId(e.target.value)}>
-          {(projects ?? []).map((p) => (
-            <option key={p.id} value={p.id}>
-              {p.name}
-            </option>
+  if (projectId === '' && projects)
+    return (
+      <Sheet open={open} onClose={onClose} title={s.where}>
+        <ul className="flex flex-col">
+          {projects.map((p) => (
+            <li key={p.id} className="border-b border-line">
+              <button type="button" onClick={() => setProjectId(p.id)} className="press grid min-h-17 w-full grid-cols-[4px_minmax(0,1fr)_20px] items-center gap-3.5 py-3 text-left">
+                <span aria-hidden className="h-full min-h-10 rounded-full" style={{ background: coverAccent(p.type) }} />
+                <span className="flex min-w-0 flex-col gap-0.5">
+                  <span className="font-display text-[18px] leading-tight font-bold wrap-anywhere">{p.name}</span>
+                  <span className="text-[14px] text-muted">{[t.projects.types[p.type].name, p.phase ? t.projects.phases[p.phase] : null].filter(Boolean).join(' · ')}</span>
+                </span>
+                <ArrowRight aria-hidden size={20} className="text-accent-ink" />
+              </button>
+            </li>
           ))}
-          <option value={NEW}>{s.newOption}</option>
-        </select>
-      </Field>
+        </ul>
+        <Button icon={FolderPlus} className="w-full" onClick={() => setProjectId(NEW)}>
+          {s.createNew}
+        </Button>
+      </Sheet>
+    );
+
+  return (
+    <Sheet open={open} onClose={onClose} title={fixed ? s.titleHere : s.title}>
+      <div className="flex min-h-12 shrink-0 items-center justify-between gap-3 border-b border-line pb-3">
+        <span className="flex min-w-0 flex-col">
+          <span className="text-[13px] font-semibold text-muted">{s.project}</span>
+          <span className="font-display text-[19px] leading-tight font-bold wrap-anywhere">{project ? project.name : t.projects.newProject}</span>
+        </span>
+        {!fixed && !!projects?.length && <Button onClick={() => setProjectId('')}>{s.change}</Button>}
+      </div>
       {projectId === NEW && (
-        <div className="flex flex-col gap-3 rounded-[16px] bg-surface-2 p-3">
+        <div className="flex flex-col gap-3 rounded-[10px] bg-surface-2 p-3">
           <Field label={s.newName} htmlFor={`${ids}nn`}>
             <input id={`${ids}nn`} className={inputClass} value={newName} placeholder={t.projects.form.namePlaceholder} onChange={(e) => setNewName(e.target.value)} />
           </Field>
