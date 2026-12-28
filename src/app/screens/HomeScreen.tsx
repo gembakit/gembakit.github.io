@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState, type CSSProperties, type PointerEvent, type ReactNode } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight, LayoutList, Settings, type LucideIcon } from 'lucide-react';
 import { useI18n } from '../../i18n';
 import { db, type Project } from '../../data/db';
@@ -12,7 +12,7 @@ import { listProjects } from '../../projects/store';
 import { useTheme } from '../../ui/theme/ThemeProvider';
 import { HomeButton } from '../Nav';
 import { HERO, morph } from '../morph';
-import { clearIntroOrigin, navigate, needsPath } from '../router';
+import { navigate, needsPath } from '../router';
 
 const NEW = 'nuevo';
 // Mientras la app está abierta: la última lista (para que el Inicio salga al instante) y la portada en la que se estaba.
@@ -151,7 +151,6 @@ export function HomeScreen() {
       document.documentElement.style.removeProperty('--cta-h');
     };
   }, [setPaintAs]);
-  useEffect(clearIntroOrigin, []);
 
   // Al entrar (o si cambia la lista), en la misma portada en la que se estaba.
   useLayoutEffect(() => {

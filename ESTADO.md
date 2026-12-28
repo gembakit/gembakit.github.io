@@ -355,8 +355,26 @@ se añaden funciones nuevas (6b y «Proyecto modelo», en pausa).
    El dueño señala el problema de fondo (2026-12-28): no hay un flujo de
    trabajo coherente; las herramientas no usan los datos del proyecto ni se
    pasan datos entre ellas (solo el OEE recupera las categorías de su última medición). Se le
-   propone rehacer el proyecto antes de seguir con 3 y 4; **esperando su
-   respuesta.**
+   propone rehacer el proyecto antes de seguir con 3 y 4.
+   **Su respuesta (2026-12-28):** no ha trabajado en un Kaizen real; el orden
+   de los pasos lo decide la app, para todos los tipos. Lo que importa no es
+   un tipo concreto sino lo fácil que es llevar un proyecto en la app y usar
+   las herramientas. Los pasos 3 y 4 se hacen con esa idea.
+2d. [x] **Volver en orden jerárquico** (2026-12-28, pedido suyo: Atrás deshacía
+   los toques uno a uno y no se acababa nunca).
+   - `src/app/hierarchy.ts` dice qué pantalla está encima de cuál;
+     `router.ts` guarda en cada entrada del historial su camino desde Inicio.
+     La flecha (`goUp`) y el Atrás del teléfono hacen lo mismo. Una pantalla
+     nueva necesita su sitio en `parentPath`; no se escribe `onBack` a mano.
+   - Herramienta › proyecto › Inicio › salir. De la presentación, a la lista;
+     de una herramienta suelta, a su grupo (o a Ayuda si se abrió allí).
+   - Cada pantalla recuerda la altura a la que se dejó.
+   - Las ventanas (`Sheet`) se cierran con Atrás (`CloseWatcher` de Chrome).
+     Comprobado con Escape, que usa el mismo aviso; **falta en su Android.**
+   - En Inicio sale sin preguntar (todo está guardado). Él aceptaba, como
+     mucho, un «¿Seguro que deseas salir?».
+   - Al actualizar desde la versión anterior se limpia el historial acumulado
+     (probado con la versión publicada: de 19 entradas a 3).
 3. [ ] Las herramientas por dentro, una a una, empezando por Pareto: un dato
    por pantalla, la respuesta en una frase y «Siguiente».
 4. [ ] El proyecto como un camino de pasos, con lo hecho y lo que toca.

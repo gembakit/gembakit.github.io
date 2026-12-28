@@ -23,7 +23,7 @@ import { PHASES } from '../../projects/model';
 import { formatDateTime, formatHeadline, useLive } from '../../projects/live';
 import { getProject, latest } from '../../projects/store';
 import { Field, FormError, textareaClass } from '../../projects/SaveSheet';
-import { navigate } from '../router';
+import { goUp, navigate } from '../router';
 
 /** Cuántas mediciones o hitos se enumeran en el detalle de una versión antes de resumir. */
 const LIST_MAX = 8;
@@ -85,7 +85,7 @@ export function ProjectHistoryScreen({ id }: { id: string }) {
 
   return (
     <Screen>
-      <DetailHeader title={h.title} subtitle={project.name} onBack={back} backLabel={t.common.back} />
+      <DetailHeader title={h.title} subtitle={project.name} onBack={goUp} backLabel={t.common.back} />
 
       <Card>
         <div className="flex items-start gap-3">

@@ -1,4 +1,4 @@
-import { useEffect, useId, useLayoutEffect, useState } from 'react';
+import { useId } from 'react';
 import { useI18n } from '../../i18n';
 import { PageHeader, Screen } from '../../ui/Layout';
 import { RowButton } from '../../ui/RowButton';
@@ -7,10 +7,7 @@ import { introPath, TOOLS } from '../../tools/registry';
 import { CATEGORIES } from '../../tools/types';
 import { useWorkProject } from '../../projects/live';
 import { suggestedTools } from '../../projects/phaseGuide';
-import { clearIntroOrigin, currentPath, introOrigin, navigate, needsPath, openIntro, REST } from '../router';
-
-// Altura a la que se dejó la lista al abrir una herramienta, para volver al mismo sitio.
-let leftAt = 0;
+import { goUp, navigate, needsPath, replacePath, REST } from '../router';
 
 /**
  * «Herramientas», dentro de un proyecto: las sugeridas para su tipo y, en otra
@@ -21,24 +18,16 @@ export function ProjectToolsScreen({ projectId, rest }: { projectId: string; res
   const x = t.home.toolbox;
   const project = useWorkProject();
   const panelId = useId();
-  const [returnTo] = useState(() => (introOrigin() === currentPath() ? leftAt : 0));
-  useEffect(clearIntroOrigin, []);
   const type = project?.type;
-  useLayoutEffect(() => {
-    if (type && returnTo) window.scrollTo({ top: returnTo });
-  }, [type, returnTo]);
 
   const suggested = type && suggestedTools(type);
   const lists = suggested && { suggested: TOOLS.filter((tool) => suggested.has(tool.id)), rest: TOOLS.filter((tool) => !suggested.has(tool.id)) };
   const shown = lists?.[rest ? 'rest' : 'suggested'] ?? [];
-  const open = (toolId: string) => {
-    leftAt = window.scrollY;
-    openIntro(introPath(toolId, projectId));
-  };
+  const open = (toolId: string) => navigate(introPath(toolId, projectId));
 
   return (
     <Screen>
-      <PageHeader over={project?.name ?? ''} title={x.title} lead={t.home.savesHere} onBack={() => navigate(`/proyectos/${projectId}`)} backLabel={t.common.back} />
+      <PageHeader over={project?.name ?? ''} title={x.title} lead={t.home.savesHere} onBack={goUp} backLabel={t.common.back} />
       {type && lists && (
         <>
           <div role="tablist" aria-label={x.title} className="grid grid-cols-2 gap-1 rounded-[12px] bg-surface-2 p-1">
@@ -52,7 +41,7 @@ export function ProjectToolsScreen({ projectId, rest }: { projectId: string; res
                   aria-selected={on}
                   aria-controls={panelId}
                   // Cambiar de pestaña no cuenta como paso: «Atrás» sale de Herramientas.
-                  onClick={() => window.location.replace(`#${needsPath(projectId, k === 'rest' ? REST : undefined)}`)}
+                  onClick={() => replacePath(needsPath(projectId, k === 'rest' ? REST : undefined))}
                   className={`press flex min-h-13 min-w-0 items-center justify-center gap-2 rounded-[10px] px-2 text-[16px] font-semibold ${on ? 'bg-accent text-on-accent' : 'text-text'}`}
                 >
                   {x[k]}

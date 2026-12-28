@@ -1,5 +1,5 @@
 import { Check, ChevronRight, Copy, DatabaseBackup, Factory, Monitor, Moon, ShieldCheck, ShieldAlert, Sun } from 'lucide-react';
-import { navigate } from '../router';
+import { goUp, navigate } from '../router';
 import { Button } from '../../ui/Button';
 import { useCopyHealth } from '../HealthBanner';
 import type { ReactNode } from 'react';
@@ -42,7 +42,7 @@ export function SettingsScreen({ persisted }: { persisted: boolean | null }) {
 
   return (
     <Screen>
-      <DetailHeader title={t.settings.title} onBack={() => navigate('/ayuda')} backLabel={t.common.back} />
+      <DetailHeader title={t.settings.title} onBack={goUp} backLabel={t.common.back} />
 
       <section className="flex flex-col gap-2.5">
         <Label>{t.settings.language}</Label>

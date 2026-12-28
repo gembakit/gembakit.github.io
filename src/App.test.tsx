@@ -1,11 +1,13 @@
 import { beforeEach, expect, test } from 'vitest';
-import { act, render, screen, within } from '@testing-library/react';
+import { act, render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { App } from './App';
 import { createProject, deleteProject, listMeasurements } from './projects/store';
 
 beforeEach(() => {
-  window.location.hash = '';
+  // Cada prueba empieza en Inicio, sin el camino de la anterior.
+  window.history.replaceState({ trail: ['/inicio'] }, '', '#/inicio');
+  window.dispatchEvent(new PopStateEvent('popstate'));
 });
 
 test('arranca en Inicio: sin proyectos, la portada para crear el primero, un solo botón abajo, el engranaje y «¿Qué necesitas?»', async () => {
@@ -587,15 +589,14 @@ test('«Herramientas» dentro de un proyecto: sugeridas y resto por separado, y 
   await user.click(within(dialog).getByRole('button', { name: /^(Guardar|Save)$/ }));
   expect(await screen.findByText(/(Guardado en «|Saved to “)Proyecto de destino/)).toBeInTheDocument();
   expect((await listMeasurements(project.id)).map((m) => m.toolId)).toEqual(['dpmo']);
-  // La flecha vuelve por el mismo camino, sin salir del proyecto.
+  // De la herramienta se vuelve al proyecto, no a la lista ni a la presentación.
   await user.click(screen.getByRole('button', { name: /^(Volver|Back)$/ }));
-  await user.click(await screen.findByRole('button', { name: /^(Volver|Back)$/ }));
-  expect(await screen.findByRole('heading', { level: 1, name: /^(Herramientas|Tools)$/ })).toBeInTheDocument();
-  await user.click(await screen.findByRole('button', { name: /^(Volver|Back)$/ }));
   expect(await screen.findByRole('heading', { level: 1, name: 'Proyecto de destino' })).toBeInTheDocument();
+  // El navegador termina de retroceder un instante después: que no se cruce con la prueba siguiente.
+  await waitFor(() => expect(window.location.hash).toBe(`#/proyectos/${project.id}`));
 });
 
-test('De Inicio al cronómetro: grupo, presentación, «Empezar», y la flecha vuelve a la presentación', async () => {
+test('De Inicio al cronómetro: grupo, presentación, «Empezar», y la flecha vuelve al grupo', async () => {
   const user = userEvent.setup();
   localStorage.removeItem('gk.crono');
   render(<App />);
@@ -608,8 +609,8 @@ test('De Inicio al cronómetro: grupo, presentación, «Empezar», y la flecha v
   await user.click(screen.getByRole('button', { name: /^(Empezar|Start)$/ }));
   await screen.findByRole('heading', { level: 1, name: /^(Cronómetro de ciclos|Cycle stopwatch)$/ });
   await user.click(screen.getByRole('button', { name: /^(Volver|Back)$/ }));
-  await screen.findByRole('heading', { level: 1, name: question });
-  await user.click(screen.getByRole('button', { name: /^(Empezar|Start)$/ }));
+  await user.click(await screen.findByRole('button', { name: /Cronómetro de ciclos|Cycle stopwatch/ }));
+  await user.click(await screen.findByRole('button', { name: /^(Empezar|Start)$/ }));
   await screen.findByRole('heading', { level: 1, name: /^(Cronómetro de ciclos|Cycle stopwatch)$/ });
   // Empezar, dos ciclos y parar: tres ciclos apuntados.
   await user.click(await screen.findByRole('button', { name: /^(Empezar|Start)$/ }));

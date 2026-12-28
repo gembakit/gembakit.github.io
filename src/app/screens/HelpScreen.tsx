@@ -7,7 +7,7 @@ import { guideFor } from '../../reference/guide';
 import { ToolChip } from '../../projects/ProjectPanels';
 import { introPath, TOOLS } from '../../tools/registry';
 import { RowButton } from '../../ui/RowButton';
-import { navigate, openIntro } from '../router';
+import { goUp, navigate } from '../router';
 
 // Qué bloques dejó abiertos el usuario: se recuerda mientras la app está abierta.
 const remembered = { guide: false, glossary: false, formulas: false };
@@ -130,7 +130,7 @@ export function HelpScreen() {
 
   return (
     <Screen>
-      <PageHeader over={t.nav.home} title={t.home.help.title} lead={t.home.help.pitch} onBack={() => navigate('/inicio')} backLabel={t.common.back} />
+      <PageHeader over={t.nav.home} title={t.home.help.title} lead={t.home.help.pitch} onBack={goUp} backLabel={t.common.back} />
 
       <RowButton icon={Settings} title={t.settings.title} sub={t.home.help.settingsHint} onClick={() => navigate('/ajustes')} />
 
@@ -151,7 +151,7 @@ export function HelpScreen() {
         </div>
         {nq && found.length === 0 && <p className="text-[15px] text-muted">{t.tools.noResults(toolQ.trim())}</p>}
         {found.map((x) => (
-          <RowButton key={x.id} title={x.text(t).name} sub={t.home.tools[x.id]!.question} onClick={() => openIntro(introPath(x.id))} />
+          <RowButton key={x.id} title={x.text(t).name} sub={t.home.tools[x.id]!.question} onClick={() => navigate(introPath(x.id))} />
         ))}
       </div>
 

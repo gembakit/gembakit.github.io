@@ -4,8 +4,7 @@ import { db } from '../../data/db';
 import { Card, DetailHeader, Screen } from '../../ui/Layout';
 import { useLive } from '../../projects/live';
 import { actionDue, listProjects, normalizeAction } from '../../projects/store';
-import { navigate } from '../../app/router';
-import { introPath } from '../registry';
+import { goUp, navigate } from '../../app/router';
 
 /** Lista de acciones desde el catálogo: las acciones viven en cada proyecto; aquí se elige cuál. */
 export default function AccionesTool() {
@@ -23,7 +22,7 @@ export default function AccionesTool() {
   }, []);
   return (
     <Screen>
-      <DetailHeader title={x.name} subtitle={x.summary} onBack={() => navigate(introPath('acciones'))} backLabel={t.common.back} />
+      <DetailHeader title={x.name} subtitle={x.summary} onBack={goUp} backLabel={t.common.back} />
       <Card>
         <h2 className="font-display text-[18px] font-bold">{x.pickTitle}</h2>
         <p className="text-[14.5px] leading-relaxed text-muted">{x.pickHint}</p>

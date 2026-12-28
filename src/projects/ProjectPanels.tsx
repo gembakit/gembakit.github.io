@@ -10,7 +10,7 @@ import { PrintNow } from '../ui/PrintDoc';
 import { findTool, introPath } from '../tools/registry';
 import { APP_VERSION } from '../version';
 import type { SheetDef } from '../sheet/types';
-import { openIntro } from '../app/router';
+import { navigate } from '../app/router';
 import { formatHeadline, useLive } from './live';
 import { latest, listActions, listMeasurements, listMilestones } from './store';
 import { PHASE_GUIDE, phaseChecks } from './phaseGuide';
@@ -53,7 +53,7 @@ export function ToolChip({ projectId, toolId }: { projectId?: string; toolId: st
   if (!tool) return null;
   const Icon = tool.icon;
   return (
-    <button type="button" onClick={() => openIntro(introPath(toolId, projectId))} className="press raised-sm inline-flex min-h-12 items-center gap-2 rounded-[10px] px-3 py-2 text-left text-[14.5px] font-semibold">
+    <button type="button" onClick={() => navigate(introPath(toolId, projectId))} className="press raised-sm inline-flex min-h-12 items-center gap-2 rounded-[10px] px-3 py-2 text-left text-[14.5px] font-semibold">
       <Icon aria-hidden size={18} className="shrink-0 text-accent-ink" />
       <span className="min-w-0">{tool.text(t).name}</span>
     </button>

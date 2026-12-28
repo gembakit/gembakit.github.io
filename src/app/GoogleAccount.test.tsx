@@ -12,7 +12,9 @@ let revoked: string[] = [];
 let google: FakeGoogle;
 
 beforeEach(async () => {
-  window.location.hash = '';
+  // Cada prueba empieza en Inicio, sin el camino de la anterior.
+  window.history.replaceState({ trail: ['/inicio'] }, '', '#/inicio');
+  window.dispatchEvent(new PopStateEvent('popstate'));
   localStorage.clear();
   await db.settings.clear();
   revoked = [];

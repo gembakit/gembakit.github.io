@@ -10,8 +10,7 @@ import { useI18n } from '../i18n';
 import { Button } from './Button';
 import { BottomAction, Card, DetailHeader, Label, Screen } from './Layout';
 import { useToast } from './Toast';
-import { navigate, workProjectId } from '../app/router';
-import { introPath } from '../tools/registry';
+import { goUp, navigate } from '../app/router';
 
 export interface Reading {
   /** Conclusión en una frase. */
@@ -118,7 +117,7 @@ export function ToolTemplate({
       <DetailHeader
         title={name}
         subtitle={saved ? saved.project.name : work ? work.name : subtitle}
-        onBack={() => navigate(saved ? projectPath : introPath(toolId, workProjectId()))}
+        onBack={goUp}
         backLabel={t.common.back}
       />
       {saved && <MeasurementPanel saved={saved} />}

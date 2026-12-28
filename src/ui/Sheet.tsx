@@ -3,7 +3,11 @@ import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { useI18n } from '../i18n';
 
-/** Hoja inferior modal: se abre desde abajo, se cierra con la X, tocando fuera o con Escape. */
+// Chrome avisa así del Atrás del teléfono (y de Escape) mientras hay algo abierto encima de la pantalla.
+type Watcher = { onclose: (() => void) | null; destroy: () => void };
+const CloseWatcher = () => (window as { CloseWatcher?: new () => Watcher }).CloseWatcher;
+
+/** Hoja inferior modal: se abre desde abajo, se cierra con la X, tocando fuera, con Escape o con el Atrás del teléfono. */
 export function Sheet({ open, onClose, title, children }: { open: boolean; onClose: () => void; title: string; children: ReactNode }) {
   const { t } = useI18n();
   const titleId = useId();
@@ -13,11 +17,15 @@ export function Sheet({ open, onClose, title, children }: { open: boolean; onClo
     if (!open) return;
     const previous = document.activeElement as HTMLElement | null;
     panelRef.current?.focus();
-    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
+    const Native = CloseWatcher();
+    const watcher = Native ? new Native() : null;
+    if (watcher) watcher.onclose = onClose;
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && !watcher && onClose();
     document.addEventListener('keydown', onKey);
     const overflow = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => {
+      watcher?.destroy();
       document.removeEventListener('keydown', onKey);
       document.body.style.overflow = overflow;
       previous?.focus?.();

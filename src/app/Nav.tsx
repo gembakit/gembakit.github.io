@@ -1,5 +1,6 @@
 import { House } from 'lucide-react';
 import { useI18n } from '../i18n';
+import { HOME, navigate } from './router';
 
 /**
  * El único botón de la barra: Inicio, siempre abajo y en el centro. `onCover`:
@@ -15,8 +16,9 @@ export function HomeButton({ onCover = false, onHome }: { onCover?: boolean; onH
       <a
         href="#/inicio"
         aria-current={onCover ? 'page' : undefined}
-        onClick={() => {
-          window.scrollTo({ top: 0 });
+        onClick={(e) => {
+          e.preventDefault();
+          navigate(HOME);
           onHome?.();
         }}
         className={`press glass pointer-events-auto flex h-13 items-center gap-2.5 rounded-full px-6 text-[15px] font-semibold text-white ${onCover ? '' : 'bg-[#17171a]!'}`}

@@ -28,7 +28,7 @@ import { useToast } from '../../ui/Toast';
 import { formatBytes } from '../../ui/number';
 import { formatDateTime, useLive } from '../../projects/live';
 import { APP_VERSION } from '../../version';
-import { navigate } from '../router';
+import { goUp } from '../router';
 
 const LAST_BACKUP = 'lastBackup';
 
@@ -211,7 +211,7 @@ export function DataScreen() {
 
   return (
     <Screen>
-      <DetailHeader title={d.title} onBack={() => navigate('/ajustes')} backLabel={t.common.back} />
+      <DetailHeader title={d.title} onBack={goUp} backLabel={t.common.back} />
 
       <section className="flex flex-col gap-2.5">
         <Label>{d.where}</Label>

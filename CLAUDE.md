@@ -100,6 +100,10 @@ primera línea y no de app de juguete):
    (tema, idioma, cuenta de Google, copia de seguridad), guía de uso, fórmulas
    y glosario.
 
+Volver es subir de nivel, nunca repetir los toques: herramienta › proyecto ›
+Inicio › salir de la app. La flecha de arriba y el Atrás del teléfono hacen lo
+mismo (pedido del dueño el 2026-12-28).
+
 Dentro de cada proyecto, bajo su portada: «Herramientas», «Te toca» (lo
 siguiente que le falta) y cuatro pestañas: Fases (con sus herramientas y lo que falta para
 cerrar cada fase), Hoja, Acciones e Informe. Tipos de proyecto: DMAIC, Kaizen

@@ -21,7 +21,7 @@ import { isFlipped } from '../../projects/Cover';
 import { SummaryNotes } from '../../projects/SummaryNotes';
 import type { Messages } from '../../i18n';
 import { COVER, morph } from '../morph';
-import { navigate, needsPath, openIntro } from '../router';
+import { navigate, needsPath } from '../router';
 
 /** Pantalla de un proyecto: fase actual, objetivo, mediciones (con filtros) e hitos. */
 export function ProjectScreen({ id, tab: initialTab = 'fases' }: { id: string; tab?: ProjectTab }) {
@@ -80,7 +80,7 @@ export function ProjectScreen({ id, tab: initialTab = 'fases' }: { id: string; t
     if (s.kind === 'nextPhase') return void setPhase(s.phase);
     const own = PROJECT_TABS.find((k) => s.path === `/proyectos/${project.id}/${k}`);
     if (own) setTab(own);
-    else openIntro(s.path);
+    else navigate(s.path);
   };
 
   return (
